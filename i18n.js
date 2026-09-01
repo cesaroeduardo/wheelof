@@ -147,6 +147,8 @@ const TRANSLATIONS = {
       useWeapons: "CONGRATULATIONS, YOU'LL USE {label} WEAPONS",
       buildWith: "CONGRATULATIONS, YOU'LL BUILD WITH {label}",
       fullBuild: "CONGRATULATIONS!\n{ascendancy} WITH {unique}",
+      fullWeaponClass:
+        "CONGRATULATIONS!\n{baseClass} / {ascendancy}\nYOU'LL USE {weaponClass} WEAPONS",
     },
 
     errors: {
@@ -306,6 +308,8 @@ const TRANSLATIONS = {
       useWeapons: "PARABÉNS, VOCÊ VAI USAR ARMAS {label}",
       buildWith: "PARABÉNS, SUA BUILD SERÁ COM {label}",
       fullBuild: "PARABÉNS!\n{ascendancy} COM {unique}",
+      fullWeaponClass:
+        "PARABÉNS!\n{baseClass} / {ascendancy}\nVOCÊ VAI USAR ARMAS {weaponClass}",
     },
 
     errors: {
@@ -466,6 +470,8 @@ const TRANSLATIONS = {
       useWeapons: "FÉLICITATIONS, VOUS ALLEZ UTILISER DES ARMES {label}",
       buildWith: "FÉLICITATIONS, VOTRE BUILD SERA AVEC {label}",
       fullBuild: "FÉLICITATIONS !\n{ascendancy} AVEC {unique}",
+      fullWeaponClass:
+        "FÉLICITATIONS !\n{baseClass} / {ascendancy}\nVOUS ALLEZ UTILISER DES ARMES {weaponClass}",
     },
 
     errors: {
@@ -626,6 +632,8 @@ const TRANSLATIONS = {
       useWeapons: "FELICIDADES, USARÁS ARMAS {label}",
       buildWith: "FELICIDADES, TU BUILD SERÁ CON {label}",
       fullBuild: "¡FELICIDADES!\n{ascendancy} CON {unique}",
+      fullWeaponClass:
+        "¡FELICIDADES!\n{baseClass} / {ascendancy}\nUSARÁS ARMAS {weaponClass}",
     },
 
     errors: {
@@ -786,6 +794,8 @@ const TRANSLATIONS = {
       useWeapons: "おめでとう！{label} 武器を使います",
       buildWith: "おめでとう！{label} でビルドします",
       fullBuild: "おめでとう！\n{ascendancy} + {unique}",
+      fullWeaponClass:
+        "おめでとう！\n{baseClass} / {ascendancy}\n{weaponClass} 武器を使います",
     },
 
     errors: {

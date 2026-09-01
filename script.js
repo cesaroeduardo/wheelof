@@ -532,6 +532,7 @@ let isFinished = false;
 let pendingElimination = null;
 let eliminationRoundNumber = 0;
 let eliminationTotalCount = 0;
+let eliminationEffectTimeouts = [];
 let previousSegmentIndex = null;
 let spinAnimationFrame = null;
 let spinSkipContext = null;
@@ -1024,6 +1025,18 @@ function isEliminationStage(stage = currentStage) {
   return ELIMINATION_MODE_ENABLED && !isClassicMode && supportsEliminationStage(stage);
 }
 
+function shouldShowResultDownload(isFinal) {
+  if (!isFinal) {
+    return false;
+  }
+
+  if (isEliminationStage()) {
+    return isFinished;
+  }
+
+  return true;
+}
+
 function showRoutePicker() {
   routeMode = null;
   currentStage = STAGE.CHARACTER;
@@ -1485,6 +1498,22 @@ function applyRoute(route) {
 
   hideRoutePicker();
   setStage(startStage);
+}
+
+function restartCurrentRoute() {
+  if (!routeMode) {
+    window.location.replace(window.location.pathname);
+    return;
+  }
+
+  pendingWeaponClassEntry = null;
+  isWeaponClassPickModalActive = false;
+  stopBrSpinSound();
+  isSpinning = false;
+  spinSkipContext = null;
+  hideSkipSpinButton();
+
+  applyRoute(routeMode);
 }
 
 function enterAscendancyStage(baseClass) {
@@ -2882,9 +2911,28 @@ function showWeaponClassPickResult(entry) {
   isFinished = false;
   playFinalSound();
 
-  const message = t("congrats.useWeapons", { label: entry.label.toUpperCase() });
+  let message = t("congrats.useWeapons", { label: entry.label.toUpperCase() });
+  let classPortrait = null;
 
-  showModal(message, getEntryImage(entry), true, null, null, null, entry.icon || null);
+  if (isFullFlow() && selectedAscendancy) {
+    message = t("congrats.fullWeaponClass", {
+      baseClass: selectedBaseClass?.name?.toUpperCase() || "",
+      ascendancy: selectedAscendancy.name.toUpperCase(),
+      weaponClass: entry.label.toUpperCase(),
+    });
+    classPortrait = getFinalArtwork(selectedAscendancy);
+  }
+
+  showModal(
+    message,
+    getEntryImage(entry),
+    true,
+    null,
+    null,
+    classPortrait,
+    entry.icon || null,
+    selectedAscendancy?.icon || null
+  );
 
   updateModalOkLabel(true);
 
@@ -2894,7 +2942,6 @@ function showWeaponClassPickResult(entry) {
   }
 
   modalUniqueWheel?.classList.remove("hidden");
-  modalDownloadPng?.classList.remove("hidden");
   modalContent.classList.add("is-weapon-class-pick-popup");
   renderSelectionHistory();
 }
@@ -2987,7 +3034,7 @@ function showModal(
   classPortraitFallbackSrc = null,
   portraitAlt = null
 ) {
-  bloodSplatter.classList.remove("show");
+  clearEliminationEffects();
   const altText =
     portraitAlt ||
     (typeof message === "string" ? message.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : getSegmentLabel(message));
@@ -3074,7 +3121,7 @@ function showModal(
   modalOk.classList.remove("hidden");
   updateModalOkLabel(isFinal && isFinished && !isWeaponClassPickModalActive);
   modalUniqueWheel?.classList.add("hidden");
-  modalDownloadPng?.classList.toggle("hidden", isEliminationPopup);
+  modalDownloadPng?.classList.toggle("hidden", !shouldShowResultDownload(isFinal));
   modalSacanagemActions?.classList.add("hidden");
   modalContent.classList.remove("is-weapon-class-pick-popup");
   modalReminder.classList.toggle("hidden", !isFinal);
@@ -3104,7 +3151,22 @@ function showModal(
   }
 }
 
+function clearEliminationEffects() {
+  eliminationEffectTimeouts.forEach((timeoutId) => window.clearTimeout(timeoutId));
+  eliminationEffectTimeouts = [];
+  bloodSplatter.classList.remove("show");
+  modalContent.classList.remove("shake");
+}
+
+function scheduleEliminationEffect(callback, delay) {
+  const timeoutId = window.setTimeout(callback, delay);
+  eliminationEffectTimeouts.push(timeoutId);
+  return timeoutId;
+}
+
 function playEliminationEffects() {
+  clearEliminationEffects();
+
   if (!canPlaySound()) {
     return;
   }
@@ -3112,7 +3174,7 @@ function playEliminationEffects() {
   reloadSound.currentTime = 0;
   reloadSound.play().catch(() => {});
 
-  window.setTimeout(() => {
+  scheduleEliminationEffect(() => {
     if (!canPlaySound()) {
       return;
     }
@@ -3121,11 +3183,15 @@ function playEliminationEffects() {
     gunshotSound.play().catch(() => {});
 
     modalContent.classList.add("shake");
-    window.setTimeout(() => {
+    scheduleEliminationEffect(() => {
       modalContent.classList.remove("shake");
     }, SHAKE_DURATION);
 
-    window.setTimeout(() => {
+    scheduleEliminationEffect(() => {
+      if (modalContent.classList.contains("is-final-popup")) {
+        return;
+      }
+
       const randomX = (Math.random() - 0.5) * BLOOD_RANDOM_RANGE;
       const randomY = (Math.random() - 0.5) * BLOOD_RANDOM_RANGE;
 
@@ -3137,6 +3203,7 @@ function playEliminationEffects() {
 }
 
 function hideModal() {
+  clearEliminationEffects();
   modalOverlay.classList.add("hidden");
   document.body.classList.remove("popup-active");
   modalContent.classList.remove("is-sacanagem-popup", "is-elimination-popup", "is-weapon-class-pick-popup");
@@ -3195,7 +3262,6 @@ function triggerBlobDownload(blob, fileName) {
 
 function buildResultExportClone(userName) {
   const clone = modalContent.cloneNode(true);
-  const isElimination = modalContent.classList.contains("is-elimination-popup");
   const isDualPortrait = modalContent.classList.contains("is-dual-portrait");
   const exportDateTime = formatExportDateTime();
 
@@ -3241,11 +3307,7 @@ function buildResultExportClone(userName) {
 
   const cloneText = clone.querySelector("#modalText");
   if (cloneText && modalText) {
-    if (isElimination) {
-      cloneText.replaceChildren(...modalText.cloneNode(true).childNodes);
-    } else {
-      cloneText.textContent = modalText.textContent;
-    }
+    cloneText.textContent = modalText.textContent;
   }
 
   clone.querySelector(".popup-actions")?.remove();
@@ -3400,7 +3462,7 @@ function clearFinalModalPresentation() {
 
 function showSacanagemModal() {
   isSacanagemModalActive = true;
-  bloodSplatter.classList.remove("show");
+  clearEliminationEffects();
   clearFinalModalPresentation();
 
   modalPortrait.src = SACANAGEM_IMAGE;
@@ -3506,16 +3568,14 @@ function handleModalOkClick() {
   playButtonSound("modalOk");
 
   if (isWeaponClassPickModalActive) {
-    pendingWeaponClassEntry = null;
-    isWeaponClassPickModalActive = false;
     playButtonSound("restart");
-    window.location.replace(window.location.pathname);
+    restartCurrentRoute();
     return;
   }
 
   if (isFinished) {
     playButtonSound("restart");
-    window.location.replace(window.location.pathname);
+    restartCurrentRoute();
     return;
   }
 
