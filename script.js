@@ -1,8 +1,9 @@
 const SPIN_DURATION = 10000;
 const DRAG_CLICK_THRESHOLD = 0.05;
 const DRAG_MIN_VELOCITY = 0.0004;
-const DRAG_VELOCITY_BOOST = 1.35;
-const DRAG_FRICTION = 0.006;
+const DRAG_ROTATION_GAIN = 1.12;
+const DRAG_VELOCITY_BOOST = 1.4;
+const DRAG_FRICTION = 0.0040;
 const DRAG_STOP_VELOCITY = 0.00006;
 const DRAG_VELOCITY_SAMPLE_WINDOW = 120;
 const DEFAULT_SEGMENT_COLOR = { r: 72, g: 58, b: 42 };
@@ -37,21 +38,40 @@ const LEGACY_ROUTE_ALIASES = {
   ascendancy: ROUTE.CHARACTER,
 };
 
-const STAGE_PARAM_ALIASES = {
+const ROUTE_PARAM_ALIASES = {
   full: ROUTE.FULL,
-  class: STAGE.CHARACTER,
-  character_class: STAGE.CHARACTER,
+  character: ROUTE.CHARACTER,
+  class: ROUTE.CHARACTER,
+  character_class: ROUTE.CHARACTER,
+  ascendancy: ROUTE.CHARACTER,
   weapon: ROUTE.WEAPON,
   weaponclass: ROUTE.WEAPON,
+  weapon_class: ROUTE.WEAPON,
   weapons: ROUTE.WEAPON,
   unique: ROUTE.WEAPON,
+};
+
+const STAGE_PARAM_ALIASES = {
+  character: STAGE.CHARACTER,
+  class: STAGE.CHARACTER,
+  character_class: STAGE.CHARACTER,
+  ascendancy: STAGE.ASCENDANCY,
+  weapon_class: STAGE.WEAPON_CLASS,
+  weaponclass: STAGE.WEAPON_CLASS,
+  weapon: STAGE.WEAPON_CLASS,
+  unique: STAGE.UNIQUE,
 };
 
 function normalizeUrlParam(value) {
   return value.trim().toLowerCase().replace(/-/g, "_");
 }
 
-function resolveStageOrRouteParam(value) {
+function resolveRouteParam(value) {
+  const normalized = normalizeUrlParam(value);
+  return ROUTE_PARAM_ALIASES[normalized] || normalized;
+}
+
+function resolveStageParam(value) {
   const normalized = normalizeUrlParam(value);
   return STAGE_PARAM_ALIASES[normalized] || normalized;
 }
@@ -86,6 +106,39 @@ function findWeaponClassByIdOrName(value) {
   );
 }
 
+function inferStageFromSelectionParams(route, baseClass, weaponClass) {
+  if (weaponClass && (route === ROUTE.WEAPON || route === ROUTE.FULL)) {
+    return STAGE.UNIQUE;
+  }
+
+  if (baseClass && (route === ROUTE.CHARACTER || route === ROUTE.FULL)) {
+    return STAGE.ASCENDANCY;
+  }
+
+  return null;
+}
+
+function getDefaultStageForRoute(route) {
+  return {
+    [ROUTE.FULL]: STAGE.CHARACTER,
+    [ROUTE.CHARACTER]: STAGE.CHARACTER,
+    [ROUTE.WEAPON]: STAGE.WEAPON_CLASS,
+  }[route];
+}
+
+function resolveEffectiveStage(route, stage, baseClass, weaponClass) {
+  if (stage && isStageValidForRoute(route, stage)) {
+    return stage;
+  }
+
+  const inferredStage = inferStageFromSelectionParams(route, baseClass, weaponClass);
+  if (inferredStage && isStageValidForRoute(route, inferredStage)) {
+    return inferredStage;
+  }
+
+  return getDefaultStageForRoute(route);
+}
+
 function getUrlStageConfig() {
   const params = new URLSearchParams(window.location.search);
 
@@ -95,15 +148,19 @@ function getUrlStageConfig() {
 
   const routeParam = params.get("route") || params.get("etapa");
   const stageParam = params.get("stage");
-  const normalizedRoute = routeParam ? normalizeRoute(resolveStageOrRouteParam(routeParam)) : null;
+  const baseClass = params.get("class");
+  const weaponClass = params.get("weapon");
+  const normalizedRoute = routeParam ? normalizeRoute(resolveRouteParam(routeParam)) : null;
 
   if (normalizedRoute) {
+    const resolvedStage = stageParam ? resolveStageParam(stageParam) : null;
+
     return {
-      route: resolveStageOrRouteParam(routeParam),
-      stage: stageParam ? resolveStageOrRouteParam(stageParam) : null,
+      route: normalizedRoute,
+      stage: resolvedStage,
       legacy: null,
-      baseClass: params.get("class"),
-      weaponClass: params.get("weapon"),
+      baseClass,
+      weaponClass,
     };
   }
 
@@ -115,9 +172,9 @@ function getUrlStageConfig() {
   return {
     route: null,
     stage: null,
-    legacy: resolveStageOrRouteParam(legacyParam),
-    baseClass: params.get("class"),
-    weaponClass: params.get("weapon"),
+    legacy: resolveStageParam(legacyParam),
+    baseClass,
+    weaponClass,
   };
 }
 
@@ -196,57 +253,69 @@ function syncAppUrl(options = {}) {
   }
 }
 
-function applyStageFromUrlConfig(route, stage, baseClass, weaponClass) {
-  if (!stage || !isStageValidForRoute(route, stage)) {
+async function hydrateRouteFromUrl(route) {
+  hideModal();
+  stopBrSpinSound();
+  isSpinning = false;
+  pendingElimination = null;
+  isSelectorLocked = false;
+  isFinished = false;
+  routeMode = route;
+  selectedBaseClass = null;
+  selectedAscendancy = null;
+  selectedWeaponClass = null;
+  selectedUniqueWeapon = null;
+  hideRoutePicker();
+}
+
+async function applyStageFromUrlConfig(route, stage, baseClass, weaponClass) {
+  const effectiveStage = resolveEffectiveStage(route, stage, baseClass, weaponClass);
+
+  if (!effectiveStage || !isStageValidForRoute(route, effectiveStage)) {
     return;
   }
 
-  if (stage === STAGE.ASCENDANCY) {
+  if (effectiveStage === STAGE.ASCENDANCY) {
     const resolvedBaseClass = baseClass ? findBaseClassByIdOrName(baseClass) : null;
 
     if (resolvedBaseClass) {
-      enterAscendancyStage(resolvedBaseClass);
+      selectedBaseClass = resolvedBaseClass;
+      selectedAscendancy = null;
+      await setStage(STAGE.ASCENDANCY);
     } else {
       if (baseClass) {
         console.warn(`Unknown class URL parameter: "${baseClass}"`);
       }
-      setStage(STAGE.ASCENDANCY);
+      await setStage(STAGE.ASCENDANCY);
     }
 
     return;
   }
 
-  if (stage === STAGE.UNIQUE) {
+  if (effectiveStage === STAGE.UNIQUE) {
     const resolvedWeaponClass = weaponClass ? findWeaponClassByIdOrName(weaponClass) : null;
 
     if (resolvedWeaponClass) {
-      enterUniqueStage(resolvedWeaponClass);
+      await enterUniqueStage(resolvedWeaponClass);
     } else {
       if (weaponClass) {
         console.warn(`Unknown weapon URL parameter: "${weaponClass}"`);
       }
-      setStage(STAGE.UNIQUE);
+      await setStage(STAGE.UNIQUE);
     }
 
     return;
   }
 
-  if (stage !== currentStage) {
-    setStage(stage);
+  if (effectiveStage !== currentStage) {
+    await setStage(effectiveStage);
   }
 }
 
-function applyInitialRouteFromUrl() {
+async function applyInitialRouteFromUrl() {
   isHydratingFromUrl = true;
 
   try {
-    hideModal();
-    stopBrSpinSound();
-    isSpinning = false;
-    pendingElimination = null;
-    isSelectorLocked = false;
-    isFinished = false;
-
     const config = getUrlStageConfig();
 
     if (!config) {
@@ -259,8 +328,8 @@ function applyInitialRouteFromUrl() {
     const normalizedRoute = normalizeRoute(route || legacy);
 
     if (normalizedRoute && Object.values(ROUTE).includes(normalizedRoute)) {
-      applyRoute(normalizedRoute);
-      applyStageFromUrlConfig(normalizedRoute, stage, baseClass, weaponClass);
+      await hydrateRouteFromUrl(normalizedRoute);
+      await applyStageFromUrlConfig(normalizedRoute, stage, baseClass, weaponClass);
       syncAppUrl({ replace: true });
       return;
     }
@@ -274,8 +343,8 @@ function applyInitialRouteFromUrl() {
       };
 
       const resolvedRoute = routeForStage[legacy] || ROUTE.CHARACTER;
-      applyRoute(resolvedRoute);
-      applyStageFromUrlConfig(resolvedRoute, legacy, baseClass, weaponClass);
+      await hydrateRouteFromUrl(resolvedRoute);
+      await applyStageFromUrlConfig(resolvedRoute, legacy, baseClass, weaponClass);
       syncAppUrl({ replace: true });
       return;
     }
@@ -1260,9 +1329,14 @@ function enterWeaponClassStageFromAscendancy(ascendancyEntry) {
   setStage(STAGE.WEAPON_CLASS);
 }
 
-function enterUniqueStage(weaponClass) {
+async function enterUniqueStage(weaponClass) {
   selectedWeaponClass = weaponClass;
-  setStage(STAGE.UNIQUE);
+  await setStage(STAGE.UNIQUE);
+
+  if (weaponClass?.weapons?.length === 1) {
+    showFinalResult(getUniqueEntries(weaponClass)[0]);
+    lockSelector();
+  }
 }
 
 function syncSelectedOrder() {
@@ -1957,7 +2031,7 @@ function getBlurredImageCache(image, key) {
       pass1.height = size;
 
       const pass1Context = pass1.getContext("2d");
-      pass1Context.filter = "blur(12px) saturate(4.2) brightness(1.35) contrast(1.3)";
+      pass1Context.filter = "blur(9px) saturate(4.2) brightness(1.35) contrast(1.3)";
       const firstPassDimensions = fitImageDimensions(image, size);
       pass1Context.drawImage(
         image,
@@ -1970,7 +2044,7 @@ function getBlurredImageCache(image, key) {
       canvas.width = size;
       canvas.height = size;
 
-      context.filter = "blur(22px) saturate(3.6) brightness(1.2)";
+      context.filter = "blur(16px) saturate(3.6) brightness(1.2)";
       context.drawImage(pass1, 0, 0);
       context.filter = "none";
     } else {
@@ -2921,7 +2995,8 @@ function handleWheelPointerMove(event) {
   }
 
   const pointerAngle = getPointerAngleFromEvent(event);
-  const deltaAngle = normalizeAngleDelta(pointerAngle - wheelDragState.lastPointerAngle);
+  const deltaAngle =
+    normalizeAngleDelta(pointerAngle - wheelDragState.lastPointerAngle) * DRAG_ROTATION_GAIN;
   const timestamp = performance.now();
 
   wheelDragState.lastPointerAngle = pointerAngle;
@@ -3071,7 +3146,7 @@ function bindEvents() {
       return;
     }
 
-    applyInitialRouteFromUrl();
+    void applyInitialRouteFromUrl();
   });
   window.addEventListener("resize", drawWheel);
   window.addEventListener("localechange", handleLocaleChange);
