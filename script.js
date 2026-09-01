@@ -2,7 +2,7 @@ const SPIN_DURATION = 10000;
 const DRAG_CLICK_THRESHOLD = 0.05;
 const DRAG_MIN_VELOCITY = 0.0004;
 const DRAG_VELOCITY_BOOST = 1.35;
-const DRAG_FRICTION = 0.00032;
+const DRAG_FRICTION = 0.006;
 const DRAG_STOP_VELOCITY = 0.00006;
 const DRAG_VELOCITY_SAMPLE_WINDOW = 120;
 const DEFAULT_SEGMENT_COLOR = { r: 72, g: 58, b: 42 };
@@ -329,8 +329,10 @@ const modalSacanagemActions = document.getElementById("modalSacanagemActions");
 const modalSacanagemSorry = document.getElementById("modalSacanagemSorry");
 const ninjaLink = document.getElementById("ninjaLink");
 const bloodSplatter = document.getElementById("bloodSplatter");
+const soundToggleButton = document.getElementById("soundToggle");
 
 const POE_ALERTS_DIR = "sounds/poe-alerts";
+const SOUND_MUTED_STORAGE_KEY = "wheelof-sound-muted";
 const RESULT_SOUND_SRC = `${POE_ALERTS_DIR}/AlertSound6.mp3`;
 const PHASE_ADVANCE_SOUND_SRC = `${POE_ALERTS_DIR}/AlertSound3.mp3`;
 const HOWL_SOUND_SRC = "sounds/howl.mp3";
@@ -422,6 +424,7 @@ let wheelDragState = {
 let isWheelCacheDirty = true;
 let tickIndex = 0;
 let audioUnlocked = false;
+let isSoundMuted = localStorage.getItem(SOUND_MUTED_STORAGE_KEY) === "1";
 let isSacanagemModalActive = false;
 
 function getSegmentKey(entry) {
@@ -535,6 +538,59 @@ function updateWheelSegmentFeedback() {
   }
 }
 
+function canPlaySound() {
+  return !isSoundMuted;
+}
+
+function pauseAudio(audio) {
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+function stopAllSounds() {
+  [
+    finalSound,
+    phaseAdvanceSound,
+    howlSound,
+    cheersSound,
+    reloadSound,
+    gunshotSound,
+    brSpinSound,
+    ...tickSounds,
+  ].forEach(pauseAudio);
+
+  buttonSoundCache.forEach((entry) => {
+    entry.pool.forEach(pauseAudio);
+  });
+}
+
+function updateSoundToggleVisuals() {
+  if (!soundToggleButton) {
+    return;
+  }
+
+  const labelKey = isSoundMuted ? "soundUnmute" : "soundMute";
+  soundToggleButton.classList.toggle("is-muted", isSoundMuted);
+  soundToggleButton.setAttribute("aria-pressed", String(isSoundMuted));
+  soundToggleButton.setAttribute("aria-label", t(labelKey));
+  soundToggleButton.setAttribute("title", t(labelKey));
+}
+
+function setSoundMuted(muted) {
+  isSoundMuted = muted;
+  localStorage.setItem(SOUND_MUTED_STORAGE_KEY, muted ? "1" : "0");
+
+  if (muted) {
+    stopAllSounds();
+  }
+
+  updateSoundToggleVisuals();
+}
+
+function toggleSoundMuted() {
+  setSoundMuted(!isSoundMuted);
+}
+
 function unlockAudio() {
   if (audioUnlocked) {
     return;
@@ -547,6 +603,10 @@ function unlockAudio() {
 }
 
 function playTickSound() {
+  if (!canPlaySound()) {
+    return;
+  }
+
   const sound = tickSounds[tickIndex];
   sound.currentTime = 0;
   sound.play().catch(() => {});
@@ -554,17 +614,29 @@ function playTickSound() {
 }
 
 function playFinalSound() {
+  if (!canPlaySound()) {
+    return;
+  }
+
   finalSound.currentTime = 0;
   finalSound.play().catch(() => {});
 }
 
 function playHowlSound() {
+  if (!canPlaySound()) {
+    return;
+  }
+
   unlockAudio();
   howlSound.currentTime = 0;
   howlSound.play().catch(() => {});
 }
 
 function playPhaseAdvanceSound() {
+  if (!canPlaySound()) {
+    return;
+  }
+
   unlockAudio();
   phaseAdvanceSound.currentTime = 0;
   phaseAdvanceSound.play().catch(() => {});
@@ -585,6 +657,10 @@ function getButtonSoundPool(src) {
 }
 
 function playButtonSound(soundKey) {
+  if (!canPlaySound()) {
+    return;
+  }
+
   const src = BUTTON_SOUNDS[soundKey];
   if (!src) {
     return;
@@ -600,6 +676,10 @@ function playButtonSound(soundKey) {
 }
 
 function playLangButtonSound(locale) {
+  if (!canPlaySound()) {
+    return;
+  }
+
   const src = LANG_SOUND_BY_LOCALE[locale];
   if (!src) {
     return;
@@ -615,7 +695,7 @@ function playLangButtonSound(locale) {
 }
 
 function playBrSpinSound() {
-  if (getLocale() !== "pt-BR") {
+  if (!canPlaySound() || getLocale() !== "pt-BR") {
     return;
   }
 
@@ -2363,22 +2443,48 @@ function showModal(
   modalPortrait.className = isFinal ? "popup-portrait final-popup-image" : "popup-portrait";
 
   if (modalClassPortrait) {
-    modalClassPortrait.onerror = () => {
-      if (classPortraitFallbackSrc && modalClassPortrait.src !== classPortraitFallbackSrc) {
-        modalClassPortrait.src = classPortraitFallbackSrc;
-        return;
-      }
+    const hideClassPortrait = () => {
+      modalClassPortrait.onload = null;
       modalClassPortrait.onerror = null;
       modalClassPortrait.classList.add("hidden");
       modalContent.classList.remove("is-dual-portrait");
     };
-    modalClassPortrait.src = classPortraitSrc || "";
+
+    const revealClassPortrait = () => {
+      if (!modalClassPortrait.complete || modalClassPortrait.naturalWidth === 0) {
+        return false;
+      }
+
+      modalClassPortrait.onload = null;
+      modalClassPortrait.onerror = null;
+      modalClassPortrait.classList.remove("hidden");
+      modalContent.classList.add("is-dual-portrait");
+      return true;
+    };
+
     modalClassPortrait.alt = altText;
-    modalClassPortrait.classList.toggle("hidden", !showDualPortrait);
+    hideClassPortrait();
+
+    if (showDualPortrait) {
+      modalClassPortrait.onload = () => {
+        revealClassPortrait();
+      };
+      modalClassPortrait.onerror = () => {
+        if (classPortraitFallbackSrc && modalClassPortrait.src !== classPortraitFallbackSrc) {
+          modalClassPortrait.src = classPortraitFallbackSrc;
+          return;
+        }
+        hideClassPortrait();
+      };
+      modalClassPortrait.src = "";
+      modalClassPortrait.src = classPortraitSrc;
+      revealClassPortrait();
+    } else {
+      modalClassPortrait.src = "";
+    }
   }
 
   modalContent.classList.toggle("is-final-popup", isFinal);
-  modalContent.classList.toggle("is-dual-portrait", showDualPortrait);
   modalContent.classList.remove("is-sacanagem-popup");
   isSacanagemModalActive = false;
   modalOk.classList.remove("hidden");
@@ -2409,10 +2515,18 @@ function showModal(
 }
 
 function playEliminationEffects() {
+  if (!canPlaySound()) {
+    return;
+  }
+
   reloadSound.currentTime = 0;
   reloadSound.play().catch(() => {});
 
   window.setTimeout(() => {
+    if (!canPlaySound()) {
+      return;
+    }
+
     gunshotSound.currentTime = 0;
     gunshotSound.play().catch(() => {});
 
@@ -2731,6 +2845,7 @@ function bindEvents() {
       }
     });
   });
+  soundToggleButton?.addEventListener("click", toggleSoundMuted);
   window.addEventListener("popstate", () => {
     if (isSpinning) {
       return;
@@ -2761,6 +2876,7 @@ function handleLocaleChange() {
   }
 
   updateModeToggleVisuals();
+  updateSoundToggleVisuals();
 }
 
 async function loadCharacterData() {
@@ -2829,6 +2945,7 @@ async function loadDataset() {
 async function init() {
   try {
     bindEvents();
+    updateSoundToggleVisuals();
     await Promise.all([loadDataset(), loadCharacterData()]);
     hideLoader();
     applyInitialRouteFromUrl();

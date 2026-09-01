@@ -92,8 +92,34 @@ function dedupeWeapons(lines, league) {
   return weapons;
 }
 
+function formatClassDisplayName(name) {
+  if (!name.includes("|")) {
+    return name;
+  }
+
+  const [base, variant] = name.split("|").map((part) => part.trim());
+  let qualifier = variant;
+
+  if (variant.endsWith(` ${base}`)) {
+    qualifier = variant.slice(0, -(base.length + 1)).trim();
+  }
+
+  return qualifier ? `${base} (${qualifier})` : base;
+}
+
 function cleanClassName(category) {
-  return (category || "Other").replace(/^\[|\]$/g, "").trim() || "Other";
+  let name = (category || "Other").trim();
+
+  name = name.replace(/^(Ezomyte|Kalguuran|Vaal)\s+/i, "");
+
+  const bracketMatch = name.match(/^\[?([^\]|]+(?:\|[^\]]+)?)/);
+  if (bracketMatch) {
+    name = bracketMatch[1];
+  }
+
+  name = name.replace(/^\[|\]$/g, "").trim();
+
+  return formatClassDisplayName(name) || "Other";
 }
 
 function groupByWeaponClass(weapons) {

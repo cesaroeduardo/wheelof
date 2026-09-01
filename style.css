@@ -665,6 +665,10 @@ canvas.is-dragging {
   flex: 0 1 auto;
 }
 
+.is-final-popup .final-popup-image.hidden {
+  display: none;
+}
+
 .is-final-popup .popup-reminder {
   font-size: clamp(0.8rem, 1.5vw, 1.8rem);
   margin: 0;
@@ -852,7 +856,13 @@ body.loading .selection-history-panel {
 
 /* ===== TOGGLE ===== */
 .app.is-route-picker #modeControls {
-  display: none;
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.app.is-route-picker #modeControls.hidden {
+  display: flex;
 }
 
 .mode-toggle {
@@ -1849,6 +1859,44 @@ body.loading .selection-history-panel {
   pointer-events: none;
 }
 
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #d4c4a0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease;
+}
+
+.sound-toggle:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+  color: #f0e4c8;
+}
+
+.sound-toggle.is-muted {
+  color: #8a8274;
+}
+
+.sound-toggle-icon-off {
+  display: none;
+}
+
+.sound-toggle.is-muted .sound-toggle-icon-on {
+  display: none;
+}
+
+.sound-toggle.is-muted .sound-toggle-icon-off {
+  display: block;
+}
+
 .app-main {
   position: relative;
   display: grid;
@@ -1992,14 +2040,17 @@ body.loading .selection-history-panel {
 }
 
 .app-footer > :nth-child(1) {
+  grid-column: 1;
   justify-self: start;
 }
 
 .app-footer > :nth-child(2) {
+  grid-column: 2;
   justify-self: center;
 }
 
 .app-footer > :nth-child(3) {
+  grid-column: 3;
   justify-self: end;
 }
 
