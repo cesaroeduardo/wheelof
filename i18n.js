@@ -29,7 +29,7 @@ const TRANSLATIONS = {
         hint: "Base class and ascendancy, no weapon stage.",
       },
       weapon: {
-        title: "Unique Weapon",
+        title: "Weapon Only",
         hint: "Pick a weapon type and spin the unique wheel.",
       },
     },
@@ -103,12 +103,14 @@ const TRANSLATIONS = {
       reminder: "REMEMBER TO RESPECT THE WHEEL",
       viewNinja: "View on poe.ninja",
       findBuilds: "Find Builds",
+      uniqueWheel: "Unique Weapon",
       ninjaTooltip: "Open details on poe.ninja",
       eliminated: "Eliminated",
       eliminationRound: "Round {current} of {total}",
       eliminationRemaining: "{count} remaining",
       sacanagem: "Are you kidding me?",
       sorry: "Sorry",
+      uniqueWheel: "Wheel of {label} Unique",
     },
 
     wheel: {
@@ -169,7 +171,7 @@ const TRANSLATIONS = {
         hint: "Classe base e ascendência, sem etapa de arma.",
       },
       weapon: {
-        title: "Arma Única",
+        title: "Apenas Arma",
         hint: "Escolha o tipo de arma e gire a roleta de uniques.",
       },
     },
@@ -243,12 +245,14 @@ const TRANSLATIONS = {
       reminder: "LEMBRE-SE DE RESPEITAR A ROLETA",
       viewNinja: "Ver no poe.ninja",
       findBuilds: "Buscar Builds",
+      uniqueWheel: "Arma Única",
       ninjaTooltip: "Abrir detalhes no poe.ninja",
       eliminated: "Eliminado",
       eliminationRound: "Rodada {current} de {total}",
       eliminationRemaining: "Restam {count}",
       sacanagem: "Tá de sacanagem?",
       sorry: "Desculpa",
+      uniqueWheel: "Roleta de Unique — {label}",
     },
 
     wheel: {
@@ -310,7 +314,7 @@ const TRANSLATIONS = {
         hint: "Classe de base et ascendances, sans étape d'arme.",
       },
       weapon: {
-        title: "Arme unique",
+        title: "Arme uniquement",
         hint: "Choisissez un type d'arme et faites tourner la roue des uniques.",
       },
     },
@@ -384,12 +388,14 @@ const TRANSLATIONS = {
       reminder: "N'OUBLIEZ PAS DE RESPECTER LA ROUE",
       viewNinja: "Voir sur poe.ninja",
       findBuilds: "Trouver des builds",
+      uniqueWheel: "Arme unique",
       ninjaTooltip: "Ouvrir les détails sur poe.ninja",
       eliminated: "Éliminé",
       eliminationRound: "Tour {current} sur {total}",
       eliminationRemaining: "Il en reste {count}",
       sacanagem: "Tu te fous de moi ?",
       sorry: "Désolé",
+      uniqueWheel: "Roue des uniques — {label}",
     },
 
     wheel: {
@@ -451,7 +457,7 @@ const TRANSLATIONS = {
         hint: "Clase base y ascendencia, sin etapa de arma.",
       },
       weapon: {
-        title: "Arma Única",
+        title: "Solo Arma",
         hint: "Elige un tipo de arma y gira la ruleta de uniques.",
       },
     },
@@ -525,12 +531,14 @@ const TRANSLATIONS = {
       reminder: "RECUERDA RESPETAR LA RULETA",
       viewNinja: "Ver en poe.ninja",
       findBuilds: "Buscar builds",
+      uniqueWheel: "Arma Única",
       ninjaTooltip: "Abrir detalles en poe.ninja",
       eliminated: "Eliminado",
       eliminationRound: "Ronda {current} de {total}",
       eliminationRemaining: "Quedan {count}",
       sacanagem: "¿Estás de broma?",
       sorry: "Perdón",
+      uniqueWheel: "Ruleta de únicos — {label}",
     },
 
     wheel: {
@@ -592,7 +600,7 @@ const TRANSLATIONS = {
         hint: "ベースクラスとアセンダンシー。武器ステージなし。",
       },
       weapon: {
-        title: "ユニーク武器",
+        title: "武器のみ",
         hint: "武器タイプを選び、ユニークのルーレットを回す。",
       },
     },
@@ -666,12 +674,14 @@ const TRANSLATIONS = {
       reminder: "ルーレットの結果を尊重してください",
       viewNinja: "poe.ninja で見る",
       findBuilds: "ビルドを探す",
+      uniqueWheel: "ユニーク武器",
       ninjaTooltip: "poe.ninja で詳細を開く",
       eliminated: "除外",
       eliminationRound: "ラウンド {current} / {total}",
       eliminationRemaining: "残り {count}",
       sacanagem: "ふざけてるの？",
       sorry: "ごめん",
+      uniqueWheel: "{label} ユニークのルーレット",
     },
 
     wheel: {

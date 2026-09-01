@@ -310,9 +310,7 @@ async function applyStageFromUrlConfig(route, stage, baseClass, weaponClass) {
     return;
   }
 
-  if (effectiveStage !== currentStage) {
-    await setStage(effectiveStage);
-  }
+  await setStage(effectiveStage);
 }
 
 async function applyInitialRouteFromUrl() {
@@ -398,6 +396,9 @@ const modalText = document.getElementById("modalText");
 const modalReminder = document.getElementById("modalReminder");
 const modalWeaponDetails = document.getElementById("modalWeaponDetails");
 const modalOk = document.getElementById("modalOk");
+const modalUniqueWheel = document.getElementById("modalUniqueWheel");
+const modalUniqueWheelLabel = document.getElementById("modalUniqueWheelLabel");
+const modalDownloadPng = document.getElementById("modalDownloadPng");
 const modalSacanagemActions = document.getElementById("modalSacanagemActions");
 const modalSacanagemSorry = document.getElementById("modalSacanagemSorry");
 const ninjaLink = document.getElementById("ninjaLink");
@@ -528,6 +529,8 @@ let tickIndex = 0;
 let audioUnlocked = false;
 let isSoundMuted = localStorage.getItem(SOUND_MUTED_STORAGE_KEY) === "1";
 let isSacanagemModalActive = false;
+let isWeaponClassPickModalActive = false;
+let pendingWeaponClassEntry = null;
 let preFinishSelectedSegmentKeys = null;
 
 function getSegmentKey(entry) {
@@ -1265,7 +1268,11 @@ function getSelectionHistoryItems() {
     });
   }
 
-  if (includesWeaponHistory() && selectedWeaponClass && currentStage !== STAGE.WEAPON_CLASS) {
+  if (
+    includesWeaponHistory() &&
+    selectedWeaponClass &&
+    (currentStage !== STAGE.WEAPON_CLASS || isFinished)
+  ) {
     items.push({
       stage: STAGE.WEAPON_CLASS,
       label: selectedWeaponClass.name,
@@ -1298,6 +1305,8 @@ function goBackToStage(targetStage) {
   hideModal();
   isFinished = false;
   pendingElimination = null;
+  pendingWeaponClassEntry = null;
+  isWeaponClassPickModalActive = false;
 
   if (targetStage === STAGE.CHARACTER) {
     selectedBaseClass = null;
@@ -2765,8 +2774,7 @@ function handleSpinComplete(entry) {
     }
 
     if (currentStage === STAGE.WEAPON_CLASS) {
-      playPhaseAdvanceSound();
-      enterUniqueStage(entry.weaponClass);
+      showWeaponClassPickResult(entry);
       return;
     }
   }
@@ -2785,8 +2793,7 @@ function handleSpinComplete(entry) {
   }
 
   if (routeMode === ROUTE.WEAPON && currentStage === STAGE.WEAPON_CLASS) {
-    playPhaseAdvanceSound();
-    enterUniqueStage(entry.weaponClass);
+    showWeaponClassPickResult(entry);
     return;
   }
 
@@ -2816,6 +2823,31 @@ function showStagePickResult(entry) {
   isFinished = isCharacterFlow() || !isFullFlow();
   playFinalSound();
   showModal(message, portrait, true, link, linkLabel, null, entry.icon || null);
+  renderSelectionHistory();
+}
+
+function showWeaponClassPickResult(entry) {
+  pendingWeaponClassEntry = entry;
+  selectedWeaponClass = entry.weaponClass;
+  selectedSegmentKeys = [getSegmentKey(entry)];
+  markWheelCacheDirty();
+  drawWheel();
+
+  isWeaponClassPickModalActive = true;
+  isFinished = false;
+  playFinalSound();
+
+  const message = t("congrats.useWeapons", { label: entry.label.toUpperCase() });
+
+  showModal(message, getEntryImage(entry), true, null, null, null, entry.icon || null);
+
+  if (modalUniqueWheelLabel) {
+    modalUniqueWheelLabel.textContent = t("modal.uniqueWheel", { label: entry.label });
+  }
+
+  modalUniqueWheel?.classList.remove("hidden");
+  modalDownloadPng?.classList.remove("hidden");
+  modalContent.classList.add("is-weapon-class-pick-popup");
   renderSelectionHistory();
 }
 
@@ -2983,7 +3015,10 @@ function showModal(
   modalContent.classList.toggle("is-elimination-popup", message === null && !isFinal);
   isSacanagemModalActive = false;
   modalOk.classList.remove("hidden");
+  modalUniqueWheel?.classList.add("hidden");
+  modalDownloadPng?.classList.remove("hidden");
   modalSacanagemActions?.classList.add("hidden");
+  modalContent.classList.remove("is-weapon-class-pick-popup");
   modalReminder.classList.toggle("hidden", !isFinal);
 
   if (!isFinal) {
@@ -3046,11 +3081,143 @@ function playEliminationEffects() {
 function hideModal() {
   modalOverlay.classList.add("hidden");
   document.body.classList.remove("popup-active");
-  modalContent.classList.remove("is-sacanagem-popup", "is-elimination-popup");
+  modalContent.classList.remove("is-sacanagem-popup", "is-elimination-popup", "is-weapon-class-pick-popup");
   isSacanagemModalActive = false;
+  isWeaponClassPickModalActive = false;
+  pendingWeaponClassEntry = null;
   modalOk.classList.remove("hidden");
+  modalUniqueWheel?.classList.add("hidden");
+  modalDownloadPng?.classList.add("hidden");
   modalSacanagemActions?.classList.add("hidden");
   renderModalWeaponDetails(null);
+}
+
+function waitForExportImages(root) {
+  const images = [...root.querySelectorAll("img")].filter((image) => image.src);
+
+  return Promise.all(
+    images.map(
+      (image) =>
+        new Promise((resolve) => {
+          if (image.complete && image.naturalWidth > 0) {
+            resolve();
+            return;
+          }
+
+          image.onload = () => resolve();
+          image.onerror = () => resolve();
+        })
+    )
+  );
+}
+
+function buildResultExportClone() {
+  const clone = modalContent.cloneNode(true);
+  const isElimination = modalContent.classList.contains("is-elimination-popup");
+  const isDualPortrait = modalContent.classList.contains("is-dual-portrait");
+
+  clone.removeAttribute("id");
+  clone.classList.remove(
+    "is-elimination-popup",
+    "is-sacanagem-popup",
+    "is-weapon-class-pick-popup",
+    "shake",
+    "hidden"
+  );
+  clone.classList.add("is-final-popup", "is-export-capture");
+  clone.classList.toggle("is-dual-portrait", isDualPortrait);
+
+  const clonePortrait = clone.querySelector("#modalPortrait");
+  const cloneClassPortrait = clone.querySelector("#modalClassPortrait");
+
+  if (clonePortrait && modalPortrait?.src) {
+    clonePortrait.src = modalPortrait.src;
+    clonePortrait.alt = modalPortrait.alt;
+    clonePortrait.className = modalPortrait.className;
+  }
+
+  if (cloneClassPortrait) {
+    if (modalClassPortrait && !modalClassPortrait.classList.contains("hidden") && modalClassPortrait.src) {
+      cloneClassPortrait.src = modalClassPortrait.src;
+      cloneClassPortrait.alt = modalClassPortrait.alt;
+      cloneClassPortrait.className = modalClassPortrait.className;
+      clone.classList.add("is-dual-portrait");
+    } else {
+      cloneClassPortrait.classList.add("hidden");
+      clone.classList.remove("is-dual-portrait");
+    }
+  }
+
+  const cloneWeaponDetails = clone.querySelector("#modalWeaponDetails");
+  if (cloneWeaponDetails && modalWeaponDetails) {
+    cloneWeaponDetails.replaceChildren(...modalWeaponDetails.cloneNode(true).childNodes);
+    cloneWeaponDetails.className = modalWeaponDetails.className;
+  }
+
+  const cloneText = clone.querySelector("#modalText");
+  if (cloneText && modalText) {
+    if (isElimination) {
+      cloneText.replaceChildren(...modalText.cloneNode(true).childNodes);
+    } else {
+      cloneText.textContent = modalText.textContent;
+    }
+  }
+
+  clone.querySelector(".popup-actions")?.remove();
+  clone.querySelector(".blood-splatter")?.remove();
+  clone.querySelector(".popup-portrait-frame")?.remove();
+
+  const cloneReminder = clone.querySelector("#modalReminder");
+  if (cloneReminder) {
+    cloneReminder.classList.remove("hidden");
+    cloneReminder.textContent = modalReminder?.textContent || t("modal.reminder");
+  }
+
+  return clone;
+}
+
+async function downloadResultPng() {
+  if (!modalContent || typeof htmlToImage === "undefined") {
+    return;
+  }
+
+  playButtonSound("modalOk");
+
+  const exportRoot = document.createElement("div");
+  exportRoot.className = "result-export-container";
+  exportRoot.setAttribute("aria-hidden", "true");
+
+  const clone = buildResultExportClone();
+  exportRoot.appendChild(clone);
+  document.body.appendChild(exportRoot);
+
+  try {
+    await waitForExportImages(clone);
+
+    const blob = await htmlToImage.toBlob(clone, {
+      pixelRatio: 2,
+      cacheBust: true,
+      backgroundColor: "transparent",
+    });
+
+    if (!blob) {
+      throw new Error("PNG export returned empty blob");
+    }
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `wheelof-result-${Date.now()}.png`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  } catch (error) {
+    console.error("Failed to export result PNG", error);
+  } finally {
+    exportRoot.remove();
+  }
+}
+
+function handleModalDownloadPngClick() {
+  downloadResultPng();
 }
 
 function clearFinalModalPresentation() {
@@ -3080,6 +3247,7 @@ function showSacanagemModal() {
   modalContent.classList.remove("is-final-popup", "is-dual-portrait");
   modalContent.classList.add("is-sacanagem-popup");
   modalOk.classList.add("hidden");
+  modalDownloadPng?.classList.add("hidden");
   modalSacanagemActions?.classList.remove("hidden");
   modalText.replaceChildren();
   modalText.textContent = t("modal.sacanagem");
@@ -3149,9 +3317,22 @@ function handleEliminationWinner(entry) {
   }
 
   if (currentStage === STAGE.WEAPON_CLASS) {
-    playPhaseAdvanceSound();
-    enterUniqueStage(entry.weaponClass);
+    showWeaponClassPickResult(entry);
+    return;
   }
+}
+
+function handleModalUniqueWheelClick() {
+  if (!isWeaponClassPickModalActive || !pendingWeaponClassEntry) {
+    return;
+  }
+
+  playButtonSound("modalOk");
+
+  const entry = pendingWeaponClassEntry;
+  hideModal();
+  playPhaseAdvanceSound();
+  enterUniqueStage(entry.weaponClass);
 }
 
 function handleModalOkClick() {
@@ -3160,6 +3341,16 @@ function handleModalOkClick() {
   }
 
   playButtonSound("modalOk");
+
+  if (isWeaponClassPickModalActive) {
+    pendingWeaponClassEntry = null;
+    isWeaponClassPickModalActive = false;
+    isFinished = true;
+    hideModal();
+    lockSelector();
+    renderSelectionHistory();
+    return;
+  }
 
   if (isFinished) {
     hideModal();
@@ -3380,6 +3571,8 @@ function bindEvents() {
   wheelCanvas.addEventListener("pointerup", handleWheelPointerUp);
   wheelCanvas.addEventListener("pointercancel", handleWheelPointerCancel);
   modalOk.addEventListener("click", handleModalOkClick);
+  modalUniqueWheel?.addEventListener("click", handleModalUniqueWheelClick);
+  modalDownloadPng?.addEventListener("click", handleModalDownloadPngClick);
   modalSacanagemSorry?.addEventListener("click", handleSacanagemSorry);
   modeToggleSwitch?.addEventListener("click", handleModeToggleClick);
   selectorToggle.addEventListener("click", toggleAllSegments);
