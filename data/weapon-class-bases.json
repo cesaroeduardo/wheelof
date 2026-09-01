@@ -1,0 +1,62 @@
+{
+  "bow": {
+    "baseType": "Heavy Bow",
+    "wheelImage": "images/weapon-bases/bow.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow13.webp"
+  },
+  "crossbow": {
+    "baseType": "Tense Crossbow",
+    "wheelImage": "images/weapon-bases/crossbow.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow02.webp"
+  },
+  "dagger": {
+    "baseType": "Glass Shank",
+    "wheelImage": "images/weapon-bases/dagger.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger01.webp"
+  },
+  "mace-one-hand": {
+    "baseType": "Flanged Mace",
+    "wheelImage": "images/weapon-bases/mace-one-hand.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace03.webp"
+  },
+  "mace-two-hand": {
+    "baseType": "Giant Maul",
+    "wheelImage": "images/weapon-bases/mace-two-hand.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace13.webp"
+  },
+  "quarterstaff": {
+    "baseType": "Long Quarterstaff",
+    "wheelImage": "images/weapon-bases/quarterstaff.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff02.webp"
+  },
+  "sceptre": {
+    "baseType": "Omen Sceptre",
+    "wheelImage": "images/weapon-bases/sceptre.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/Basetypes/Sceptre04.webp"
+  },
+  "spear": {
+    "baseType": "Hunting Spear",
+    "wheelImage": "images/weapon-bases/spear.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear03.webp"
+  },
+  "staff": {
+    "baseType": "Chiming Staff",
+    "wheelImage": "images/weapon-bases/staff.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff06.webp"
+  },
+  "sword-one-hand": {
+    "baseType": "Shortsword",
+    "wheelImage": "images/weapon-bases/sword-one-hand.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword01.webp"
+  },
+  "talisman": {
+    "baseType": "Lumbering Talisman",
+    "wheelImage": "images/weapon-bases/talisman.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Talismans/LumberingTalisman.webp"
+  },
+  "wand": {
+    "baseType": "Attuned Wand",
+    "wheelImage": "images/weapon-bases/wand.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand03.webp"
+  }
+}

@@ -404,6 +404,10 @@ let selectedSegmentKeys = [];
 let segmentImages = new Map();
 let segmentColors = new Map();
 let blurredImageCache = new Map();
+const imageUrlCache = new Map();
+const imageColorCache = new Map();
+let colorExtractionFrame = null;
+let stageLoadToken = 0;
 let wheelRotation = 0;
 let isSpinning = false;
 let isClassicMode = true;
@@ -569,11 +573,17 @@ function updateSoundToggleVisuals() {
     return;
   }
 
-  const labelKey = isSoundMuted ? "soundUnmute" : "soundMute";
+  const labelKey = isSoundMuted ? "soundOff" : "soundOn";
+  const labelText = t(labelKey);
   soundToggleButton.classList.toggle("is-muted", isSoundMuted);
   soundToggleButton.setAttribute("aria-pressed", String(isSoundMuted));
-  soundToggleButton.setAttribute("aria-label", t(labelKey));
-  soundToggleButton.setAttribute("title", t(labelKey));
+  soundToggleButton.setAttribute("aria-label", labelText);
+  soundToggleButton.setAttribute("title", labelText);
+
+  const labelElement = soundToggleButton.querySelector(".sound-toggle-label");
+  if (labelElement) {
+    labelElement.textContent = labelText;
+  }
 }
 
 function setSoundMuted(muted) {
@@ -773,8 +783,8 @@ function getWeaponClassEntries() {
   return dataset.weaponClasses.map((weaponClass) => ({
     key: weaponClass.id,
     label: weaponClass.name,
-    icon: weaponClass.weapons[0]?.icon || PLACEHOLDER_ICON,
-    wheelImage: weaponClass.weapons[0]?.icon || PLACEHOLDER_ICON,
+    icon: weaponClass.wheelImage || weaponClass.weapons[0]?.icon || PLACEHOLDER_ICON,
+    wheelImage: weaponClass.wheelImage || weaponClass.weapons[0]?.icon || PLACEHOLDER_ICON,
     meta: t("meta.uniques", { count: weaponClass.weapons.length }),
     weaponClass,
   }));
@@ -973,7 +983,7 @@ function updateStageChrome(stage) {
   }
 }
 
-function setStage(stage) {
+async function setStage(stage) {
   currentStage = stage;
   isFinished = false;
   pendingElimination = null;
@@ -988,15 +998,24 @@ function setStage(stage) {
   renderSelector();
   updateSelectorToggleText();
   updateModeToggleVisuals();
+
+  wheelGame?.classList.add("is-loading-segments");
+
+  const loadToken = ++stageLoadToken;
+
+  try {
+    await preloadSegmentImages();
+  } catch {
+    // Keep the wheel usable even if some images fail to load.
+  }
+
+  if (loadToken !== stageLoadToken) {
+    return;
+  }
+
   markWheelCacheDirty();
   drawWheel();
-
-  preloadSegmentImages()
-    .catch(() => {})
-    .finally(() => {
-      markWheelCacheDirty();
-      drawWheel();
-    });
+  wheelGame?.classList.remove("is-loading-segments");
 
   syncAppUrl();
   renderSelectionHistory();
@@ -1064,7 +1083,7 @@ function getSelectionHistoryItems() {
     items.push({
       stage: STAGE.WEAPON_CLASS,
       label: selectedWeaponClass.name,
-      image: selectedWeaponClass.weapons?.[0]?.icon || PLACEHOLDER_ICON,
+      image: selectedWeaponClass.wheelImage || selectedWeaponClass.weapons?.[0]?.icon || PLACEHOLDER_ICON,
       isIcon: true,
     });
   }
@@ -1258,6 +1277,27 @@ function setSelectorToggle(toggle, isSelected) {
   toggle.alt = isSelected ? t("selector.selected") : t("selector.notSelected");
 }
 
+function getWeaponClassPreviewIcons(weaponClass, maxIcons = 6) {
+  const weapons = weaponClass?.weapons || [];
+
+  if (weapons.length === 0) {
+    return [PLACEHOLDER_ICON];
+  }
+
+  if (weapons.length <= maxIcons) {
+    return weapons.map((weapon) => weapon.icon || PLACEHOLDER_ICON);
+  }
+
+  const icons = [];
+
+  for (let index = 0; index < maxIcons; index += 1) {
+    const weaponIndex = Math.floor((index * weapons.length) / maxIcons);
+    icons.push(weapons[weaponIndex].icon || PLACEHOLDER_ICON);
+  }
+
+  return icons;
+}
+
 function getSelectorPreviewImage(entry) {
   if (entry.finalArtwork || entry.baseClass || entry.ascendancy) {
     return getFinalArtwork(entry);
@@ -1267,7 +1307,7 @@ function getSelectorPreviewImage(entry) {
 }
 
 let selectorPreviewFloat = null;
-let selectorPreviewImage = null;
+let selectorPreviewImages = null;
 let selectorPreviewDetails = null;
 let selectorPreviewName = null;
 let selectorPreviewBase = null;
@@ -1332,7 +1372,8 @@ function ensureSelectorPreviewFloat() {
   const body = document.createElement("div");
   body.className = "selector-preview-body";
 
-  selectorPreviewImage = document.createElement("img");
+  selectorPreviewImages = document.createElement("div");
+  selectorPreviewImages.className = "selector-preview-images";
 
   selectorPreviewDetails = document.createElement("div");
   selectorPreviewDetails.className = "selector-preview-details hidden";
@@ -1359,7 +1400,7 @@ function ensureSelectorPreviewFloat() {
     selectorPreviewMods,
     selectorPreviewFlavour
   );
-  body.append(selectorPreviewImage, selectorPreviewDetails);
+  body.append(selectorPreviewImages, selectorPreviewDetails);
   selectorPreviewFloat.append(body);
   document.body.append(selectorPreviewFloat);
 
@@ -1397,6 +1438,18 @@ function positionSelectorPreviewFloat(clientX, clientY) {
 }
 
 function renderSelectorPreviewDetails(entry) {
+  if (entry.weaponClass) {
+    selectorPreviewName.textContent = getSegmentLabel(entry);
+    selectorPreviewBase.textContent = entry.meta || "";
+    selectorPreviewRequirements.classList.add("hidden");
+    selectorPreviewMods.replaceChildren();
+    selectorPreviewMods.classList.add("hidden");
+    selectorPreviewFlavour.classList.add("hidden");
+    selectorPreviewDetails.classList.remove("hidden");
+    selectorPreviewFloat.classList.add("has-details");
+    return;
+  }
+
   const hasDetails = renderUniqueWeaponDetails(entry.weapon, {
     name: selectorPreviewName,
     base: selectorPreviewBase,
@@ -1448,6 +1501,53 @@ function renderModalWeaponDetails(weapon) {
   modalWeaponDetails.classList.remove("hidden");
 }
 
+function renderSelectorPreviewImages(entry, onReady) {
+  selectorPreviewImages.replaceChildren();
+
+  const images = entry.weaponClass
+    ? getWeaponClassPreviewIcons(entry.weaponClass).map((src) => {
+        const image = document.createElement("img");
+        image.src = src;
+        image.alt = "";
+        return image;
+      })
+    : [
+        (() => {
+          const image = document.createElement("img");
+          image.src = getSelectorPreviewImage(entry);
+          image.alt = getSegmentLabel(entry);
+          return image;
+        })(),
+      ];
+
+  images.forEach((image) => {
+    selectorPreviewImages.append(image);
+  });
+
+  let pending = images.filter((image) => !image.complete).length;
+
+  if (pending === 0) {
+    onReady?.();
+    return;
+  }
+
+  const finishLoading = () => {
+    pending -= 1;
+    if (pending <= 0) {
+      onReady?.();
+    }
+  };
+
+  images.forEach((image) => {
+    if (image.complete) {
+      return;
+    }
+
+    image.onload = finishLoading;
+    image.onerror = finishLoading;
+  });
+}
+
 function showSelectorItemPreview(item, entry, clientX, clientY) {
   if (isSelectorLocked) {
     return;
@@ -1455,30 +1555,27 @@ function showSelectorItemPreview(item, entry, clientX, clientY) {
 
   ensureSelectorPreviewFloat();
 
-  const previewSrc = getSelectorPreviewImage(entry);
-  const isItemIcon = Boolean(entry.weapon || entry.weaponClass);
+  const isWeaponClassPreview = Boolean(entry.weaponClass);
+  const isItemIcon = Boolean(entry.weapon);
   const pointerX = clientX ?? selectorPreviewPointer.x;
   const pointerY = clientY ?? selectorPreviewPointer.y;
 
-  selectorPreviewImage.src = previewSrc;
-  selectorPreviewImage.alt = getSegmentLabel(entry);
+  selectorPreviewFloat.classList.toggle("is-weapon-class-preview", isWeaponClassPreview);
   selectorPreviewFloat.classList.toggle("is-item-icon", isItemIcon);
-  selectorPreviewFloat.classList.toggle("is-class-art", !isItemIcon);
+  selectorPreviewFloat.classList.toggle("is-class-art", !isWeaponClassPreview && !isItemIcon);
   renderSelectorPreviewDetails(entry);
+  renderSelectorPreviewImages(entry, () => {
+    positionSelectorPreviewFloat(selectorPreviewPointer.x, selectorPreviewPointer.y);
+  });
   selectorPreviewFloat.classList.remove("hidden");
   positionSelectorPreviewFloat(pointerX, pointerY);
-
-  if (!selectorPreviewImage.complete) {
-    selectorPreviewImage.onload = () => {
-      positionSelectorPreviewFloat(selectorPreviewPointer.x, selectorPreviewPointer.y);
-    };
-  }
 }
 
 function hideSelectorPreviewFloat() {
-  if (selectorPreviewImage) {
-    selectorPreviewImage.onload = null;
-  }
+  selectorPreviewImages?.querySelectorAll("img").forEach((image) => {
+    image.onload = null;
+    image.onerror = null;
+  });
 
   selectorPreviewFloat?.classList.add("hidden");
 }
@@ -1675,8 +1772,33 @@ function showLoaderError(error) {
   }
 }
 
+function isRemoteImageSrc(src) {
+  return /^https?:\/\//.test(src || "");
+}
+
 function loadImage(src, timeoutMs = 4000) {
-  return new Promise((resolve) => {
+  const url = src || PLACEHOLDER_ICON;
+  const cached = imageUrlCache.get(url);
+
+  if (cached instanceof HTMLImageElement) {
+    if (cached.complete && cached.naturalWidth > 0) {
+      return Promise.resolve(cached);
+    }
+
+    if (cached.dataset.failed === "1") {
+      return Promise.resolve(null);
+    }
+  }
+
+  if (cached instanceof Promise) {
+    return cached;
+  }
+
+  const effectiveTimeout = isRemoteImageSrc(url)
+    ? timeoutMs
+    : Math.min(timeoutMs, 1500);
+
+  const promise = new Promise((resolve) => {
     const image = new Image();
     let settled = false;
 
@@ -1687,21 +1809,74 @@ function loadImage(src, timeoutMs = 4000) {
 
       settled = true;
       window.clearTimeout(timer);
+
+      if (result instanceof HTMLImageElement) {
+        imageUrlCache.set(url, result);
+      } else {
+        image.dataset.failed = "1";
+        imageUrlCache.set(url, image);
+      }
+
       resolve(result);
     };
 
-    const timer = window.setTimeout(() => finish(null), timeoutMs);
+    const timer = window.setTimeout(() => finish(null), effectiveTimeout);
 
     image.onload = () => finish(image);
     image.onerror = () => finish(null);
-    image.src = src || PLACEHOLDER_ICON;
+    image.src = url;
   });
+
+  imageUrlCache.set(url, promise);
+  return promise;
+}
+
+function scheduleSegmentColorExtraction() {
+  if (colorExtractionFrame !== null) {
+    window.cancelIdleCallback(colorExtractionFrame);
+    colorExtractionFrame = null;
+  }
+
+  const entries = [...segmentImages.entries()];
+  let index = 0;
+
+  const processBatch = (deadline) => {
+    while (index < entries.length) {
+      if (deadline && deadline.timeRemaining() <= 0) {
+        colorExtractionFrame = window.requestIdleCallback(processBatch);
+        return;
+      }
+
+      const [key, image] = entries[index];
+      index += 1;
+
+      const cachedColor = imageColorCache.get(image.src);
+      if (cachedColor) {
+        segmentColors.set(key, cachedColor);
+        continue;
+      }
+
+      const color = safeExtractDominantColor(image);
+      imageColorCache.set(image.src, color);
+      segmentColors.set(key, color);
+    }
+
+    colorExtractionFrame = null;
+    markWheelCacheDirty();
+    drawWheel();
+  };
+
+  if ("requestIdleCallback" in window) {
+    colorExtractionFrame = window.requestIdleCallback(processBatch);
+    return;
+  }
+
+  window.setTimeout(() => processBatch(null), 0);
 }
 
 function preloadSegmentImages() {
   segmentImages = new Map();
   segmentColors = new Map();
-  blurredImageCache = new Map();
 
   const promises = getActiveEntries().map(async (entry) => {
     const key = getSegmentKey(entry);
@@ -1718,10 +1893,41 @@ function preloadSegmentImages() {
     }
 
     segmentImages.set(key, loadedImage);
-    segmentColors.set(key, safeExtractDominantColor(loadedImage));
+    segmentColors.set(
+      key,
+      imageColorCache.get(loadedImage.src) || { ...DEFAULT_SEGMENT_COLOR }
+    );
   });
 
-  return Promise.all(promises);
+  return Promise.all(promises).then(() => {
+    scheduleSegmentColorExtraction();
+  });
+}
+
+function prefetchCommonWheelImages() {
+  const urls = new Set();
+
+  characterData?.baseClasses?.forEach((baseClass) => {
+    [baseClass.wheelImage, baseClass.icon, baseClass.finalArtwork]
+      .filter(Boolean)
+      .forEach((src) => urls.add(src));
+
+    baseClass.ascendancies?.forEach((ascendancy) => {
+      [ascendancy.wheelImage, ascendancy.icon, ascendancy.finalArtwork]
+        .filter(Boolean)
+        .forEach((src) => urls.add(src));
+    });
+  });
+
+  dataset?.weaponClasses?.forEach((weaponClass) => {
+    [weaponClass.wheelImage, weaponClass.weapons?.[0]?.icon]
+      .filter(Boolean)
+      .forEach((src) => urls.add(src));
+  });
+
+  urls.forEach((src) => {
+    loadImage(src).catch(() => {});
+  });
 }
 
 function safeExtractDominantColor(image) {
@@ -1734,7 +1940,7 @@ function safeExtractDominantColor(image) {
 
 function getBlurredImageCache(image, key) {
   const isUniqueWheel = isUniqueWeaponWheelStage();
-  const cacheKey = isUniqueWheel ? `${key}:unique` : key;
+  const cacheKey = isUniqueWheel ? `${image.src}:unique` : `${image.src}:normal`;
 
   if (blurredImageCache.has(cacheKey)) {
     return blurredImageCache.get(cacheKey);
@@ -1899,7 +2105,16 @@ function isUniqueWeaponWheelStage() {
   return currentStage === STAGE.UNIQUE && Boolean(selectedWeaponClass);
 }
 
+function isWeaponClassWheelStage() {
+  return currentStage === STAGE.WEAPON_CLASS;
+}
+
+function isWeaponItemWheelStage() {
+  return isWeaponClassWheelStage() || isUniqueWeaponWheelStage();
+}
+
 const UNIQUE_WHEEL_CENTER_LIFT = 0.2;
+const WEAPON_ITEM_WHEEL_IMAGE_SCALE = 0.7;
 
 function getSegmentAnchorPoint(midAngle, radius, radialFactor, lift = 0) {
   const distance = radius * radialFactor * (1 + lift);
@@ -1968,7 +2183,9 @@ function fillSegmentBackground(context, entry, radius, segmentAngle) {
           : midAngle + Math.PI / 2
       );
 
-      const backgroundSize = radius * (isUniqueWheel ? 2.45 : 1.55);
+      const backgroundScale = isWeaponItemWheelStage() ? WEAPON_ITEM_WHEEL_IMAGE_SCALE : 1;
+      const backgroundSize =
+        radius * (isUniqueWheel ? 2.45 : 1.55) * backgroundScale;
       context.drawImage(
         blurredImage,
         -backgroundSize / 2,
@@ -2002,7 +2219,8 @@ function fillSegmentBackground(context, entry, radius, segmentAngle) {
           : midAngle + Math.PI / 2
       );
 
-      const glowSize = radius * 0.9;
+      const glowScale = isWeaponClassWheelStage() ? WEAPON_ITEM_WHEEL_IMAGE_SCALE : 1;
+      const glowSize = radius * 0.9 * glowScale;
       const glowDimensions = fitImageDimensions(image, glowSize);
       context.drawImage(
         image,
@@ -2055,13 +2273,15 @@ function drawSegmentContent(context, entry, radius, segmentAngle, total) {
   }
 
   if (image) {
-    const maxSize = radialStage
-      ? compact
-        ? radius * 1.05
-        : radius * 1.65
-      : compact
-        ? radius * 0.5
-        : radius * 0.88;
+    const itemWheelScale = isWeaponItemWheelStage() ? WEAPON_ITEM_WHEEL_IMAGE_SCALE : 1;
+    const maxSize =
+      (radialStage
+        ? compact
+          ? radius * 1.05
+          : radius * 1.65
+        : compact
+          ? radius * 0.5
+          : radius * 0.88) * itemWheelScale;
     const { drawWidth, drawHeight } = fitImageDimensions(image, maxSize);
 
     context.shadowColor = "rgba(0, 0, 0, 0.55)";
@@ -2947,6 +3167,7 @@ async function init() {
     bindEvents();
     updateSoundToggleVisuals();
     await Promise.all([loadDataset(), loadCharacterData()]);
+    prefetchCommonWheelImages();
     hideLoader();
     applyInitialRouteFromUrl();
   } catch (error) {

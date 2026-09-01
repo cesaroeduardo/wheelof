@@ -1,6 +1,6 @@
 {
   "league": "Runes of Aldur",
-  "fetchedAt": "2026-09-01T15:23:08.829Z",
+  "fetchedAt": "2026-09-01T15:29:16.175Z",
   "weaponClasses": [
     {
       "id": "bow",
@@ -239,7 +239,9 @@
             "Dex: 97"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/bow.webp",
+      "representativeBaseType": "Heavy Bow"
     },
     {
       "id": "crossbow",
@@ -359,7 +361,9 @@
             "Dex: 89"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/crossbow.webp",
+      "representativeBaseType": "Tense Crossbow"
     },
     {
       "id": "dagger",
@@ -381,7 +385,9 @@
           ],
           "requirements": []
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/dagger.webp",
+      "representativeBaseType": "Glass Shank"
     },
     {
       "id": "mace-one-hand",
@@ -622,7 +628,9 @@
             "Str: 72"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/mace-one-hand.webp",
+      "representativeBaseType": "Flanged Mace"
     },
     {
       "id": "mace-two-hand",
@@ -896,7 +904,9 @@
             "Str: (97-163)"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/mace-two-hand.webp",
+      "representativeBaseType": "Giant Maul"
     },
     {
       "id": "quarterstaff",
@@ -1062,7 +1072,9 @@
             "Int: 31"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/quarterstaff.webp",
+      "representativeBaseType": "Long Quarterstaff"
     },
     {
       "id": "sceptre",
@@ -1217,7 +1229,9 @@
           ],
           "requirements": []
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/sceptre.webp",
+      "representativeBaseType": "Omen Sceptre"
     },
     {
       "id": "spear",
@@ -1453,7 +1467,9 @@
             "Dex: 76"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/spear.webp",
+      "representativeBaseType": "Hunting Spear"
     },
     {
       "id": "staff",
@@ -1653,7 +1669,9 @@
             "Int: (114-157)"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/staff.webp",
+      "representativeBaseType": "Chiming Staff"
     },
     {
       "id": "sword-one-hand",
@@ -1714,7 +1732,9 @@
             "Dex: 19"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/sword-one-hand.webp",
+      "representativeBaseType": "Shortsword"
     },
     {
       "id": "talisman",
@@ -1857,7 +1877,9 @@
             "Int: (52-81)"
           ]
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/talisman.webp",
+      "representativeBaseType": "Lumbering Talisman"
     },
     {
       "id": "wand",
@@ -2014,7 +2036,9 @@
           ],
           "requirements": []
         }
-      ]
+      ],
+      "wheelImage": "images/weapon-bases/wand.webp",
+      "representativeBaseType": "Attuned Wand"
     }
   ]
 }

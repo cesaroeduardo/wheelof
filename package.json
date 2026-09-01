@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "fetch-uniques": "node scripts/fetch-uniques.mjs"
+    "fetch-uniques": "node scripts/fetch-uniques.mjs",
+    "fetch-weapon-class-bases": "node scripts/fetch-weapon-class-bases.mjs"
   }
 }
