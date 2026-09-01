@@ -411,6 +411,7 @@ const modalText = document.getElementById("modalText");
 const modalReminder = document.getElementById("modalReminder");
 const modalWeaponDetails = document.getElementById("modalWeaponDetails");
 const modalOk = document.getElementById("modalOk");
+const modalOkLabel = modalOk?.querySelector("[data-i18n]");
 const modalUniqueWheel = document.getElementById("modalUniqueWheel");
 const modalUniqueWheelLabel = document.getElementById("modalUniqueWheelLabel");
 const modalDownloadPng = document.getElementById("modalDownloadPng");
@@ -2963,6 +2964,15 @@ function renderEliminationModalContent(entry, roundNumber, totalRounds, remainin
   modalText.append(roundEl, nameEl, eliminatedEl, remainingEl);
 }
 
+function updateModalOkLabel(useRestartLabel) {
+  if (!modalOkLabel) {
+    return;
+  }
+
+  modalOkLabel.dataset.i18n = useRestartLabel ? "modal.restart" : "modal.ok";
+  modalOkLabel.textContent = t(modalOkLabel.dataset.i18n);
+}
+
 function showModal(
   message,
   portraitSrc,
@@ -3059,6 +3069,7 @@ function showModal(
   modalContent.classList.toggle("is-elimination-popup", message === null && !isFinal);
   isSacanagemModalActive = false;
   modalOk.classList.remove("hidden");
+  updateModalOkLabel(isFinal && isFinished && !isWeaponClassPickModalActive);
   modalUniqueWheel?.classList.add("hidden");
   modalDownloadPng?.classList.remove("hidden");
   modalSacanagemActions?.classList.add("hidden");
@@ -3130,6 +3141,7 @@ function hideModal() {
   isWeaponClassPickModalActive = false;
   pendingWeaponClassEntry = null;
   modalOk.classList.remove("hidden");
+  updateModalOkLabel(false);
   modalUniqueWheel?.classList.add("hidden");
   modalDownloadPng?.classList.add("hidden");
   modalSacanagemActions?.classList.add("hidden");
@@ -3137,7 +3149,7 @@ function hideModal() {
 }
 
 function waitForExportImages(root) {
-  const images = [...root.querySelectorAll("img")].filter((image) => image.src);
+  const images = [...root.querySelectorAll("img")].filter((image) => image.getAttribute("src")?.trim());
 
   return Promise.all(
     images.map(
@@ -3153,6 +3165,29 @@ function waitForExportImages(root) {
         })
     )
   );
+}
+
+function cleanupExportImages(root) {
+  root.querySelectorAll("img").forEach((image) => {
+    const src = image.getAttribute("src")?.trim();
+
+    if (!src || image.classList.contains("hidden")) {
+      image.remove();
+    }
+  });
+}
+
+function triggerBlobDownload(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  link.rel = "noopener";
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function buildResultExportClone(userName) {
@@ -3179,6 +3214,8 @@ function buildResultExportClone(userName) {
     clonePortrait.src = modalPortrait.src;
     clonePortrait.alt = modalPortrait.alt;
     clonePortrait.className = "popup-portrait final-popup-image";
+  } else {
+    clonePortrait?.remove();
   }
 
   if (cloneClassPortrait) {
@@ -3188,7 +3225,7 @@ function buildResultExportClone(userName) {
       cloneClassPortrait.className = "popup-portrait final-popup-image";
       clone.classList.add("is-dual-portrait");
     } else {
-      cloneClassPortrait.classList.add("hidden");
+      cloneClassPortrait.remove();
       clone.classList.remove("is-dual-portrait");
     }
   }
@@ -3212,6 +3249,7 @@ function buildResultExportClone(userName) {
   clone.querySelector(".popup-download-action")?.remove();
   clone.querySelector(".blood-splatter")?.remove();
   clone.querySelector(".popup-portrait-frame")?.remove();
+  cleanupExportImages(clone);
 
   const cloneReminder = clone.querySelector("#modalReminder");
   if (cloneReminder) {
@@ -3309,11 +3347,13 @@ async function downloadResultPng(userName) {
   document.body.appendChild(exportRoot);
 
   try {
+    await document.fonts.ready;
     await waitForExportImages(clone);
 
     const blob = await htmlToImage.toBlob(clone, {
       pixelRatio: 2,
       cacheBust: true,
+      skipFonts: true,
       backgroundColor: "transparent",
     });
 
@@ -3322,11 +3362,7 @@ async function downloadResultPng(userName) {
     }
 
     const safeName = sanitizeExportFileName(userName) || "result";
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = `wheelof-${safeName}-${Date.now()}.png`;
-    link.click();
-    URL.revokeObjectURL(link.href);
+    triggerBlobDownload(blob, `wheelof-${safeName}-${Date.now()}.png`);
   } catch (error) {
     console.error("Failed to export result PNG", error);
   } finally {
@@ -3477,23 +3513,8 @@ function handleModalOkClick() {
   }
 
   if (isFinished) {
-    hideModal();
-
-    const restoredSelection = restorePreFinishSelection();
-    if (restoredSelection) {
-      markWheelCacheDirty();
-      drawWheel();
-      updateSelectorToggleText();
-    }
-
-    if (!isFullFlow()) {
-      isFinished = false;
-      unlockSelector();
-      renderSelector();
-    } else if (restoredSelection) {
-      renderSelector();
-    }
-
+    playButtonSound("restart");
+    window.location.replace(window.location.pathname);
     return;
   }
 

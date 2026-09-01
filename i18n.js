@@ -109,6 +109,7 @@ const TRANSLATIONS = {
 
     modal: {
       ok: "OK",
+      restart: "Restart",
       reminder: "REMEMBER TO RESPECT THE WHEEL",
       viewNinja: "View on poe.ninja",
       findBuilds: "Find Builds",
@@ -266,6 +267,7 @@ const TRANSLATIONS = {
 
     modal: {
       ok: "OK",
+      restart: "Reiniciar",
       reminder: "LEMBRE-SE DE RESPEITAR A ROLETA",
       viewNinja: "Ver no poe.ninja",
       findBuilds: "Buscar Builds",
@@ -424,6 +426,7 @@ const TRANSLATIONS = {
 
     modal: {
       ok: "OK",
+      restart: "Recommencer",
       reminder: "N'OUBLIEZ PAS DE RESPECTER LA ROUE",
       viewNinja: "Voir sur poe.ninja",
       findBuilds: "Trouver des builds",
@@ -582,6 +585,7 @@ const TRANSLATIONS = {
 
     modal: {
       ok: "OK",
+      restart: "Reiniciar",
       reminder: "RECUERDA RESPETAR LA RULETA",
       viewNinja: "Ver en poe.ninja",
       findBuilds: "Buscar builds",
@@ -740,6 +744,7 @@ const TRANSLATIONS = {
 
     modal: {
       ok: "OK",
+      restart: "リスタート",
       reminder: "ルーレットの結果を尊重してください",
       viewNinja: "poe.ninja で見る",
       findBuilds: "ビルドを探す",
