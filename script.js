@@ -3085,12 +3085,12 @@ function showEliminatedResult(entry) {
 
   showModal(
     null,
-    entry.icon || getEntryImage(entry),
+    getEntryImage(entry),
     false,
     null,
     t("modal.viewNinja"),
     null,
-    null,
+    entry.icon || null,
     null,
     getSegmentLabel(entry)
   );
