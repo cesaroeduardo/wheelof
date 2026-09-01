@@ -569,6 +569,52 @@ canvas.is-dragging {
   margin-top: var(--space-sm);
 }
 
+.popup-download-action {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.popup-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+  min-height: 0;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  color: rgba(245, 225, 153, 0.5);
+  font: inherit;
+  font-size: clamp(0.68rem, 1vw, 0.8rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(245, 225, 153, 0.18);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.popup-download-button:hover {
+  color: rgba(245, 225, 153, 0.82);
+  border-bottom-color: rgba(245, 225, 153, 0.42);
+}
+
+.popup-download-button:active {
+  opacity: 0.75;
+}
+
+.popup-download-button.hidden {
+  display: none;
+}
+
+.is-final-popup .popup-download-action {
+  margin-top: 2px;
+}
+
 .is-elimination-popup {
   min-width: min(380px, 94vw);
   max-width: min(480px, 94vw);
@@ -1457,6 +1503,95 @@ body.loading .selection-history-panel {
 .is-export-capture .popup-reminder {
   font-size: 1.4rem !important;
   margin: 0 !important;
+}
+
+.is-export-capture .popup-export-pact {
+  font-size: 1.15rem !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.03em;
+  color: rgba(255, 248, 237, 0.9);
+  margin: 0 !important;
+  text-align: center;
+}
+
+.name-prompt-overlay {
+  z-index: 110;
+}
+
+.name-prompt-content {
+  width: min(92vw, 520px);
+  max-width: min(92vw, 520px);
+  gap: 18px;
+}
+
+.name-prompt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  color: rgba(255, 248, 237, 0.88);
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  text-align: left;
+}
+
+.name-prompt-input {
+  width: 100%;
+  padding: 12px 14px;
+  color: #f5e199;
+  font: inherit;
+  background: rgba(8, 10, 16, 0.72);
+  border: 1px solid rgba(245, 225, 153, 0.35);
+  outline: none;
+}
+
+.name-prompt-input:focus {
+  border-color: rgba(245, 225, 153, 0.72);
+  box-shadow: 0 0 0 2px rgba(245, 225, 153, 0.15);
+}
+
+.name-prompt-input.is-invalid {
+  border-color: rgba(212, 36, 36, 0.85);
+}
+
+.name-prompt-actions {
+  margin-top: 0;
+}
+
+.name-prompt-cancel-action {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.name-prompt-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+  min-height: 0;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  color: rgba(245, 225, 153, 0.5);
+  font: inherit;
+  font-size: clamp(0.68rem, 1vw, 0.8rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(245, 225, 153, 0.18);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.name-prompt-cancel-button:hover {
+  color: rgba(245, 225, 153, 0.82);
+  border-bottom-color: rgba(245, 225, 153, 0.42);
+}
+
+.name-prompt-cancel-button:active {
+  opacity: 0.75;
 }
 
 .is-export-capture .unique-weapon-details-base {

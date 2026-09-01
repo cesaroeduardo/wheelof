@@ -160,8 +160,8 @@
                     <span class="route-picker-button-label" data-i18n="route.full.title"></span>
                   </button>
 
-                  <button id="routeCharacterOnlyButton" class="route-picker-button" type="button">
-                    <span class="route-picker-button-label" data-i18n="route.character.title"></span>
+                  <button id="routeAscensionsButton" class="route-picker-button" type="button">
+                    <span class="route-picker-button-label" data-i18n="route.ascensions.title"></span>
                   </button>
 
                   <button id="routeWeaponButton" class="route-picker-button" type="button">
@@ -288,11 +288,6 @@
               </button>
             </div>
 
-            <button id="modalDownloadPng" class="popup-button hidden" type="button">
-              <img src="images/ok.png" alt="" class="popup-button-bg" aria-hidden="true" />
-              <span data-i18n="modal.downloadPng"></span>
-            </button>
-
             <a
               id="ninjaLink"
               class="popup-button hidden tooltip"
@@ -304,6 +299,42 @@
               <span id="ninjaLinkLabel" data-i18n="modal.viewNinja"></span>
               <span class="tooltip-box" data-i18n="modal.ninjaTooltip"></span>
             </a>
+          </div>
+
+          <div class="popup-download-action">
+            <button id="modalDownloadPng" class="popup-download-button hidden" type="button">
+              <span data-i18n="modal.downloadPng"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="namePromptOverlay" class="popup name-prompt-overlay hidden">
+      <div class="popup-window">
+        <div class="popup-content name-prompt-content">
+          <div class="popup-title" data-i18n="modal.namePromptTitle"></div>
+          <label class="name-prompt-field" for="namePromptInput">
+            <span data-i18n="modal.namePromptLabel"></span>
+            <input
+              id="namePromptInput"
+              class="name-prompt-input"
+              type="text"
+              maxlength="40"
+              autocomplete="name"
+              data-i18n-placeholder="modal.namePromptPlaceholder"
+            />
+          </label>
+          <div class="popup-actions name-prompt-actions">
+            <button id="namePromptConfirm" class="popup-button" type="button">
+              <img src="images/ok.png" alt="" class="popup-button-bg" aria-hidden="true" />
+              <span data-i18n="modal.namePromptConfirm"></span>
+            </button>
+          </div>
+          <div class="name-prompt-cancel-action">
+            <button id="namePromptCancel" class="name-prompt-cancel-button" type="button">
+              <span data-i18n="modal.namePromptCancel"></span>
+            </button>
           </div>
         </div>
       </div>
