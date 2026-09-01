@@ -406,6 +406,7 @@ const soundToggleButton = document.getElementById("soundToggle");
 
 const POE_ALERTS_DIR = "sounds/poe-alerts";
 const SOUND_MUTED_STORAGE_KEY = "wheelof-sound-muted";
+const ELIMINATION_MODE_STORAGE_KEY = "wheelof-elimination-mode";
 const RESULT_SOUND_SRC = `${POE_ALERTS_DIR}/AlertSound6.mp3`;
 const PHASE_ADVANCE_SOUND_SRC = `${POE_ALERTS_DIR}/AlertSound3.mp3`;
 const SACANAGEM_SOUND_SRC = "sounds/luigi-hmm.mp3";
@@ -483,7 +484,28 @@ let colorExtractionFrame = null;
 let stageLoadToken = 0;
 let wheelRotation = 0;
 let isSpinning = false;
-let isClassicMode = true;
+function loadStoredClassicMode() {
+  if (!ELIMINATION_MODE_ENABLED) {
+    return true;
+  }
+
+  const stored = localStorage.getItem(ELIMINATION_MODE_STORAGE_KEY);
+  if (stored === null) {
+    return true;
+  }
+
+  return stored !== "1";
+}
+
+function saveEliminationModePreference() {
+  if (!ELIMINATION_MODE_ENABLED) {
+    return;
+  }
+
+  localStorage.setItem(ELIMINATION_MODE_STORAGE_KEY, isClassicMode ? "0" : "1");
+}
+
+let isClassicMode = loadStoredClassicMode();
 let isSelectorLocked = false;
 let isFinished = false;
 let pendingElimination = null;
@@ -2846,7 +2868,11 @@ function renderEliminationModalContent(entry, roundNumber, totalRounds, remainin
 
   const nameEl = document.createElement("div");
   nameEl.className = "elimination-name";
-  nameEl.textContent = getSegmentLabel(entry);
+
+  const nameTextEl = document.createElement("span");
+  nameTextEl.className = "elimination-name-text";
+  nameTextEl.textContent = getSegmentLabel(entry);
+  nameEl.append(nameTextEl);
 
   const eliminatedEl = document.createElement("div");
   eliminatedEl.className = "eliminated-text";
@@ -3338,6 +3364,7 @@ function handleModeToggleClick() {
   isClassicMode = !isClassicMode;
   eliminationRoundNumber = 0;
   eliminationTotalCount = 0;
+  saveEliminationModePreference();
   updateModeToggleVisuals();
 }
 
