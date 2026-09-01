@@ -1417,6 +1417,72 @@ body.loading .selection-history-panel {
   flex-shrink: 0;
 }
 
+.result-export-container {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.is-export-capture {
+  width: 1180px !important;
+  max-width: 1180px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 46px 64px !important;
+  gap: 20px !important;
+}
+
+.is-export-capture .popup-title {
+  font-size: 2rem !important;
+  margin: 0 !important;
+}
+
+.is-export-capture .popup-portrait-wrapper {
+  height: 560px !important;
+  max-height: 560px !important;
+  min-height: 560px !important;
+}
+
+.is-export-capture .final-popup-image {
+  max-height: 100% !important;
+  height: 100% !important;
+}
+
+.is-export-capture.is-dual-portrait .final-popup-image {
+  max-width: 48% !important;
+}
+
+.is-export-capture .popup-reminder {
+  font-size: 1.4rem !important;
+  margin: 0 !important;
+}
+
+.is-export-capture .unique-weapon-details-base {
+  font-size: 0.82rem !important;
+}
+
+.is-export-capture .unique-weapon-details-mods li {
+  font-size: 0.82rem !important;
+}
+
+.is-export-capture .unique-weapon-details-flavour {
+  font-size: 0.78rem !important;
+}
+
+.is-export-capture .elimination-name-text {
+  animation: none;
+  color: rgba(245, 225, 153, 0.42);
+  opacity: 0.72;
+}
+
+.is-export-capture .elimination-name-text::after {
+  animation: none;
+  width: 100%;
+  opacity: 1;
+}
+
 .class-selector-toggle {
   position: relative;
   align-self: center;
