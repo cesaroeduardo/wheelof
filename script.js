@@ -3133,14 +3133,14 @@ function buildResultExportClone() {
   if (clonePortrait && modalPortrait?.src) {
     clonePortrait.src = modalPortrait.src;
     clonePortrait.alt = modalPortrait.alt;
-    clonePortrait.className = modalPortrait.className;
+    clonePortrait.className = "popup-portrait final-popup-image";
   }
 
   if (cloneClassPortrait) {
     if (modalClassPortrait && !modalClassPortrait.classList.contains("hidden") && modalClassPortrait.src) {
       cloneClassPortrait.src = modalClassPortrait.src;
       cloneClassPortrait.alt = modalClassPortrait.alt;
-      cloneClassPortrait.className = modalClassPortrait.className;
+      cloneClassPortrait.className = "popup-portrait final-popup-image";
       clone.classList.add("is-dual-portrait");
     } else {
       cloneClassPortrait.classList.add("hidden");
