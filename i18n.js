@@ -19,6 +19,19 @@ const TRANSLATIONS = {
       title: "How do you want to spin the wheel?",
       subtitle: "Choose a path to get started.",
     },
+    playMode: {
+      label: "Play mode",
+      single: "Individual",
+      multi: "Multiple",
+      participantsLabel: "Participant names (one per line)",
+      participantsPlaceholder: "Alice\nBob\nCharlie",
+      participantsHint: "Enter 2 to 4 names to spin multiple wheels at once.",
+      participantsError: "Enter at least 2 participant names.",
+      participantsErrorMax: "You can add up to {max} participants.",
+      spinAll: "Spin All",
+      resultsTitle: "Results",
+      resultLine: "{name}: {label}",
+    },
     route: {
       full: {
         title: "Class + Weapon",
@@ -95,7 +108,7 @@ const TRANSLATIONS = {
     footer: {
       madeWithHeart: "Made with ♥ by",
       basedOnProject: "100% based on the",
-      restart: "Restart",
+      restart: "Restart Path",
     },
 
     mode: {
@@ -180,6 +193,19 @@ const TRANSLATIONS = {
       title: "Como você quer girar a roleta?",
       subtitle: "Escolha um caminho para começar.",
     },
+    playMode: {
+      label: "Modo de jogo",
+      single: "Individual",
+      multi: "Múltiplo",
+      participantsLabel: "Nomes dos participantes (um por linha)",
+      participantsPlaceholder: "João\nMaria\nPedro",
+      participantsHint: "Digite de 2 a 4 nomes para girar várias roletas ao mesmo tempo.",
+      participantsError: "Digite pelo menos 2 nomes de participantes.",
+      participantsErrorMax: "É possível adicionar no máximo {max} participantes.",
+      spinAll: "Girar Todas",
+      resultsTitle: "Resultados",
+      resultLine: "{name}: {label}",
+    },
     route: {
       full: {
         title: "Classe + Arma",
@@ -256,7 +282,7 @@ const TRANSLATIONS = {
     footer: {
       madeWithHeart: "Feito com ♥ por",
       basedOnProject: "Baseado 100% no projeto",
-      restart: "Reiniciar",
+      restart: "Reiniciar Path",
     },
 
     mode: {
@@ -342,6 +368,19 @@ const TRANSLATIONS = {
       title: "Comment voulez-vous faire tourner la roue ?",
       subtitle: "Choisissez un parcours pour commencer.",
     },
+    playMode: {
+      label: "Mode de jeu",
+      single: "Individuel",
+      multi: "Multiple",
+      participantsLabel: "Noms des participants (un par ligne)",
+      participantsPlaceholder: "Alice\nBob\nCharlie",
+      participantsHint: "Entrez 2 à 4 noms pour faire tourner plusieurs roues en même temps.",
+      participantsError: "Entrez au moins 2 noms de participants.",
+      participantsErrorMax: "Vous pouvez ajouter jusqu'à {max} participants.",
+      spinAll: "Tout faire tourner",
+      resultsTitle: "Résultats",
+      resultLine: "{name} : {label}",
+    },
     route: {
       full: {
         title: "Classe + Arme",
@@ -418,7 +457,7 @@ const TRANSLATIONS = {
     footer: {
       madeWithHeart: "Fait avec ♥ par",
       basedOnProject: "Basé à 100 % sur le projet",
-      restart: "Recommencer",
+      restart: "Recommencer le parcours",
     },
 
     mode: {
@@ -504,6 +543,19 @@ const TRANSLATIONS = {
       title: "¿Cómo quieres girar la ruleta?",
       subtitle: "Elige un camino para empezar.",
     },
+    playMode: {
+      label: "Modo de juego",
+      single: "Individual",
+      multi: "Múltiple",
+      participantsLabel: "Nombres de participantes (uno por línea)",
+      participantsPlaceholder: "Ana\nLuis\nCarla",
+      participantsHint: "Introduce de 2 a 4 nombres para girar varias ruletas a la vez.",
+      participantsError: "Introduce al menos 2 nombres de participantes.",
+      participantsErrorMax: "Puedes añadir hasta {max} participantes.",
+      spinAll: "Girar Todas",
+      resultsTitle: "Resultados",
+      resultLine: "{name}: {label}",
+    },
     route: {
       full: {
         title: "Clase + Arma",
@@ -580,7 +632,7 @@ const TRANSLATIONS = {
     footer: {
       madeWithHeart: "Hecho con ♥ por",
       basedOnProject: "Basado al 100 % en el proyecto",
-      restart: "Reiniciar",
+      restart: "Reiniciar Path",
     },
 
     mode: {
@@ -666,6 +718,19 @@ const TRANSLATIONS = {
       title: "ルーレットをどう回しますか？",
       subtitle: "始めるルートを選んでください。",
     },
+    playMode: {
+      label: "プレイモード",
+      single: "個人",
+      multi: "複数",
+      participantsLabel: "参加者名（1行に1名）",
+      participantsPlaceholder: "太郎\n花子\n次郎",
+      participantsHint: "複数のルーレットを同時に回すには、2〜4名入力してください。",
+      participantsError: "参加者名を2名以上入力してください。",
+      participantsErrorMax: "参加者は最大{max}名までです。",
+      spinAll: "すべて回す",
+      resultsTitle: "結果",
+      resultLine: "{name}: {label}",
+    },
     route: {
       full: {
         title: "クラス + 武器",
@@ -742,7 +807,7 @@ const TRANSLATIONS = {
     footer: {
       madeWithHeart: "♥ を込めて制作：",
       basedOnProject: "100% ベース —",
-      restart: "リスタート",
+      restart: "パスをリスタート",
     },
 
     mode: {

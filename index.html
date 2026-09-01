@@ -16,12 +16,19 @@
     <div class="app is-route-picker">
       <header class="app-header">
         <div class="header-brand">
-          <img
-            src="images/poe2-logo.png"
-            alt="Path of Exile 2"
-            class="poe2-logo game-logo-primary"
-            data-i18n-alt="logoAlt"
-          />
+          <button
+            type="button"
+            id="logoHomeButton"
+            class="logo-home-button"
+            data-i18n-aria="footer.restart"
+          >
+            <img
+              src="images/poe2-logo.png"
+              alt="Path of Exile 2"
+              class="poe2-logo game-logo-primary"
+              data-i18n-alt="logoAlt"
+            />
+          </button>
         </div>
 
         <div class="language-switcher" role="group" aria-label="Language">
@@ -168,23 +175,68 @@
                     <span class="route-picker-button-label" data-i18n="route.weapon.title"></span>
                   </button>
                 </div>
+
+                <div class="play-mode-toggle" role="group" aria-labelledby="playModeLabel">
+                  <span id="playModeLabel" class="play-mode-label" data-i18n="playMode.label"></span>
+                  <div class="play-mode-options">
+                    <button
+                      id="playModeSingle"
+                      class="play-mode-button is-active"
+                      type="button"
+                      data-play-mode="single"
+                      aria-pressed="true"
+                      data-i18n="playMode.single"
+                    ></button>
+                    <button
+                      id="playModeMulti"
+                      class="play-mode-button"
+                      type="button"
+                      data-play-mode="multi"
+                      aria-pressed="false"
+                      data-i18n="playMode.multi"
+                    ></button>
+                  </div>
+                </div>
+
+                <div id="multiParticipantsPanel" class="multi-participants-panel is-hidden">
+                  <label class="multi-participants-field" for="multiParticipantsInput">
+                    <span data-i18n="playMode.participantsLabel"></span>
+                    <textarea
+                      id="multiParticipantsInput"
+                      class="multi-participants-input"
+                      rows="4"
+                      maxlength="120"
+                      data-i18n-placeholder="playMode.participantsPlaceholder"
+                    ></textarea>
+                  </label>
+                  <p class="skip-hint" data-i18n="playMode.participantsHint"></p>
+                  <p id="multiParticipantsError" class="multi-participants-error is-hidden" data-i18n="playMode.participantsError"></p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div id="wheelHeading" class="wheel-heading is-hidden">
-            <h1 id="gameHeading" data-i18n="gameHeading"></h1>
-            <p id="stageIndicator" class="stage-indicator"></p>
-            <p id="leagueLabel" class="league-label"></p>
-          </div>
-
-          <div id="wheelGame" class="wheel-game is-hidden">
-            <div class="wheel-container">
-              <img src="images/ring.png" alt="" class="wheel-ring" aria-hidden="true" />
-              <canvas id="classWheel" width="1200" height="1200" data-i18n-aria="wheelAriaLabel"></canvas>
-              <img src="images/arrow.png" alt="" class="wheel-pointer" aria-hidden="true" />
+          <div class="wheel-stage">
+            <div id="wheelHeading" class="wheel-heading is-hidden">
+              <h1 id="gameHeading" data-i18n="gameHeading"></h1>
+              <p id="stageIndicator" class="stage-indicator"></p>
+              <p id="leagueLabel" class="league-label"></p>
             </div>
-            <button id="skipSpinButton" class="skip-spin-button hidden" type="button" data-i18n="wheel.skipAnimation"></button>
+
+            <div id="wheelGame" class="wheel-game is-hidden">
+              <div class="wheel-game-body">
+                <div id="singleWheelContainer" class="wheel-container">
+                  <img src="images/ring.png" alt="" class="wheel-ring" aria-hidden="true" />
+                  <canvas id="classWheel" width="1200" height="1200" data-i18n-aria="wheelAriaLabel"></canvas>
+                  <img src="images/arrow.png" alt="" class="wheel-pointer" aria-hidden="true" />
+                </div>
+                <div id="multiWheelGrid" class="multi-wheel-grid is-hidden" aria-live="polite"></div>
+              </div>
+              <div class="wheel-game-actions">
+                <button id="spinAllButton" class="spin-all-button hidden" type="button" data-i18n="playMode.spinAll"></button>
+                <button id="skipSpinButton" class="skip-spin-button hidden" type="button" data-i18n="wheel.skipAnimation"></button>
+              </div>
+            </div>
           </div>
         </section>
 

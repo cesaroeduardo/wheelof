@@ -78,11 +78,20 @@ body {
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
+.wheel-game.is-multi-mode .wheel-game-body {
+  overflow-y: auto;
+  overflow-x: visible;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
 .panel-scroll::-webkit-scrollbar,
 .class-selector-list::-webkit-scrollbar,
 .selection-history-list::-webkit-scrollbar,
 .route-list::-webkit-scrollbar,
-.popup-content::-webkit-scrollbar {
+.popup-content::-webkit-scrollbar,
+.wheel-game.is-multi-mode .wheel-game-body::-webkit-scrollbar {
   width: var(--scrollbar-size);
   height: var(--scrollbar-size);
 }
@@ -91,7 +100,8 @@ body {
 .class-selector-list::-webkit-scrollbar-track,
 .selection-history-list::-webkit-scrollbar-track,
 .route-list::-webkit-scrollbar-track,
-.popup-content::-webkit-scrollbar-track {
+.popup-content::-webkit-scrollbar-track,
+.wheel-game.is-multi-mode .wheel-game-body::-webkit-scrollbar-track {
   background: var(--scrollbar-track);
   border: 1px solid var(--scrollbar-border);
   border-radius: 999px;
@@ -102,7 +112,8 @@ body {
 .class-selector-list::-webkit-scrollbar-thumb,
 .selection-history-list::-webkit-scrollbar-thumb,
 .route-list::-webkit-scrollbar-thumb,
-.popup-content::-webkit-scrollbar-thumb {
+.popup-content::-webkit-scrollbar-thumb,
+.wheel-game.is-multi-mode .wheel-game-body::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #f0d078 0%, #c8943a 52%, #7a5018 100%);
   border: 1px solid rgba(255, 241, 168, 0.18);
   border-radius: 999px;
@@ -112,7 +123,8 @@ body {
 .class-selector-list::-webkit-scrollbar-thumb:hover,
 .selection-history-list::-webkit-scrollbar-thumb:hover,
 .route-list::-webkit-scrollbar-thumb:hover,
-.popup-content::-webkit-scrollbar-thumb:hover {
+.popup-content::-webkit-scrollbar-thumb:hover,
+.wheel-game.is-multi-mode .wheel-game-body::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #fff1a8 0%, #d6a63f 48%, #8b5a1c 100%);
 }
 
@@ -120,7 +132,8 @@ body {
 .class-selector-list::-webkit-scrollbar-corner,
 .selection-history-list::-webkit-scrollbar-corner,
 .route-list::-webkit-scrollbar-corner,
-.popup-content::-webkit-scrollbar-corner {
+.popup-content::-webkit-scrollbar-corner,
+.wheel-game.is-multi-mode .wheel-game-body::-webkit-scrollbar-corner {
   background: transparent;
 }
 
@@ -165,6 +178,545 @@ button {
   gap: clamp(10px, 1.5vh, 16px);
   width: 100%;
   margin-top: clamp(4px, 0.8vh, 10px);
+}
+
+.play-mode-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1vh, 10px);
+  width: 100%;
+  margin-top: clamp(14px, 2vh, 22px);
+  padding-top: clamp(10px, 1.4vh, 16px);
+  border-top: 1px solid rgba(198, 156, 74, 0.22);
+}
+
+.play-mode-label {
+  color: #c9b88a;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  letter-spacing: 0.05em;
+}
+
+.play-mode-options {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.play-mode-button {
+  flex: 1 1 0;
+  min-height: clamp(38px, 5.5vh, 48px);
+  padding: 8px 12px;
+  color: #d4c4a0;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(25, 9, 0, 0.85);
+  background: url("images/goldbutton.png") center/100% 100% no-repeat;
+  border: 0;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: filter 140ms ease, opacity 140ms ease, transform 140ms ease;
+}
+
+.play-mode-button.is-active {
+  opacity: 1;
+  color: #f5e199;
+  filter: brightness(1.12);
+}
+
+.play-mode-button:hover {
+  filter: brightness(1.1);
+}
+
+.play-mode-button:active {
+  transform: translateY(2px);
+}
+
+.multi-participants-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+
+.multi-participants-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #c9b88a;
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+}
+
+.multi-participants-input {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  color: #f5e199;
+  font-family: inherit;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  line-height: 1.4;
+  background: rgba(8, 10, 14, 0.72);
+  border: 1px solid rgba(198, 156, 74, 0.35);
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.multi-participants-input:focus {
+  outline: 2px solid rgba(198, 156, 74, 0.55);
+  outline-offset: 1px;
+}
+
+.multi-participants-input.is-invalid {
+  border-color: rgba(220, 80, 80, 0.75);
+}
+
+.multi-participants-error {
+  margin: 0;
+  color: #e88;
+  font-size: clamp(0.82rem, 1vw, 0.92rem);
+}
+
+.multi-wheel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  justify-content: center;
+  justify-items: stretch;
+  align-items: start;
+  gap: clamp(10px, 1.2vw, 16px);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 8px 0 12px;
+  overflow: visible;
+}
+
+.multi-wheel-grid[data-participant-count="2"] {
+  grid-template-columns: repeat(2, min(var(--mini-wheel-slot-size, 168px), 100%));
+}
+
+.multi-wheel-grid[data-participant-count="3"] {
+  grid-template-columns: repeat(3, min(var(--mini-wheel-slot-size, 168px), 100%));
+}
+
+.multi-wheel-grid[data-participant-count="4"] {
+  grid-template-columns: repeat(4, min(var(--mini-wheel-slot-size, 168px), 100%));
+}
+
+.mini-wheel-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+}
+
+.mini-wheel-name {
+  width: 100%;
+  margin: 0;
+  color: #f5e199;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(25, 9, 0, 0.85);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-wheel-container {
+  --mini-wheel-pointer-room: 22px;
+  position: relative;
+  width: calc(100% - var(--mini-wheel-pointer-room));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-inline: 0;
+  margin-right: var(--mini-wheel-pointer-room);
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.wheel-game.is-multi-mode .mini-wheel-container {
+  width: calc(100% - var(--mini-wheel-pointer-room));
+  max-width: none;
+}
+
+.mini-wheel-container canvas {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.mini-wheel-container canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.mini-wheel-container .wheel-ring {
+  filter: sepia(0.4) saturate(0.8) brightness(0.85);
+}
+
+.mini-wheel-container .wheel-pointer {
+  --wheel-pointer-size: var(--mini-wheel-pointer-room);
+  --wheel-pointer-offset: calc(var(--mini-wheel-pointer-room) * -1);
+  top: 50%;
+  right: var(--wheel-pointer-offset);
+  width: var(--wheel-pointer-size);
+  height: auto;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: 50% 50%;
+}
+
+.mini-wheel-result {
+  width: 100%;
+  min-height: 1.15em;
+  margin: 0;
+  color: #c9b88a;
+  font-size: 0.68rem;
+  text-align: center;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-wheel-result.is-eliminated-result {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+  color: #f5e199;
+  margin-top: 10px;
+  min-height: 1.8em;
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  line-height: 1.3;
+}
+
+.mini-wheel-result .elimination-name-text {
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.mini-wheel-card.is-elimination-shake {
+  animation: screenShake 0.2s ease;
+}
+
+.mini-wheel-card.is-finished .mini-wheel-name {
+  color: #ffe08a;
+}
+
+.spin-all-button {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(80%, 280px);
+  min-height: 44px;
+  margin-top: 0;
+  padding: 8px 16px;
+  color: #f5e199;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(25, 9, 0, 0.85);
+  background: url("images/goldbutton.png") center/100% 100% no-repeat;
+  border: 0;
+  cursor: pointer;
+  transition: filter 140ms ease, transform 140ms ease, opacity 140ms ease;
+  z-index: 2;
+}
+
+.spin-all-button:hover {
+  filter: brightness(1.15);
+}
+
+.spin-all-button:active {
+  transform: translateY(2px);
+}
+
+.spin-all-button.hidden {
+  display: none;
+}
+
+.wheel-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.wheel-stage:has(.wheel-game.is-multi-mode) {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
+  justify-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  align-self: center;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.wheel-stage:has(.wheel-game.is-multi-mode) .wheel-heading {
+  width: auto;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+  text-align: center;
+}
+
+.wheel-stage:has(.wheel-game.is-multi-mode) .wheel-game.is-multi-mode {
+  justify-self: center;
+  width: max-content;
+  max-width: 100%;
+  align-self: center;
+  padding-inline: 0;
+}
+
+.wheel-stage:has(.wheel-game.is-multi-mode) .wheel-game-body {
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+}
+
+.wheel-stage:has(.wheel-game.is-multi-mode) .wheel-game-actions {
+  width: 100%;
+  align-items: center;
+}
+
+.wheel-game.is-multi-mode #singleWheelContainer {
+  display: none;
+}
+
+.wheel-game.is-multi-mode {
+  container-type: normal;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding-inline: clamp(8px, 1.5vw, 16px);
+  padding-bottom: 0;
+  --mini-wheel-slot-size: min(42vw, 168px);
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  align-self: center;
+}
+
+.wheel-game-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.wheel-game:not(.is-multi-mode) .wheel-game-body {
+  container-type: size;
+  container-name: wheel-stage;
+  justify-content: center;
+}
+
+.wheel-game.is-multi-mode .wheel-game-body {
+  overflow-x: visible;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  align-items: stretch;
+  padding-bottom: 4px;
+}
+
+.wheel-game-actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 10px;
+  z-index: 2;
+}
+
+.wheel-game.is-multi-mode .wheel-game-actions {
+  align-items: center;
+}
+
+.wheel-game.is-multi-mode #multiWheelGrid {
+  display: grid;
+}
+
+.wheel-game.is-multi-mode .spin-all-button:not(.hidden),
+.wheel-game.is-multi-mode .skip-spin-button:not(.hidden) {
+  display: block;
+}
+
+@media (min-width: 769px) {
+  .app.is-multi-wheel-layout:not(.is-route-picker) {
+    --layout-history-side: 0px;
+  }
+
+  .app.is-multi-wheel-layout:not(.is-route-picker) .app-main {
+    padding-inline: clamp(12px, 1.5vw, 40px);
+  }
+
+  .app.is-multi-wheel-layout:not(.is-route-picker) #selectionHistoryPanel {
+    display: none !important;
+  }
+
+  .app.is-multi-wheel-layout:not(.is-route-picker) .wheel-area {
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 0;
+    width: 100%;
+    max-width: none;
+    padding-top: clamp(8px, 1.2vh, 16px);
+    padding-left: clamp(8px, 1vw, 20px);
+    padding-right: calc(var(--layout-selector-side) + clamp(12px, 1.5vw, 28px));
+    text-align: center;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .app.is-multi-wheel-layout .wheel-stage:has(.wheel-game.is-multi-mode) {
+    align-self: center;
+  }
+
+  .app.is-multi-wheel-layout .wheel-heading {
+    margin-bottom: clamp(8px, 1vh, 14px);
+  }
+
+  .app.is-multi-wheel-layout .wheel-game.is-multi-mode {
+    padding-inline: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    --mini-wheel-slot-size: min(48dvh, 380px);
+  }
+
+  .app.is-multi-wheel-layout .wheel-game-body {
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    align-self: center;
+  }
+
+  .app.is-multi-wheel-layout .wheel-game-actions {
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    padding-top: clamp(8px, 1vh, 12px);
+  }
+
+  .app.is-multi-wheel-layout .multi-wheel-grid {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    gap: clamp(12px, 1.6vw, 24px);
+    justify-content: center;
+    justify-items: center;
+    padding-inline: 0;
+  }
+
+  .app.is-multi-wheel-layout .multi-wheel-grid[data-participant-count="2"] {
+    grid-template-columns: repeat(2, min(var(--mini-wheel-slot-size), 100%));
+  }
+
+  .app.is-multi-wheel-layout .multi-wheel-grid[data-participant-count="3"] {
+    grid-template-columns: repeat(3, min(var(--mini-wheel-slot-size), 100%));
+  }
+
+  .app.is-multi-wheel-layout .multi-wheel-grid[data-participant-count="4"] {
+    grid-template-columns: repeat(4, min(var(--mini-wheel-slot-size), 100%));
+  }
+
+  .app.is-multi-wheel-layout .mini-wheel-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  .app.is-multi-wheel-layout .mini-wheel-container {
+    --mini-wheel-pointer-room: clamp(22px, 2.8vw, 36px);
+    width: calc(100% - var(--mini-wheel-pointer-room));
+    max-width: none;
+    max-height: calc(var(--mini-wheel-slot-size) - var(--mini-wheel-pointer-room));
+    margin-inline: 0;
+    margin-right: var(--mini-wheel-pointer-room);
+  }
+
+  .app.is-multi-wheel-layout .mini-wheel-container .wheel-pointer {
+    --wheel-pointer-size: var(--mini-wheel-pointer-room);
+  }
+
+  .app.is-multi-wheel-layout .mini-wheel-name {
+    font-size: clamp(0.82rem, 1.1vw, 1.05rem);
+  }
+
+  .app.is-multi-wheel-layout .mini-wheel-result {
+    font-size: clamp(0.72rem, 0.95vw, 0.88rem);
+  }
+
+  .app.is-multi-wheel-layout .mini-wheel-result.is-eliminated-result {
+    margin-top: 12px;
+    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+    min-height: 2em;
+  }
+
+  .app.is-multi-wheel-layout .spin-all-button,
+  .app.is-multi-wheel-layout .skip-spin-button {
+    width: min(100%, 320px);
+    max-width: 100%;
+  }
+}
+
+.app:not(.is-route-picker) .wheel-area:has(.wheel-game.is-multi-mode) {
+  overflow: hidden;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  min-height: 0;
+}
+
+.multi-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 8px 0 4px;
+  text-align: left;
+}
+
+.multi-results-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  background: rgba(8, 10, 14, 0.45);
+  border: 1px solid rgba(198, 156, 74, 0.22);
+  border-radius: 4px;
+}
+
+.multi-results-item-name {
+  flex: 0 0 auto;
+  min-width: 4.5em;
+  color: #f5e199;
+  font-weight: 600;
+}
+
+.multi-results-item-label {
+  flex: 1 1 auto;
+  color: #e8dcc0;
+}
+
+.multi-results-item img {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
 
 .route-picker-button {
@@ -687,6 +1239,22 @@ canvas.is-dragging {
   justify-content: center;
 }
 
+.is-multi-results-popup .popup-portrait-wrapper,
+.is-multi-results-popup #modalClassPortrait,
+.is-multi-results-popup .blood-splatter {
+  display: none;
+}
+
+.is-multi-results-popup .popup-title {
+  width: 100%;
+  text-align: center;
+}
+
+.is-multi-results-popup .multi-results-list {
+  max-height: min(42vh, 360px);
+  overflow-y: auto;
+}
+
 .popup-button:hover {
   filter: brightness(1.15);
 }
@@ -989,6 +1557,7 @@ canvas.is-dragging {
 /* ===== LAYOUT ===== */
 body.loading main,
 body.loading .poe2-logo,
+body.loading .logo-home-button,
 body.loading .game-logo-secondary-link,
 body.loading .yt-banner,
 body.loading .restart-button,
@@ -1182,6 +1751,35 @@ body.loading .selection-history-panel {
 
 .restart-button:active {
   transform: scale(0.96);
+}
+
+.app.is-route-picker .restart-button {
+  display: none;
+}
+
+.logo-home-button {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+.logo-home-button:hover {
+  filter: brightness(1.1);
+}
+
+.logo-home-button:active {
+  transform: scale(0.98);
+}
+
+.logo-home-button:focus-visible {
+  outline: 2px solid rgba(214, 166, 63, 0.72);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 /* ===== CLASS SELECTOR ===== */
@@ -2358,7 +2956,7 @@ body.loading .selection-history-panel {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   align-self: stretch;
   width: 100%;
   flex: 1 1 auto;
@@ -2366,8 +2964,6 @@ body.loading .selection-history-panel {
   min-width: 0;
   margin-top: 0;
   padding-inline: var(--wheel-pointer-room);
-  container-type: size;
-  container-name: wheel-stage;
 }
 
 .app:not(.is-route-picker) .wheel-game {
@@ -2392,7 +2988,7 @@ body.loading .selection-history-panel {
   flex: 0 0 auto;
   width: min(80%, 240px);
   min-height: 42px;
-  margin-top: 12px;
+  margin-top: 0;
   padding: 6px 12px;
   color: #f5e199;
   font-size: clamp(0.95rem, 1.2vw, 1.2rem);
@@ -2415,6 +3011,12 @@ body.loading .selection-history-panel {
 
 .skip-spin-button.hidden {
   display: none;
+}
+
+.wheel-game .skip-spin-button.hidden {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .wheel-game.is-loading-segments .wheel-container {
@@ -2483,6 +3085,66 @@ body.loading .selection-history-panel {
     grid-row: 1;
     width: 100%;
     min-height: 0;
+  }
+
+  .wheel-game.is-multi-mode {
+    width: fit-content;
+    max-width: 100%;
+    max-height: none;
+    min-height: 0;
+    flex: 1 1 auto;
+    align-self: center;
+    --mini-wheel-slot-size: min(40vw, 148px);
+  }
+
+  .wheel-game-body {
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    align-self: center;
+  }
+
+  .wheel-game-actions {
+    flex-shrink: 0;
+    padding-bottom: 4px;
+    align-items: center;
+  }
+
+  .multi-wheel-grid {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    gap: clamp(8px, 2vw, 14px);
+    justify-content: center;
+    justify-items: center;
+  }
+
+  .multi-wheel-grid[data-participant-count="2"] {
+    grid-template-columns: repeat(2, min(var(--mini-wheel-slot-size), 100%));
+  }
+
+  .multi-wheel-grid[data-participant-count="3"] {
+    grid-template-columns: repeat(3, min(var(--mini-wheel-slot-size), 100%));
+  }
+
+  .multi-wheel-grid[data-participant-count="4"] {
+    grid-template-columns: repeat(2, min(var(--mini-wheel-slot-size), 100%));
+  }
+
+  .mini-wheel-card {
+    width: 100%;
+  }
+
+  .mini-wheel-container {
+    --mini-wheel-pointer-room: 20px;
+    width: calc(100% - var(--mini-wheel-pointer-room));
+    max-width: none;
+    margin-inline: 0;
+    margin-right: var(--mini-wheel-pointer-room);
+  }
+
+  .mini-wheel-container .wheel-pointer {
+    --wheel-pointer-size: var(--mini-wheel-pointer-room);
   }
 
   .wheel-game {

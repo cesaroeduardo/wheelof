@@ -223,10 +223,64 @@ function isStageValidForRoute(route, stage) {
   return false;
 }
 
+function getPlayModeFromUrlParams(params = new URLSearchParams(window.location.search)) {
+  const playParam = normalizeUrlParam(params.get("play") || params.get("playmode") || "");
+  const legacyMulti = params.get("multi");
+  let players = params.getAll("player");
+
+  if (players.length === 0 && params.get("players")) {
+    players = params.get("players").split("|");
+  }
+
+  const isMulti =
+    playParam === "multi" ||
+    playParam === "multiple" ||
+    legacyMulti === "1" ||
+    legacyMulti === "true";
+
+  return {
+    isMulti,
+    players: parseParticipantNames(players.join("\n")),
+  };
+}
+
+function applyPlayModeFromUrlParams(params = new URLSearchParams(window.location.search)) {
+  const { isMulti, players } = getPlayModeFromUrlParams(params);
+
+  if (isMulti) {
+    setPlayMode(PLAY_MODE.MULTI);
+
+    if (multiParticipantsInput && players.length > 0) {
+      multiParticipantsInput.value = players.join("\n");
+    }
+  } else {
+    setPlayMode(PLAY_MODE.SINGLE);
+  }
+
+  return { isMulti, players };
+}
+
+function appendMultiPlayParams(params) {
+  if (!isMultiPlayModeSelected()) {
+    return;
+  }
+
+  params.set("play", "multi");
+
+  const names = isMultiWheelMode
+    ? miniWheelParticipants.map((participant) => participant.name)
+    : getMultiParticipantNames();
+
+  names.slice(0, MAX_MULTI_PARTICIPANTS).forEach((name) => {
+    params.append("player", name);
+  });
+}
+
 function buildAppUrlSearchParams() {
   const params = new URLSearchParams();
 
   if (!routeMode) {
+    appendMultiPlayParams(params);
     return params;
   }
 
@@ -240,6 +294,8 @@ function buildAppUrlSearchParams() {
   if (currentStage === STAGE.UNIQUE && selectedWeaponClass?.id) {
     params.set("weapon", selectedWeaponClass.id);
   }
+
+  appendMultiPlayParams(params);
 
   return params;
 }
@@ -332,6 +388,8 @@ async function applyInitialRouteFromUrl() {
   isHydratingFromUrl = true;
 
   try {
+    applyPlayModeFromUrlParams();
+
     const config = getUrlStageConfig();
 
     if (!config) {
@@ -345,6 +403,7 @@ async function applyInitialRouteFromUrl() {
 
     if (normalizedRoute && Object.values(ROUTE).includes(normalizedRoute)) {
       await hydrateRouteFromUrl(normalizedRoute);
+      initMultiWheelFromPlayModeState();
       await applyStageFromUrlConfig(normalizedRoute, stage, baseClass, weaponClass);
       syncAppUrl({ replace: true });
       return;
@@ -360,6 +419,7 @@ async function applyInitialRouteFromUrl() {
 
       const resolvedRoute = routeForStage[legacy] || ROUTE.FULL;
       await hydrateRouteFromUrl(resolvedRoute);
+      initMultiWheelFromPlayModeState();
       await applyStageFromUrlConfig(resolvedRoute, legacy, baseClass, weaponClass);
       syncAppUrl({ replace: true });
       return;
@@ -377,7 +437,15 @@ const wheelCanvas = document.getElementById("classWheel");
 const wheelContext = wheelCanvas.getContext("2d");
 const wheelCacheCanvas = document.createElement("canvas");
 const wheelCacheContext = wheelCacheCanvas.getContext("2d");
-const wheelPointer = document.querySelector(".wheel-pointer");
+const wheelPointer = document.querySelector("#singleWheelContainer .wheel-pointer");
+const singleWheelContainer = document.getElementById("singleWheelContainer");
+const multiWheelGrid = document.getElementById("multiWheelGrid");
+const spinAllButton = document.getElementById("spinAllButton");
+const playModeSingle = document.getElementById("playModeSingle");
+const playModeMulti = document.getElementById("playModeMulti");
+const multiParticipantsPanel = document.getElementById("multiParticipantsPanel");
+const multiParticipantsInput = document.getElementById("multiParticipantsInput");
+const multiParticipantsError = document.getElementById("multiParticipantsError");
 const selectorPanel = document.getElementById("classSelectorPanel");
 const selectorList = document.getElementById("classSelectorList");
 const selectorToggle = document.getElementById("classSelectorToggle");
@@ -402,6 +470,7 @@ const modeToggleSwitch = document.getElementById("modeToggleSwitch");
 const modeToggleImage = document.getElementById("modeToggleImage");
 const modeLabels = [...document.querySelectorAll(".mode-label")];
 const restartButton = document.getElementById("restartButton");
+const logoHomeButton = document.getElementById("logoHomeButton");
 const loader = document.getElementById("loader");
 const modalOverlay = document.getElementById("modalOverlay");
 const modalContent = document.getElementById("modalContent");
@@ -474,6 +543,7 @@ sacanagemSound.volume = 0.75;
 phaseAdvanceSound.loop = false;
 phaseAdvanceSound.volume = 0.7;
 cheersSound.loop = false;
+cheersSound.volume = 0.75;
 gunshotSound.volume = 0.6;
 reloadSound.volume = 0.7;
 brSpinSound.volume = 0.09;
@@ -555,6 +625,20 @@ let pendingWeaponClassEntry = null;
 let namePromptResolver = null;
 let preFinishSelectedSegmentKeys = null;
 
+const MINI_WHEEL_SIZE = 480;
+const MAX_MULTI_PARTICIPANTS = 4;
+const PLAY_MODE = {
+  SINGLE: "single",
+  MULTI: "multi",
+};
+let playMode = PLAY_MODE.SINGLE;
+let isMultiWheelMode = false;
+let miniWheelParticipants = [];
+let isMultiResultsModalActive = false;
+let pendingMultiStageAdvance = null;
+let multiSpinCompletionCallback = null;
+let multiEliminationStarted = false;
+
 function getSegmentKey(entry) {
   return entry.key;
 }
@@ -607,11 +691,20 @@ function finishSpinAnimation(entry, finalRotation = null) {
 }
 
 function skipSpinAnimation() {
-  if (!isSpinning || !spinSkipContext) {
+  if (!isSpinning) {
     return;
   }
 
   playButtonSound("modalOk");
+
+  if (isMultiWheelMode) {
+    skipAllMiniWheelAnimations();
+    return;
+  }
+
+  if (!spinSkipContext) {
+    return;
+  }
 
   if (spinSkipContext.type === "target") {
     finishSpinAnimation(spinSkipContext.entry, spinSkipContext.endRotation);
@@ -812,6 +905,24 @@ function playFinalSound() {
   finalSound.play().catch(() => {});
 }
 
+function playCheersSound() {
+  if (!canPlaySound()) {
+    return;
+  }
+
+  cheersSound.currentTime = 0;
+  cheersSound.play().catch(() => {});
+}
+
+function playMultiResultsSound() {
+  if (isEliminationStage()) {
+    playFinalSound();
+    return;
+  }
+
+  playCheersSound();
+}
+
 function playSacanagemSound() {
   if (!canPlaySound()) {
     return;
@@ -900,6 +1011,12 @@ function stopBrSpinSound() {
 
 function markWheelCacheDirty() {
   isWheelCacheDirty = true;
+
+  if (isMultiWheelMode) {
+    miniWheelParticipants.forEach((participant) => {
+      participant.cacheDirty = true;
+    });
+  }
 }
 
 function syncWheelCacheSize() {
@@ -1045,6 +1162,7 @@ function showRoutePicker() {
   selectedWeaponClass = null;
   selectedUniqueWeapon = null;
   hideModal();
+  clearMiniWheelMode();
   appRoot?.classList.add("is-route-picker");
   routePicker?.classList.remove("is-hidden");
   wheelGame?.classList.add("is-hidden");
@@ -1061,6 +1179,7 @@ function hideRoutePicker() {
   wheelGame?.classList.remove("is-hidden");
   wheelHeading?.classList.remove("is-hidden");
   selectorPanel?.classList.remove("is-hidden");
+  syncMultiWheelLayoutClass();
 }
 
 function getStageLabel(stage) {
@@ -1161,6 +1280,10 @@ function shouldShowSelectionToggles() {
     return false;
   }
 
+  if (isMultiWheelMode && !participantsShareSegmentPool()) {
+    return false;
+  }
+
   if (currentStage === STAGE.UNIQUE && !selectedWeaponClass) {
     return false;
   }
@@ -1228,6 +1351,7 @@ async function setStage(stage) {
   preFinishSelectedSegmentKeys = null;
   eliminationRoundNumber = 0;
   eliminationTotalCount = 0;
+  multiEliminationStarted = false;
   wheelRotation = 0;
   previousSegmentIndex = null;
 
@@ -1258,8 +1382,15 @@ async function setStage(stage) {
   drawWheel();
   wheelGame?.classList.remove("is-loading-segments");
 
+  if (isMultiWheelMode) {
+    renderMiniWheelGrid();
+    resetMiniWheelStageState();
+    drawAllMiniWheels();
+  }
+
   syncAppUrl();
   renderSelectionHistory();
+  updateMultiFinishedNavigationState();
 }
 
 function getHistoryStageLabel(stage) {
@@ -1351,10 +1482,25 @@ function getSelectionHistoryItems() {
 }
 
 function canGoBackToStage() {
+  if (isMultiWheelMode && isFinished) {
+    return false;
+  }
+
   return !isSpinning && !isSelectorLocked;
 }
 
+function updateMultiFinishedNavigationState() {
+  const lockNavigation = isMultiWheelMode && isFinished;
+
+  restartButton?.toggleAttribute("disabled", lockNavigation);
+  logoHomeButton?.toggleAttribute("disabled", lockNavigation);
+}
+
 function goBackToStage(targetStage) {
+  if (isMultiWheelMode && isFinished) {
+    return;
+  }
+
   if (!canGoBackToStage()) {
     return;
   }
@@ -1477,6 +1623,7 @@ function renderSelectionHistory() {
   });
 
   updateSelectionHistoryBackButton(items);
+  updateMultiFinishedNavigationState();
 }
 
 function applyRoute(route) {
@@ -1494,10 +1641,72 @@ function applyRoute(route) {
   selectedWeaponClass = null;
   selectedUniqueWeapon = null;
 
+  if (isMultiPlayModeSelected()) {
+    const validation = validateMultiParticipants();
+
+    if (!validation.valid) {
+      showMultiParticipantsError(validation.errorKey);
+      return;
+    }
+
+    initMiniWheelParticipants(validation.names);
+  } else {
+    clearMiniWheelMode();
+  }
+
   const startStage = getStartStageForRoute(route);
 
   hideRoutePicker();
-  setStage(startStage);
+  void setStage(startStage);
+  updateMultiFinishedNavigationState();
+}
+
+function goHome() {
+  if (isMultiWheelMode && isFinished) {
+    return;
+  }
+
+  playButtonSound("restart");
+  window.location.replace(window.location.pathname);
+}
+
+function restartMultiWheelSession() {
+  if (!routeMode) {
+    window.location.replace(window.location.pathname);
+    return;
+  }
+
+  const names = getActiveMultiWheelParticipantNames();
+
+  if (names.length < 2) {
+    restartCurrentRoute();
+    return;
+  }
+
+  syncMultiParticipantsInput(names);
+
+  pendingWeaponClassEntry = null;
+  isWeaponClassPickModalActive = false;
+  isMultiResultsModalActive = false;
+  pendingMultiStageAdvance = null;
+  stopBrSpinSound();
+  isSpinning = false;
+  spinSkipContext = null;
+  hideSkipSpinButton();
+  hideModal();
+
+  selectedBaseClass = null;
+  selectedAscendancy = null;
+  selectedWeaponClass = null;
+  selectedUniqueWeapon = null;
+  pendingElimination = null;
+  isSelectorLocked = false;
+  isFinished = false;
+  multiEliminationStarted = false;
+
+  initMiniWheelParticipants(names);
+  void setStage(getStartStageForRoute(routeMode));
+  updateMultiFinishedNavigationState();
 }
 
 function restartCurrentRoute() {
@@ -1533,7 +1742,7 @@ async function enterUniqueStage(weaponClass) {
   selectedWeaponClass = weaponClass;
   await setStage(STAGE.UNIQUE);
 
-  if (weaponClass?.weapons?.length === 1) {
+  if (!isMultiWheelMode && weaponClass?.weapons?.length === 1) {
     showFinalResult(getUniqueEntries(weaponClass)[0]);
     lockSelector();
   }
@@ -1953,6 +2162,7 @@ function renderSelector() {
 
       syncSelectedOrder();
       updateSelectorToggleText();
+      syncMultiWheelSegmentSelection();
       markWheelCacheDirty();
       drawWheel();
     });
@@ -1997,11 +2207,34 @@ function toggleAllSegments() {
   syncSelectedOrder();
   renderSelector();
   updateSelectorToggleText();
+  syncMultiWheelSegmentSelection();
   markWheelCacheDirty();
   drawWheel();
 }
 
+function syncMultiWheelSegmentSelection() {
+  if (!isMultiWheelMode || !participantsShareSegmentPool()) {
+    return;
+  }
+
+  miniWheelParticipants.forEach((participant) => {
+    const validKeys = new Set(participant.segmentEntries.map(getSegmentKey));
+    participant.selectedSegmentKeys = selectedSegmentKeys.filter((key) => validKeys.has(key));
+
+    if (participant.selectedSegmentKeys.length === 0 && participant.segmentEntries.length > 0) {
+      participant.selectedSegmentKeys = participant.segmentEntries.map(getSegmentKey);
+    }
+
+    participant.cacheDirty = true;
+  });
+}
+
 function unlockSelector() {
+  if (isMultiWheelMode && isEliminationStage() && multiEliminationStarted) {
+    lockSelector();
+    return;
+  }
+
   isSelectorLocked = false;
   selectorPanel.classList.remove("is-locked");
   selectorToggle.disabled = false;
@@ -2420,18 +2653,16 @@ function getSegmentAnchorPoint(midAngle, radius, radialFactor, lift = 0) {
   };
 }
 
-function fillSegmentBackground(context, entry, radius, segmentAngle) {
+function fillSegmentBackground(context, entry, radius, segmentAngle, total = 1) {
   const color = segmentColors.get(getSegmentKey(entry)) || DEFAULT_SEGMENT_COLOR;
   const image = segmentImages.get(getSegmentKey(entry));
   const midAngle = segmentAngle / 2;
+  const isSingleSegment = total === 1;
   const isUniqueWheel = isUniqueWeaponWheelStage();
-  const centerLift = isUniqueWheel ? UNIQUE_WHEEL_CENTER_LIFT : 0;
-  const { x: centerX, y: centerY } = getSegmentAnchorPoint(
-    midAngle,
-    radius,
-    0.48,
-    centerLift
-  );
+  const centerLift = isUniqueWheel && !isSingleSegment ? UNIQUE_WHEEL_CENTER_LIFT : 0;
+  const { x: centerX, y: centerY } = isSingleSegment
+    ? { x: 0, y: 0 }
+    : getSegmentAnchorPoint(midAngle, radius, 0.48, centerLift);
 
   const gradient = context.createRadialGradient(
     centerX,
@@ -2473,14 +2704,21 @@ function fillSegmentBackground(context, entry, radius, segmentAngle) {
       context.globalCompositeOperation = isUniqueWheel ? "screen" : "source-over";
       context.translate(centerX, centerY);
       context.rotate(
-        isCharacterWheelStage()
-          ? getRadialImageRotation(midAngle)
-          : midAngle + Math.PI / 2
+        isSingleSegment
+          ? 0
+          : isCharacterWheelStage()
+            ? getRadialImageRotation(midAngle)
+            : midAngle + Math.PI / 2
       );
 
-      const backgroundScale = isWeaponItemWheelStage() ? WEAPON_ITEM_WHEEL_IMAGE_SCALE : 1;
-      const backgroundSize =
-        radius * (isUniqueWheel ? 2.45 : 1.55) * backgroundScale;
+      const backgroundScale = isSingleSegment
+        ? 1
+        : isWeaponItemWheelStage()
+          ? WEAPON_ITEM_WHEEL_IMAGE_SCALE
+          : 1;
+      const backgroundSize = isSingleSegment
+        ? radius * 2.15
+        : radius * (isUniqueWheel ? 2.45 : 1.55) * backgroundScale;
       context.drawImage(
         blurredImage,
         -backgroundSize / 2,
@@ -2504,7 +2742,7 @@ function fillSegmentBackground(context, entry, radius, segmentAngle) {
       context.restore();
     }
 
-    if (!isUniqueWheel) {
+    if (!isUniqueWheel && !isSingleSegment) {
       context.save();
       context.globalAlpha = 0.18;
       context.translate(centerX, centerY);
@@ -2549,9 +2787,10 @@ function drawSegmentContent(context, entry, radius, segmentAngle, total) {
   const image = segmentImages.get(getSegmentKey(entry));
   const compact = total > 12;
   const midAngle = segmentAngle / 2;
+  const isSingleSegment = total === 1;
   const isUniqueWheel = isUniqueWeaponWheelStage();
-  const centerLift = isUniqueWheel ? UNIQUE_WHEEL_CENTER_LIFT : 0;
-  const imageCenterDistance = total === 1 ? 0 : radius * 0.55 * (1 + centerLift);
+  const centerLift = isUniqueWheel && !isSingleSegment ? UNIQUE_WHEEL_CENTER_LIFT : 0;
+  const imageCenterDistance = isSingleSegment ? 0 : radius * 0.55 * (1 + centerLift);
   const radialStage = isCharacterWheelStage();
 
   context.save();
@@ -2560,23 +2799,29 @@ function drawSegmentContent(context, entry, radius, segmentAngle, total) {
     Math.sin(midAngle) * imageCenterDistance
   );
   context.rotate(
-    radialStage ? getRadialImageRotation(midAngle) : midAngle + Math.PI / 2
+    isSingleSegment
+      ? 0
+      : radialStage
+        ? getRadialImageRotation(midAngle)
+        : midAngle + Math.PI / 2
   );
 
-  if (radialStage) {
+  if (radialStage && !isSingleSegment) {
     context.translate(0, radius * 0.28);
   }
 
   if (image) {
-    const itemWheelScale = isWeaponItemWheelStage() ? WEAPON_ITEM_WHEEL_IMAGE_SCALE : 1;
-    const maxSize =
-      (radialStage
-        ? compact
-          ? radius * 1.05
-          : radius * 1.65
-        : compact
-          ? radius * 0.5
-          : radius * 0.88) * itemWheelScale;
+    const itemWheelScale =
+      isSingleSegment ? 1 : isWeaponItemWheelStage() ? WEAPON_ITEM_WHEEL_IMAGE_SCALE : 1;
+    const maxSize = isSingleSegment
+      ? radius * 1.88
+      : (radialStage
+          ? compact
+            ? radius * 1.05
+            : radius * 1.65
+          : compact
+            ? radius * 0.5
+            : radius * 0.88) * itemWheelScale;
     const { drawWidth, drawHeight } = fitImageDimensions(image, maxSize);
 
     context.shadowColor = "rgba(0, 0, 0, 0.55)";
@@ -2603,76 +2848,89 @@ function updateWheelCache() {
     return;
   }
 
-  try {
-    syncWheelCacheSize();
+  syncWheelCacheSize();
+  renderWheelSegmentsToCache(wheelCacheContext, wheelCacheCanvas, activeEntries);
+  isWheelCacheDirty = false;
+}
 
-    const centerX = wheelCacheCanvas.width / 2;
-    const centerY = wheelCacheCanvas.height / 2;
+function renderWheelSegmentsToCache(cacheContext, cacheCanvas, activeEntries) {
+  if (activeEntries.length === 0) {
+    return;
+  }
+
+  try {
+    const centerX = cacheCanvas.width / 2;
+    const centerY = cacheCanvas.height / 2;
     const radius = Math.min(centerX, centerY) - 8;
     const segmentAngle = (Math.PI * 2) / activeEntries.length;
 
-    wheelCacheContext.clearRect(0, 0, wheelCacheCanvas.width, wheelCacheCanvas.height);
+    cacheContext.clearRect(0, 0, cacheCanvas.width, cacheCanvas.height);
 
     activeEntries.forEach((entry, index) => {
       const startAngle = index * segmentAngle;
 
-      wheelCacheContext.save();
-      wheelCacheContext.translate(centerX, centerY);
-      wheelCacheContext.rotate(startAngle);
-      wheelCacheContext.beginPath();
-      wheelCacheContext.moveTo(0, 0);
-      wheelCacheContext.arc(0, 0, radius, 0, segmentAngle);
-      wheelCacheContext.closePath();
-      wheelCacheContext.save();
-      wheelCacheContext.clip();
-      fillSegmentBackground(wheelCacheContext, entry, radius, segmentAngle);
-      drawSegmentContent(
-        wheelCacheContext,
+      cacheContext.save();
+      cacheContext.translate(centerX, centerY);
+      cacheContext.rotate(startAngle);
+      cacheContext.beginPath();
+      cacheContext.moveTo(0, 0);
+      cacheContext.arc(0, 0, radius, 0, segmentAngle);
+      cacheContext.closePath();
+      cacheContext.save();
+      cacheContext.clip();
+      fillSegmentBackground(
+        cacheContext,
         entry,
         radius,
         segmentAngle,
         activeEntries.length
       );
-      wheelCacheContext.restore();
-      wheelCacheContext.strokeStyle = "#111318";
-      wheelCacheContext.lineWidth = 1.5;
-      wheelCacheContext.stroke();
-      wheelCacheContext.restore();
+      drawSegmentContent(cacheContext, entry, radius, segmentAngle, activeEntries.length);
+      cacheContext.restore();
+      cacheContext.strokeStyle = "#111318";
+      cacheContext.lineWidth = 1.5;
+      cacheContext.stroke();
+      cacheContext.restore();
     });
 
-    activeEntries.forEach((_, index) => {
-      const markerAngle = index * segmentAngle;
-      const pegX = centerX + Math.cos(markerAngle) * (radius - 5);
-      const pegY = centerY + Math.sin(markerAngle) * (radius - 5);
-      const pegGradient = wheelCacheContext.createRadialGradient(
-        pegX - 4,
-        pegY - 4,
-        2,
-        pegX,
-        pegY,
-        10
-      );
+    if (activeEntries.length > 1) {
+      activeEntries.forEach((_, index) => {
+        const markerAngle = index * segmentAngle;
+        const pegX = centerX + Math.cos(markerAngle) * (radius - 5);
+        const pegY = centerY + Math.sin(markerAngle) * (radius - 5);
+        const pegGradient = cacheContext.createRadialGradient(
+          pegX - 4,
+          pegY - 4,
+          2,
+          pegX,
+          pegY,
+          10
+        );
 
-      pegGradient.addColorStop(0, "#fff1a8");
-      pegGradient.addColorStop(0.45, "#d6a63f");
-      pegGradient.addColorStop(1, "#7a5018");
+        pegGradient.addColorStop(0, "#fff1a8");
+        pegGradient.addColorStop(0.45, "#d6a63f");
+        pegGradient.addColorStop(1, "#7a5018");
 
-      wheelCacheContext.beginPath();
-      wheelCacheContext.arc(pegX, pegY, 10, 0, Math.PI * 2);
-      wheelCacheContext.fillStyle = pegGradient;
-      wheelCacheContext.fill();
-      wheelCacheContext.strokeStyle = "rgba(255, 255, 255, 0.45)";
-      wheelCacheContext.lineWidth = 2;
-      wheelCacheContext.stroke();
-    });
+        cacheContext.beginPath();
+        cacheContext.arc(pegX, pegY, 10, 0, Math.PI * 2);
+        cacheContext.fillStyle = pegGradient;
+        cacheContext.fill();
+        cacheContext.strokeStyle = "rgba(255, 255, 255, 0.45)";
+        cacheContext.lineWidth = 2;
+        cacheContext.stroke();
+      });
+    }
   } catch (error) {
     console.error("Failed to render wheel:", error);
   }
-
-  isWheelCacheDirty = false;
 }
 
 function drawWheel() {
+  if (isMultiWheelMode) {
+    drawAllMiniWheels();
+    return;
+  }
+
   syncWheelCacheSize();
 
   if (isWheelCacheDirty) {
@@ -3119,7 +3377,11 @@ function showModal(
   modalContent.classList.toggle("is-elimination-popup", message === null && !isFinal);
   isSacanagemModalActive = false;
   modalOk.classList.remove("hidden");
-  updateModalOkLabel(isFinal && isFinished && !isWeaponClassPickModalActive);
+
+  if (!isMultiResultsModalActive) {
+    updateModalOkLabel(isFinal && isFinished && !isWeaponClassPickModalActive);
+  }
+
   modalUniqueWheel?.classList.add("hidden");
   modalDownloadPng?.classList.toggle("hidden", !shouldShowResultDownload(isFinal));
   modalSacanagemActions?.classList.add("hidden");
@@ -3146,7 +3408,7 @@ function showModal(
   document.body.classList.add("popup-active");
   modalOverlay.classList.remove("hidden");
 
-  if (message === null && !isFinal) {
+  if (message === null && !isFinal && !isMultiResultsModalActive) {
     playEliminationEffects();
   }
 }
@@ -3206,9 +3468,16 @@ function hideModal() {
   clearEliminationEffects();
   modalOverlay.classList.add("hidden");
   document.body.classList.remove("popup-active");
-  modalContent.classList.remove("is-sacanagem-popup", "is-elimination-popup", "is-weapon-class-pick-popup");
+  modalContent.classList.remove(
+    "is-sacanagem-popup",
+    "is-elimination-popup",
+    "is-weapon-class-pick-popup",
+    "is-multi-results-popup"
+  );
   isSacanagemModalActive = false;
   isWeaponClassPickModalActive = false;
+  isMultiResultsModalActive = false;
+  pendingMultiStageAdvance = null;
   pendingWeaponClassEntry = null;
   modalOk.classList.remove("hidden");
   updateModalOkLabel(false);
@@ -3548,6 +3817,10 @@ function handleEliminationWinner(entry) {
 }
 
 function handleModalUniqueWheelClick() {
+  if (handleMultiModalUniqueWheelClick()) {
+    return;
+  }
+
   if (!isWeaponClassPickModalActive || !pendingWeaponClassEntry) {
     return;
   }
@@ -3565,6 +3838,10 @@ function handleModalOkClick() {
     return;
   }
 
+  if (handleMultiModalOkClick()) {
+    return;
+  }
+
   playButtonSound("modalOk");
 
   if (isWeaponClassPickModalActive) {
@@ -3575,7 +3852,13 @@ function handleModalOkClick() {
 
   if (isFinished) {
     playButtonSound("restart");
-    restartCurrentRoute();
+
+    if (isMultiWheelMode) {
+      restartMultiWheelSession();
+    } else {
+      restartCurrentRoute();
+    }
+
     return;
   }
 
@@ -3761,8 +4044,1231 @@ function handleModeToggleClick() {
   isClassicMode = !isClassicMode;
   eliminationRoundNumber = 0;
   eliminationTotalCount = 0;
+  multiEliminationStarted = false;
   saveEliminationModePreference();
   updateModeToggleVisuals();
+
+  if (isMultiWheelMode) {
+    resetMiniWheelStageState();
+    drawAllMiniWheels();
+  }
+}
+
+function isMultiPlayModeSelected() {
+  return playMode === PLAY_MODE.MULTI;
+}
+
+function setPlayMode(mode) {
+  playMode = mode === PLAY_MODE.MULTI ? PLAY_MODE.MULTI : PLAY_MODE.SINGLE;
+  playModeSingle?.classList.toggle("is-active", playMode === PLAY_MODE.SINGLE);
+  playModeMulti?.classList.toggle("is-active", playMode === PLAY_MODE.MULTI);
+  playModeSingle?.setAttribute("aria-pressed", String(playMode === PLAY_MODE.SINGLE));
+  playModeMulti?.setAttribute("aria-pressed", String(playMode === PLAY_MODE.MULTI));
+  multiParticipantsPanel?.classList.toggle("is-hidden", playMode !== PLAY_MODE.MULTI);
+  multiParticipantsError?.classList.add("is-hidden");
+  multiParticipantsInput?.classList.remove("is-invalid");
+
+  if (!isHydratingFromUrl) {
+    syncAppUrl({ replace: true });
+  }
+}
+
+function initMultiWheelFromPlayModeState() {
+  if (!isMultiPlayModeSelected()) {
+    clearMiniWheelMode();
+    return;
+  }
+
+  const validation = validateMultiParticipants();
+
+  if (!validation.valid) {
+    clearMiniWheelMode();
+    return;
+  }
+
+  initMiniWheelParticipants(validation.names);
+}
+
+function parseParticipantNames(text) {
+  const seen = new Set();
+
+  return (text || "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => {
+      if (!line) {
+        return false;
+      }
+
+      const key = line.toLowerCase();
+
+      if (seen.has(key)) {
+        return false;
+      }
+
+      seen.add(key);
+      return true;
+    });
+}
+
+function getMultiParticipantNames() {
+  return parseParticipantNames(multiParticipantsInput?.value || "");
+}
+
+function getActiveMultiWheelParticipantNames() {
+  if (isMultiWheelMode && miniWheelParticipants.length > 0) {
+    return miniWheelParticipants.map((participant) => participant.name);
+  }
+
+  return getMultiParticipantNames();
+}
+
+function syncMultiParticipantsInput(names) {
+  if (multiParticipantsInput) {
+    multiParticipantsInput.value = names.join("\n");
+  }
+}
+
+function validateMultiParticipants() {
+  const names = getMultiParticipantNames();
+
+  if (names.length < 2) {
+    return { valid: false, errorKey: "participantsError", names };
+  }
+
+  if (names.length > MAX_MULTI_PARTICIPANTS) {
+    return { valid: false, errorKey: "participantsErrorMax", names };
+  }
+
+  return { valid: true, errorKey: null, names };
+}
+
+function showMultiParticipantsError(errorKey = "participantsError") {
+  if (multiParticipantsError) {
+    multiParticipantsError.dataset.i18n = `playMode.${errorKey}`;
+    multiParticipantsError.textContent = t(`playMode.${errorKey}`, {
+      max: MAX_MULTI_PARTICIPANTS,
+    });
+    multiParticipantsError.classList.remove("is-hidden");
+  }
+
+  multiParticipantsInput?.classList.add("is-invalid");
+  multiParticipantsInput?.focus();
+}
+
+function validateMultiParticipantsBeforeRoute() {
+  if (!isMultiPlayModeSelected()) {
+    return true;
+  }
+
+  const validation = validateMultiParticipants();
+
+  if (!validation.valid) {
+    showMultiParticipantsError(validation.errorKey);
+    return false;
+  }
+
+  multiParticipantsError?.classList.add("is-hidden");
+  multiParticipantsInput?.classList.remove("is-invalid");
+  return true;
+}
+
+function createMiniWheelParticipant(name, index) {
+  const cacheCanvas = document.createElement("canvas");
+  cacheCanvas.width = MINI_WHEEL_SIZE;
+  cacheCanvas.height = MINI_WHEEL_SIZE;
+
+  return {
+    id: `participant-${index}-${Date.now()}`,
+    name,
+    picks: {
+      baseClass: null,
+      ascendancy: null,
+      weaponClass: null,
+      unique: null,
+    },
+    segmentEntries: [],
+    selectedSegmentKeys: [],
+    rotation: 0,
+    isSpinning: false,
+    isStageFinished: false,
+    isSessionFinished: false,
+    spinAnimationFrame: null,
+    spinSkipContext: null,
+    cacheCanvas,
+    cacheContext: cacheCanvas.getContext("2d"),
+    cacheDirty: true,
+    previousSegmentIndex: null,
+    dragState: {
+      isDragging: false,
+      hasMoved: false,
+      pointerId: null,
+      lastPointerAngle: 0,
+      lastMoveTime: 0,
+      totalDragRotation: 0,
+      velocitySamples: [],
+    },
+    cardEl: null,
+    canvas: null,
+    context: null,
+    pointerEl: null,
+    resultEl: null,
+    lastSpinEntry: null,
+    eliminationEffectTimeouts: [],
+  };
+}
+
+function syncMultiWheelLayoutClass() {
+  appRoot?.classList.toggle(
+    "is-multi-wheel-layout",
+    isMultiWheelMode && isRouteSelected() && !appRoot?.classList.contains("is-route-picker")
+  );
+}
+
+function initMiniWheelParticipants(names) {
+  isMultiWheelMode = true;
+  miniWheelParticipants = names.map(createMiniWheelParticipant);
+  wheelGame?.classList.add("is-multi-mode");
+  multiWheelGrid?.classList.remove("is-hidden");
+  spinAllButton?.classList.remove("hidden");
+  syncMultiWheelLayoutClass();
+}
+
+function clearMiniWheelMode() {
+  isMultiWheelMode = false;
+  miniWheelParticipants = [];
+  isMultiResultsModalActive = false;
+  pendingMultiStageAdvance = null;
+  multiSpinCompletionCallback = null;
+  multiEliminationStarted = false;
+  wheelGame?.classList.remove("is-multi-mode");
+  multiWheelGrid?.classList.add("is-hidden");
+  syncMultiWheelLayoutClass();
+
+  if (multiWheelGrid) {
+    multiWheelGrid.innerHTML = "";
+  }
+
+  spinAllButton?.classList.add("hidden");
+}
+
+function getAscendancyEntriesForParticipant(participant) {
+  const baseClass = participant.picks.baseClass || selectedBaseClass;
+
+  if (baseClass) {
+    return baseClass.ascendancies.map((ascendancy) => ({
+      key: ascendancy.id,
+      label: ascendancy.name,
+      icon: ascendancy.icon,
+      wheelImage: ascendancy.wheelImage,
+      meta: baseClass.name,
+      baseClass,
+      ascendancy,
+      finalArtwork: ascendancy.finalArtwork,
+    }));
+  }
+
+  return getAscendancyEntries();
+}
+
+function buildSegmentEntriesForParticipant(participant, stage = currentStage) {
+  switch (stage) {
+    case STAGE.CHARACTER:
+      return getCharacterEntries();
+    case STAGE.ASCENDANCY:
+      return getAscendancyEntriesForParticipant(participant);
+    case STAGE.WEAPON_CLASS:
+      return getWeaponClassEntries();
+    case STAGE.UNIQUE: {
+      const weaponClass = participant.picks.weaponClass || selectedWeaponClass;
+      return weaponClass ? getUniqueEntries(weaponClass) : [];
+    }
+    default:
+      return [];
+  }
+}
+
+function participantsShareSegmentPool() {
+  if (!isMultiWheelMode) {
+    return true;
+  }
+
+  if (currentStage === STAGE.ASCENDANCY && isFullFlow()) {
+    const baseClassIds = new Set(
+      miniWheelParticipants
+        .map((participant) => participant.picks.baseClass?.id)
+        .filter(Boolean)
+    );
+    return baseClassIds.size <= 1;
+  }
+
+  if (currentStage === STAGE.UNIQUE) {
+    const weaponClassIds = new Set(
+      miniWheelParticipants
+        .map((participant) => participant.picks.weaponClass?.id)
+        .filter(Boolean)
+    );
+    return weaponClassIds.size <= 1;
+  }
+
+  return true;
+}
+
+function syncParticipantSegments(participant) {
+  participant.segmentEntries = buildSegmentEntriesForParticipant(participant);
+  const validKeys = new Set(participant.segmentEntries.map(getSegmentKey));
+
+  if (participantsShareSegmentPool()) {
+    participant.selectedSegmentKeys = selectedSegmentKeys.filter((key) => validKeys.has(key));
+  } else {
+    participant.selectedSegmentKeys = participant.segmentEntries.map(getSegmentKey);
+  }
+
+  if (participant.selectedSegmentKeys.length === 0 && participant.segmentEntries.length > 0) {
+    participant.selectedSegmentKeys = participant.segmentEntries.map(getSegmentKey);
+  }
+
+  participant.cacheDirty = true;
+  participant.rotation = 0;
+  participant.isStageFinished = false;
+  participant.isSpinning = false;
+  participant.lastSpinEntry = null;
+  participant.spinSkipContext = null;
+  participant.previousSegmentIndex = null;
+}
+
+function getActiveEntriesForParticipant(participant) {
+  return participant.segmentEntries.filter((entry) =>
+    participant.selectedSegmentKeys.includes(getSegmentKey(entry))
+  );
+}
+
+function resetMiniWheelStageState() {
+  miniWheelParticipants.forEach((participant) => {
+    clearMiniWheelEliminationEffects(participant);
+    syncParticipantSegments(participant);
+
+    if (participant.resultEl) {
+      participant.resultEl.classList.remove("is-eliminated-result");
+      participant.resultEl.textContent = "";
+    }
+
+    participant.cardEl?.classList.remove("is-finished");
+  });
+}
+
+function renderMiniWheelGrid() {
+  if (!multiWheelGrid) {
+    return;
+  }
+
+  multiWheelGrid.innerHTML = "";
+  multiWheelGrid.dataset.participantCount = String(miniWheelParticipants.length);
+
+  miniWheelParticipants.forEach((participant) => {
+    const card = document.createElement("article");
+    card.className = "mini-wheel-card";
+    card.dataset.participantId = participant.id;
+
+    const nameEl = document.createElement("p");
+    nameEl.className = "mini-wheel-name";
+    nameEl.textContent = participant.name;
+    nameEl.title = participant.name;
+
+    const container = document.createElement("div");
+    container.className = "mini-wheel-container";
+
+    const ring = document.createElement("img");
+    ring.src = "images/ring.png";
+    ring.alt = "";
+    ring.className = "wheel-ring";
+    ring.setAttribute("aria-hidden", "true");
+
+    const canvas = document.createElement("canvas");
+    canvas.width = MINI_WHEEL_SIZE;
+    canvas.height = MINI_WHEEL_SIZE;
+    canvas.dataset.participantId = participant.id;
+    canvas.setAttribute("aria-label", `${participant.name} — ${t("wheelAriaLabel")}`);
+
+    const pointer = document.createElement("img");
+    pointer.src = "images/arrow.png";
+    pointer.alt = "";
+    pointer.className = "wheel-pointer";
+    pointer.setAttribute("aria-hidden", "true");
+
+    container.append(ring, canvas, pointer);
+
+    const resultEl = document.createElement("p");
+    resultEl.className = "mini-wheel-result";
+    resultEl.setAttribute("aria-live", "polite");
+
+    card.append(nameEl, container, resultEl);
+    multiWheelGrid.appendChild(card);
+
+    participant.cardEl = card;
+    participant.canvas = canvas;
+    participant.context = canvas.getContext("2d");
+    participant.pointerEl = pointer;
+    participant.resultEl = resultEl;
+
+    canvas.addEventListener("click", (event) => handleMiniWheelClick(participant, event));
+    canvas.addEventListener("pointerdown", (event) => handleMiniWheelPointerDown(participant, event));
+    canvas.addEventListener("pointermove", (event) => handleMiniWheelPointerMove(participant, event));
+    canvas.addEventListener("pointerup", (event) => handleMiniWheelPointerUp(participant, event));
+    canvas.addEventListener("pointercancel", (event) => handleMiniWheelPointerUp(participant, event));
+  });
+}
+
+function updateMiniWheelCache(participant) {
+  if (!participant.cacheDirty) {
+    return;
+  }
+
+  const activeEntries = getActiveEntriesForParticipant(participant);
+
+  if (activeEntries.length === 0) {
+    participant.cacheDirty = false;
+    return;
+  }
+
+  renderWheelSegmentsToCache(participant.cacheContext, participant.cacheCanvas, activeEntries);
+  participant.cacheDirty = false;
+}
+
+function drawMiniWheel(participant) {
+  if (!participant.context || !participant.canvas) {
+    return;
+  }
+
+  updateMiniWheelCache(participant);
+
+  const centerX = participant.canvas.width / 2;
+  const centerY = participant.canvas.height / 2;
+  const activeEntries = getActiveEntriesForParticipant(participant);
+
+  participant.context.clearRect(0, 0, participant.canvas.width, participant.canvas.height);
+
+  if (activeEntries.length === 0) {
+    participant.context.fillStyle = "#9a9488";
+    participant.context.font = '600 12px "Fontin", serif';
+    participant.context.textAlign = "center";
+    participant.context.fillText(t("wheel.selectAtLeastOne"), centerX, centerY);
+    return;
+  }
+
+  participant.context.save();
+  participant.context.translate(centerX, centerY);
+  participant.context.rotate(participant.rotation);
+  participant.context.drawImage(participant.cacheCanvas, -centerX, -centerY);
+  participant.context.restore();
+}
+
+function drawAllMiniWheels() {
+  miniWheelParticipants.forEach(drawMiniWheel);
+}
+
+function getMiniWheelSegmentAtPointer(participant) {
+  const activeEntries = getActiveEntriesForParticipant(participant);
+  const segmentAngle = (Math.PI * 2) / activeEntries.length;
+  const angleUnderPointer = normalizeAngle(POINTER_ANGLE - participant.rotation);
+
+  return Math.floor(angleUnderPointer / segmentAngle);
+}
+
+function getMiniWheelEntryAtPointer(participant) {
+  const activeEntries = getActiveEntriesForParticipant(participant);
+
+  if (activeEntries.length === 0) {
+    return null;
+  }
+
+  const index = getMiniWheelSegmentAtPointer(participant);
+  return activeEntries[Math.min(index, activeEntries.length - 1)];
+}
+
+function pushMiniWheelPointer(participant) {
+  participant.pointerEl?.classList.remove("is-pushed");
+  void participant.pointerEl?.offsetWidth;
+  participant.pointerEl?.classList.add("is-pushed");
+}
+
+function updateMiniWheelSegmentFeedback(participant) {
+  const currentSegmentIndex = getMiniWheelSegmentAtPointer(participant);
+
+  if (currentSegmentIndex !== participant.previousSegmentIndex) {
+    playTickSound();
+    pushMiniWheelPointer(participant);
+    participant.previousSegmentIndex = currentSegmentIndex;
+  }
+}
+
+function cancelMiniWheelSpinAnimation(participant) {
+  if (participant.spinAnimationFrame !== null) {
+    cancelAnimationFrame(participant.spinAnimationFrame);
+    participant.spinAnimationFrame = null;
+  }
+}
+
+function canSpinMiniWheel(participant) {
+  if (!isRouteSelected() || participant.isSpinning || participant.isStageFinished || isFinished) {
+    return false;
+  }
+
+  return getActiveEntriesForParticipant(participant).length > 1;
+}
+
+function isAnyMiniWheelSpinning() {
+  return miniWheelParticipants.some((participant) => participant.isSpinning);
+}
+
+function checkMultiSpinBatchComplete() {
+  if (!isMultiWheelMode || isAnyMiniWheelSpinning()) {
+    return;
+  }
+
+  isSpinning = false;
+  hideSkipSpinButton();
+  multiSpinCompletionCallback?.();
+  multiSpinCompletionCallback = null;
+}
+
+function finishMiniWheelSpin(participant, entry, finalRotation = null) {
+  cancelMiniWheelSpinAnimation(participant);
+
+  if (finalRotation !== null) {
+    participant.rotation = finalRotation;
+    drawMiniWheel(participant);
+  }
+
+  participant.isSpinning = false;
+  participant.previousSegmentIndex = null;
+  participant.spinSkipContext = null;
+  participant.lastSpinEntry = entry;
+  handleMiniWheelSpinComplete(participant, entry);
+  checkMultiSpinBatchComplete();
+}
+
+function spinMiniWheelToEntry(participant, selected) {
+  cancelMiniWheelSpinAnimation(participant);
+
+  const activeEntries = getActiveEntriesForParticipant(participant);
+  const segmentAngle = (Math.PI * 2) / activeEntries.length;
+  const selectedSegmentStart = selected.index * segmentAngle;
+  const randomPointInSegment = selectedSegmentStart + Math.random() * segmentAngle;
+  const targetAngle = POINTER_ANGLE - randomPointInSegment;
+  const extraSpins = 3 + Math.floor(Math.random() * 3);
+  const startRotation = participant.rotation;
+  const rotationChange =
+    ((targetAngle - startRotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  const endRotation = startRotation + extraSpins * Math.PI * 2 + rotationChange;
+  const startTime = performance.now();
+
+  participant.isSpinning = true;
+  participant.previousSegmentIndex = getMiniWheelSegmentAtPointer(participant);
+  participant.spinSkipContext = {
+    type: "target",
+    endRotation,
+    entry: selected.entry,
+  };
+
+  function animateSpin(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / SPIN_DURATION, 1);
+    const easedProgress = easeOutCubic(progress);
+
+    participant.rotation = startRotation + (endRotation - startRotation) * easedProgress;
+    drawMiniWheel(participant);
+    updateMiniWheelSegmentFeedback(participant);
+
+    if (progress < 1) {
+      participant.spinAnimationFrame = requestAnimationFrame(animateSpin);
+      return;
+    }
+
+    finishMiniWheelSpin(participant, selected.entry, endRotation);
+  }
+
+  participant.spinAnimationFrame = requestAnimationFrame(animateSpin);
+}
+
+function recordParticipantPick(participant, entry) {
+  if (currentStage === STAGE.CHARACTER) {
+    participant.picks.baseClass = entry.baseClass;
+    return;
+  }
+
+  if (currentStage === STAGE.ASCENDANCY) {
+    participant.picks.baseClass = entry.baseClass;
+    participant.picks.ascendancy = entry.ascendancy;
+    return;
+  }
+
+  if (currentStage === STAGE.WEAPON_CLASS) {
+    participant.picks.weaponClass = entry.weaponClass;
+    return;
+  }
+
+  if (currentStage === STAGE.UNIQUE) {
+    participant.picks.unique = entry.weapon || null;
+  }
+}
+
+function clearMiniWheelEliminationEffects(participant) {
+  participant.eliminationEffectTimeouts?.forEach((timeoutId) => window.clearTimeout(timeoutId));
+  participant.eliminationEffectTimeouts = [];
+  participant.cardEl?.classList.remove("is-elimination-shake");
+}
+
+function renderMiniWheelEliminatedResult(participant, entry) {
+  if (!participant.resultEl) {
+    return;
+  }
+
+  participant.resultEl.replaceChildren();
+  participant.resultEl.classList.add("is-eliminated-result");
+
+  const nameSpan = document.createElement("span");
+  nameSpan.className = "elimination-name-text";
+  nameSpan.textContent = getSegmentLabel(entry);
+  participant.resultEl.append(nameSpan);
+}
+
+function playMiniWheelEliminationEffects(participant) {
+  clearMiniWheelEliminationEffects(participant);
+
+  if (canPlaySound()) {
+    reloadSound.currentTime = 0;
+    reloadSound.play().catch(() => {});
+  }
+
+  const gunshotTimeout = window.setTimeout(() => {
+    if (canPlaySound()) {
+      gunshotSound.currentTime = 0;
+      gunshotSound.play().catch(() => {});
+    }
+
+    participant.cardEl?.classList.add("is-elimination-shake");
+
+    const shakeTimeout = window.setTimeout(() => {
+      participant.cardEl?.classList.remove("is-elimination-shake");
+    }, SHAKE_DURATION);
+
+    participant.eliminationEffectTimeouts.push(shakeTimeout);
+  }, GUNSHOT_DELAY);
+
+  participant.eliminationEffectTimeouts.push(gunshotTimeout);
+}
+
+function applyMiniWheelElimination(participant, entry) {
+  const eliminatedKey = getSegmentKey(entry);
+  participant.selectedSegmentKeys = participant.selectedSegmentKeys.filter(
+    (key) => key !== eliminatedKey
+  );
+  participant.cacheDirty = true;
+  drawMiniWheel(participant);
+  renderMiniWheelEliminatedResult(participant, entry);
+  playMiniWheelEliminationEffects(participant);
+
+  if (participant.selectedSegmentKeys.length <= 1) {
+    participant.isStageFinished = true;
+    participant.cardEl?.classList.add("is-finished");
+
+    const winner = getActiveEntriesForParticipant(participant)[0];
+
+    if (winner) {
+      participant.lastSpinEntry = winner;
+      recordParticipantPick(participant, winner);
+
+      window.setTimeout(() => {
+        if (!participant.resultEl) {
+          return;
+        }
+
+        clearMiniWheelEliminationEffects(participant);
+        participant.resultEl.classList.remove("is-eliminated-result");
+        participant.resultEl.textContent = getSegmentLabel(winner);
+      }, 1700);
+    }
+  }
+}
+
+function areAllMiniWheelsStageFinished() {
+  return (
+    miniWheelParticipants.length > 0 &&
+    miniWheelParticipants.every((participant) => participant.isStageFinished)
+  );
+}
+
+function getNextStageAfterMultiStage() {
+  if (currentStage === STAGE.CHARACTER) {
+    return STAGE.ASCENDANCY;
+  }
+
+  if (currentStage === STAGE.ASCENDANCY) {
+    return isFullFlow() ? STAGE.WEAPON_CLASS : null;
+  }
+
+  if (currentStage === STAGE.WEAPON_CLASS) {
+    return isFullFlow() || routeMode === ROUTE.WEAPON ? STAGE.UNIQUE : null;
+  }
+
+  return null;
+}
+
+function isMultiStageFinal() {
+  if (currentStage === STAGE.UNIQUE) {
+    return true;
+  }
+
+  if (isCharacterFlow() && currentStage === STAGE.ASCENDANCY) {
+    return true;
+  }
+
+  if (routeMode === ROUTE.WEAPON && currentStage === STAGE.WEAPON_CLASS && !isFullFlow()) {
+    return false;
+  }
+
+  if (!isFullFlow() && currentStage === STAGE.WEAPON_CLASS && routeMode !== ROUTE.WEAPON) {
+    return true;
+  }
+
+  return false;
+}
+
+function shouldShowMultiWeaponClassContinue() {
+  return isFullFlow() && currentStage === STAGE.WEAPON_CLASS;
+}
+
+function buildMultiResultsItems() {
+  return miniWheelParticipants.map((participant) => {
+    const entry = participant.lastSpinEntry;
+    return {
+      name: participant.name,
+      label: entry ? getSegmentLabel(entry) : "",
+      image: entry ? getEntryImage(entry) : PLACEHOLDER_ICON,
+    };
+  });
+}
+
+function renderMultiResultsModalContent(items) {
+  modalText.replaceChildren();
+
+  const titleEl = document.createElement("div");
+  titleEl.className = "popup-title";
+  titleEl.textContent = t("playMode.resultsTitle");
+
+  const listEl = document.createElement("div");
+  listEl.className = "multi-results-list";
+
+  items.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "multi-results-item";
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "multi-results-item-name";
+    nameEl.textContent = item.name;
+
+    const labelEl = document.createElement("span");
+    labelEl.className = "multi-results-item-label";
+    labelEl.textContent = item.label;
+
+    const imageEl = document.createElement("img");
+    imageEl.src = item.image;
+    imageEl.alt = item.label;
+
+    row.append(nameEl, labelEl, imageEl);
+    listEl.appendChild(row);
+  });
+
+  modalText.append(titleEl, listEl);
+}
+
+function showMultiResultsModal(options = {}) {
+  const items = buildMultiResultsItems();
+  const isFinal = options.isFinal ?? isMultiStageFinal();
+  isMultiResultsModalActive = true;
+  pendingMultiStageAdvance = options.nextStage ?? getNextStageAfterMultiStage();
+
+  if (isFinal) {
+    isFinished = true;
+    miniWheelParticipants.forEach((participant) => {
+      participant.isSessionFinished = true;
+    });
+    updateMultiFinishedNavigationState();
+  }
+
+  renderMultiResultsModalContent(items);
+  playMultiResultsSound();
+
+  showModal(
+    null,
+    items[0]?.image || PLACEHOLDER_ICON,
+    isFinal,
+    null,
+    t("modal.viewNinja"),
+    null,
+    items[0]?.image || null,
+    null,
+    t("playMode.resultsTitle")
+  );
+
+  modalPortrait.classList.add("hidden");
+  modalClassPortrait?.classList.add("hidden");
+  modalContent.classList.add("is-multi-results-popup");
+
+  updateModalOkLabel(isFinal);
+
+  if (shouldShowMultiWeaponClassContinue() && pendingMultiStageAdvance === STAGE.UNIQUE) {
+    if (modalUniqueWheelLabel) {
+      modalUniqueWheelLabel.dataset.i18n = "modal.continueToUnique";
+      modalUniqueWheelLabel.textContent = t("modal.continueToUnique");
+    }
+
+    modalUniqueWheel?.classList.remove("hidden");
+    isWeaponClassPickModalActive = true;
+  } else {
+    modalUniqueWheel?.classList.add("hidden");
+    isWeaponClassPickModalActive = false;
+  }
+}
+
+function advanceMultiStage(nextStage) {
+  if (!nextStage) {
+    isFinished = true;
+    return;
+  }
+
+  if (nextStage === STAGE.ASCENDANCY) {
+    const hasSharedBaseClass =
+      new Set(
+        miniWheelParticipants.map((participant) => participant.picks.baseClass?.id).filter(Boolean)
+      ).size === 1;
+
+    if (hasSharedBaseClass) {
+      selectedBaseClass = miniWheelParticipants[0].picks.baseClass;
+    } else {
+      selectedBaseClass = null;
+    }
+
+    selectedAscendancy = null;
+    void setStage(STAGE.ASCENDANCY);
+    return;
+  }
+
+  if (nextStage === STAGE.WEAPON_CLASS) {
+    const firstAscendancy = miniWheelParticipants.find(
+      (participant) => participant.picks.ascendancy
+    )?.picks.ascendancy;
+
+    if (firstAscendancy) {
+      selectedBaseClass = miniWheelParticipants.find(
+        (participant) => participant.picks.baseClass
+      )?.picks.baseClass;
+      selectedAscendancy = firstAscendancy;
+    }
+
+    selectedWeaponClass = null;
+    void setStage(STAGE.WEAPON_CLASS);
+    return;
+  }
+
+  if (nextStage === STAGE.UNIQUE) {
+    const firstWeaponClass = miniWheelParticipants.find(
+      (participant) => participant.picks.weaponClass
+    )?.picks.weaponClass;
+
+    if (firstWeaponClass) {
+      selectedWeaponClass = firstWeaponClass;
+    }
+
+    void setStage(STAGE.UNIQUE);
+  }
+}
+
+function handleMiniWheelSpinComplete(participant, entry) {
+  if (isEliminationStage()) {
+    multiEliminationStarted = true;
+    applyMiniWheelElimination(participant, entry);
+
+    if (areAllMiniWheelsStageFinished()) {
+      lockSelector();
+      window.setTimeout(() => {
+        showMultiResultsModal({ isFinal: isMultiStageFinal() });
+      }, 1800);
+    } else {
+      lockSelector();
+    }
+
+    return;
+  }
+
+  if (participant.resultEl) {
+    participant.resultEl.textContent = getSegmentLabel(entry);
+  }
+
+  participant.isStageFinished = true;
+  participant.cardEl?.classList.add("is-finished");
+  recordParticipantPick(participant, entry);
+
+  if (areAllMiniWheelsStageFinished()) {
+    unlockSelector();
+
+    if (currentStage === STAGE.UNIQUE) {
+      showMultiResultsModal({ isFinal: true });
+      return;
+    }
+
+    if (isCharacterFlow() && currentStage === STAGE.ASCENDANCY) {
+      showMultiResultsModal({ isFinal: true });
+      return;
+    }
+
+    if (routeMode === ROUTE.WEAPON && currentStage === STAGE.WEAPON_CLASS) {
+      showMultiResultsModal({
+        isFinal: false,
+        nextStage: STAGE.UNIQUE,
+      });
+      return;
+    }
+
+    showMultiResultsModal({
+      isFinal: isMultiStageFinal(),
+      nextStage: getNextStageAfterMultiStage(),
+    });
+  }
+}
+
+function handleAllMiniWheelsSpinComplete() {
+  if (!areAllMiniWheelsStageFinished()) {
+    unlockSelector();
+  }
+}
+
+function spinMiniWheels(participantsToSpin = null) {
+  unlockAudio();
+
+  const targets =
+    participantsToSpin ||
+    miniWheelParticipants.filter((participant) => canSpinMiniWheel(participant));
+
+  if (targets.length === 0) {
+    return;
+  }
+
+  lockSelector();
+  isSpinning = true;
+  showSkipSpinButton();
+
+  if (targets.length === miniWheelParticipants.filter((participant) => canSpinMiniWheel(participant)).length) {
+    playBrSpinSound();
+  }
+
+  let startedCount = 0;
+
+  targets.forEach((participant) => {
+    if (!canSpinMiniWheel(participant)) {
+      return;
+    }
+
+    startedCount += 1;
+    const selected = getRandomEntry(getActiveEntriesForParticipant(participant));
+    spinMiniWheelToEntry(participant, selected);
+  });
+
+  if (startedCount === 0) {
+    isSpinning = false;
+    hideSkipSpinButton();
+    unlockSelector();
+    return;
+  }
+
+  multiSpinCompletionCallback = handleAllMiniWheelsSpinComplete;
+}
+
+function handleSpinAllClick() {
+  spinMiniWheels();
+}
+
+function getMiniWheelPointerAngleFromEvent(participant, event) {
+  const rect = participant.canvas.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  return Math.atan2(event.clientY - centerY, event.clientX - centerX);
+}
+
+function trackMiniWheelDragVelocity(participant, deltaAngle, timestamp) {
+  if (participant.dragState.lastMoveTime === 0) {
+    participant.dragState.lastMoveTime = timestamp;
+    return;
+  }
+
+  const deltaTime = timestamp - participant.dragState.lastMoveTime;
+  participant.dragState.lastMoveTime = timestamp;
+
+  if (deltaTime <= 0) {
+    return;
+  }
+
+  const samples = participant.dragState.velocitySamples;
+  samples.push({
+    velocity: deltaAngle / deltaTime,
+    time: timestamp,
+  });
+
+  participant.dragState.velocitySamples = samples.filter(
+    (sample) => timestamp - sample.time <= DRAG_VELOCITY_SAMPLE_WINDOW
+  );
+}
+
+function getMiniWheelDragReleaseVelocity(participant) {
+  const samples = participant.dragState.velocitySamples;
+
+  if (samples.length === 0) {
+    return 0;
+  }
+
+  let weightedSum = 0;
+  let totalWeight = 0;
+  const latestTime = samples[samples.length - 1].time;
+
+  samples.forEach((sample) => {
+    const age = latestTime - sample.time;
+    const weight = 1 - age / DRAG_VELOCITY_SAMPLE_WINDOW;
+
+    if (weight <= 0) {
+      return;
+    }
+
+    weightedSum += sample.velocity * weight;
+    totalWeight += weight;
+  });
+
+  if (totalWeight === 0) {
+    return 0;
+  }
+
+  return (weightedSum / totalWeight) * DRAG_VELOCITY_BOOST;
+}
+
+function spinMiniWheelWithMomentum(participant, initialVelocity) {
+  cancelMiniWheelSpinAnimation(participant);
+
+  let angularVelocity = initialVelocity;
+  let lastTime = performance.now();
+
+  participant.isSpinning = true;
+  participant.previousSegmentIndex = getMiniWheelSegmentAtPointer(participant);
+  participant.spinSkipContext = { type: "momentum" };
+
+  function animateMomentum(currentTime) {
+    const deltaTime = currentTime - lastTime;
+    lastTime = currentTime;
+
+    if (deltaTime <= 0) {
+      participant.spinAnimationFrame = requestAnimationFrame(animateMomentum);
+      return;
+    }
+
+    participant.rotation += angularVelocity * deltaTime;
+    angularVelocity *= Math.exp(-DRAG_FRICTION * deltaTime);
+    drawMiniWheel(participant);
+    updateMiniWheelSegmentFeedback(participant);
+
+    if (Math.abs(angularVelocity) > DRAG_STOP_VELOCITY) {
+      participant.spinAnimationFrame = requestAnimationFrame(animateMomentum);
+      return;
+    }
+
+    const entry = getMiniWheelEntryAtPointer(participant);
+
+    if (!entry) {
+      cancelMiniWheelSpinAnimation(participant);
+      participant.isSpinning = false;
+      participant.previousSegmentIndex = null;
+      participant.spinSkipContext = null;
+      checkMultiSpinBatchComplete();
+      return;
+    }
+
+    finishMiniWheelSpin(participant, entry);
+  }
+
+  participant.spinAnimationFrame = requestAnimationFrame(animateMomentum);
+}
+
+function handleMiniWheelClick(participant, event) {
+  if (participant.dragState.hasMoved) {
+    participant.dragState.hasMoved = false;
+    return;
+  }
+
+  if (!canSpinMiniWheel(participant)) {
+    return;
+  }
+
+  spinMiniWheels([participant]);
+}
+
+function handleMiniWheelPointerDown(participant, event) {
+  if (event.button !== undefined && event.button !== 0) {
+    return;
+  }
+
+  unlockAudio();
+
+  if (!canSpinMiniWheel(participant)) {
+    return;
+  }
+
+  participant.dragState.isDragging = true;
+  participant.dragState.hasMoved = false;
+  participant.dragState.pointerId = event.pointerId;
+  participant.dragState.lastPointerAngle = getMiniWheelPointerAngleFromEvent(participant, event);
+  participant.dragState.lastMoveTime = 0;
+  participant.dragState.totalDragRotation = 0;
+  participant.dragState.velocitySamples = [];
+  participant.previousSegmentIndex = getMiniWheelSegmentAtPointer(participant);
+
+  participant.canvas.setPointerCapture(event.pointerId);
+  participant.canvas.classList.add("is-dragging");
+}
+
+function handleMiniWheelPointerMove(participant, event) {
+  if (
+    !participant.dragState.isDragging ||
+    event.pointerId !== participant.dragState.pointerId
+  ) {
+    return;
+  }
+
+  const pointerAngle = getMiniWheelPointerAngleFromEvent(participant, event);
+  const deltaAngle =
+    normalizeAngleDelta(pointerAngle - participant.dragState.lastPointerAngle) * DRAG_ROTATION_GAIN;
+  const timestamp = performance.now();
+
+  participant.dragState.lastPointerAngle = pointerAngle;
+  participant.dragState.totalDragRotation += Math.abs(deltaAngle);
+
+  if (participant.dragState.totalDragRotation >= DRAG_CLICK_THRESHOLD) {
+    participant.dragState.hasMoved = true;
+  }
+
+  if (deltaAngle === 0) {
+    return;
+  }
+
+  trackMiniWheelDragVelocity(participant, deltaAngle, timestamp);
+  participant.rotation += deltaAngle;
+  drawMiniWheel(participant);
+  updateMiniWheelSegmentFeedback(participant);
+}
+
+function finishMiniWheelDrag(participant, event) {
+  if (!participant.dragState.isDragging || event.pointerId !== participant.dragState.pointerId) {
+    return;
+  }
+
+  participant.dragState.isDragging = false;
+  participant.dragState.pointerId = null;
+  participant.canvas.classList.remove("is-dragging");
+
+  if (participant.canvas.hasPointerCapture(event.pointerId)) {
+    participant.canvas.releasePointerCapture(event.pointerId);
+  }
+
+  if (!participant.dragState.hasMoved) {
+    participant.previousSegmentIndex = null;
+    return;
+  }
+
+  const releaseVelocity = getMiniWheelDragReleaseVelocity(participant);
+  participant.dragState.velocitySamples = [];
+
+  if (Math.abs(releaseVelocity) < DRAG_MIN_VELOCITY) {
+    participant.previousSegmentIndex = null;
+    return;
+  }
+
+  lockSelector();
+  isSpinning = true;
+  showSkipSpinButton();
+  multiSpinCompletionCallback = handleAllMiniWheelsSpinComplete;
+  spinMiniWheelWithMomentum(participant, releaseVelocity);
+}
+
+function handleMiniWheelPointerUp(participant, event) {
+  finishMiniWheelDrag(participant, event);
+}
+
+function skipAllMiniWheelAnimations() {
+  miniWheelParticipants.forEach((participant) => {
+    if (!participant.isSpinning || !participant.spinSkipContext) {
+      return;
+    }
+
+    if (participant.spinSkipContext.type === "target") {
+      finishMiniWheelSpin(
+        participant,
+        participant.spinSkipContext.entry,
+        participant.spinSkipContext.endRotation
+      );
+      return;
+    }
+
+    const entry = getMiniWheelEntryAtPointer(participant);
+
+    if (entry) {
+      finishMiniWheelSpin(participant, entry);
+    } else {
+      cancelMiniWheelSpinAnimation(participant);
+      participant.isSpinning = false;
+      participant.spinSkipContext = null;
+    }
+  });
+
+  stopBrSpinSound();
+  checkMultiSpinBatchComplete();
+}
+
+function handleMultiModalOkClick() {
+  if (!isMultiResultsModalActive) {
+    return false;
+  }
+
+  if (isFinished || !pendingMultiStageAdvance) {
+    playButtonSound("restart");
+    restartMultiWheelSession();
+    return true;
+  }
+
+  hideModal();
+  isMultiResultsModalActive = false;
+  isWeaponClassPickModalActive = false;
+  modalContent.classList.remove("is-multi-results-popup");
+  modalPortrait.classList.remove("hidden");
+
+  const nextStage = pendingMultiStageAdvance;
+  pendingMultiStageAdvance = null;
+  advanceMultiStage(nextStage);
+  return true;
+}
+
+function handleMultiModalUniqueWheelClick() {
+  if (!isMultiWheelMode || !isWeaponClassPickModalActive) {
+    return false;
+  }
+
+  playButtonSound("modalOk");
+  hideModal();
+  isMultiResultsModalActive = false;
+  isWeaponClassPickModalActive = false;
+  modalContent.classList.remove("is-multi-results-popup");
+  modalPortrait.classList.remove("hidden");
+  pendingMultiStageAdvance = null;
+  playPhaseAdvanceSound();
+  advanceMultiStage(STAGE.UNIQUE);
+  return true;
 }
 
 function bindEvents() {
@@ -3797,6 +5303,27 @@ function bindEvents() {
   });
   modalSacanagemSorry?.addEventListener("click", handleSacanagemSorry);
   modeToggleSwitch?.addEventListener("click", handleModeToggleClick);
+  playModeSingle?.addEventListener("click", () => {
+    setPlayMode(PLAY_MODE.SINGLE);
+  });
+  playModeMulti?.addEventListener("click", () => {
+    setPlayMode(PLAY_MODE.MULTI);
+  });
+  multiParticipantsInput?.addEventListener("input", () => {
+    const validation = validateMultiParticipants();
+
+    if (!validation.valid && validation.errorKey === "participantsErrorMax") {
+      showMultiParticipantsError(validation.errorKey);
+    } else {
+      multiParticipantsInput.classList.remove("is-invalid");
+      multiParticipantsError?.classList.add("is-hidden");
+    }
+
+    if (!isHydratingFromUrl) {
+      syncAppUrl({ replace: true });
+    }
+  });
+  spinAllButton?.addEventListener("click", handleSpinAllClick);
   selectorToggle.addEventListener("click", toggleAllSegments);
   selectionHistoryBack?.addEventListener("click", () => {
     const targetStage = getPreviousHistoryStage(getSelectionHistoryItems());
@@ -3804,19 +5331,29 @@ function bindEvents() {
       goBackToStage(targetStage);
     }
   });
-  restartButton.addEventListener("click", () => {
-    playButtonSound("restart");
-    window.location.replace(window.location.pathname);
-  });
+  restartButton.addEventListener("click", goHome);
+  logoHomeButton?.addEventListener("click", goHome);
   routeFullButton?.addEventListener("click", () => {
+    if (!validateMultiParticipantsBeforeRoute()) {
+      return;
+    }
+
     playButtonSound("routeFull");
     applyRoute(ROUTE.FULL);
   });
   routeAscensionsButton?.addEventListener("click", () => {
+    if (!validateMultiParticipantsBeforeRoute()) {
+      return;
+    }
+
     playButtonSound("routeCharacter");
     applyRoute(ROUTE.CHARACTER);
   });
   routeWeaponButton?.addEventListener("click", () => {
+    if (!validateMultiParticipantsBeforeRoute()) {
+      return;
+    }
+
     playButtonSound("routeWeapon");
     applyRoute(ROUTE.WEAPON);
   });
@@ -3835,9 +5372,21 @@ function bindEvents() {
       return;
     }
 
+    if (isMultiWheelMode && isFinished) {
+      syncAppUrl({ replace: true });
+      return;
+    }
+
     void applyInitialRouteFromUrl();
   });
-  window.addEventListener("resize", drawWheel);
+  window.addEventListener("resize", () => {
+    if (isMultiWheelMode) {
+      drawAllMiniWheels();
+      return;
+    }
+
+    drawWheel();
+  });
   window.addEventListener("localechange", handleLocaleChange);
 }
 
@@ -3847,7 +5396,12 @@ function handleLocaleChange() {
     updateSelectorToggleText();
     renderSelector();
     renderSelectionHistory();
-    drawWheel();
+
+    if (isMultiWheelMode) {
+      drawAllMiniWheels();
+    } else {
+      drawWheel();
+    }
   }
 
   if (dataset?.league) {
@@ -3933,7 +5487,7 @@ async function init() {
     await Promise.all([loadDataset(), loadCharacterData()]);
     prefetchCommonWheelImages();
     hideLoader();
-    applyInitialRouteFromUrl();
+    await applyInitialRouteFromUrl();
   } catch (error) {
     console.error(error);
     showLoaderError(error);
