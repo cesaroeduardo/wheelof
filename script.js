@@ -3,7 +3,7 @@ const DRAG_CLICK_THRESHOLD = 0.05;
 const DRAG_MIN_VELOCITY = 0.0004;
 const DRAG_ROTATION_GAIN = 1.12;
 const DRAG_VELOCITY_BOOST = 1.4;
-const DRAG_FRICTION = 0.0040;
+const DRAG_FRICTION = 0.0025;
 const DRAG_STOP_VELOCITY = 0.00006;
 const DRAG_VELOCITY_SAMPLE_WINDOW = 120;
 const DEFAULT_SEGMENT_COLOR = { r: 72, g: 58, b: 42 };
@@ -2886,8 +2886,11 @@ function showWeaponClassPickResult(entry) {
 
   showModal(message, getEntryImage(entry), true, null, null, null, entry.icon || null);
 
+  updateModalOkLabel(true);
+
   if (modalUniqueWheelLabel) {
-    modalUniqueWheelLabel.textContent = t("modal.uniqueWheel", { label: entry.label });
+    modalUniqueWheelLabel.dataset.i18n = "modal.continueToUnique";
+    modalUniqueWheelLabel.textContent = t("modal.continueToUnique");
   }
 
   modalUniqueWheel?.classList.remove("hidden");
@@ -3071,7 +3074,7 @@ function showModal(
   modalOk.classList.remove("hidden");
   updateModalOkLabel(isFinal && isFinished && !isWeaponClassPickModalActive);
   modalUniqueWheel?.classList.add("hidden");
-  modalDownloadPng?.classList.remove("hidden");
+  modalDownloadPng?.classList.toggle("hidden", isEliminationPopup);
   modalSacanagemActions?.classList.add("hidden");
   modalContent.classList.remove("is-weapon-class-pick-popup");
   modalReminder.classList.toggle("hidden", !isFinal);
@@ -3505,10 +3508,8 @@ function handleModalOkClick() {
   if (isWeaponClassPickModalActive) {
     pendingWeaponClassEntry = null;
     isWeaponClassPickModalActive = false;
-    isFinished = true;
-    hideModal();
-    lockSelector();
-    renderSelectionHistory();
+    playButtonSound("restart");
+    window.location.replace(window.location.pathname);
     return;
   }
 
