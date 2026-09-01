@@ -44,6 +44,8 @@ const ROUTE_PARAM_ALIASES = {
   class: ROUTE.CHARACTER,
   character_class: ROUTE.CHARACTER,
   ascendancy: ROUTE.CHARACTER,
+  ascensions: ROUTE.CHARACTER,
+  ascension: ROUTE.CHARACTER,
   weapon: ROUTE.WEAPON,
   weaponclass: ROUTE.WEAPON,
   weapon_class: ROUTE.WEAPON,
@@ -118,12 +120,23 @@ function inferStageFromSelectionParams(route, baseClass, weaponClass) {
   return null;
 }
 
-function getDefaultStageForRoute(route) {
+function isAllAscendanciesFlow() {
+  return routeMode === ROUTE.CHARACTER;
+}
+
+function getStartStageForRoute(route) {
+  if (route === ROUTE.CHARACTER) {
+    return STAGE.ASCENDANCY;
+  }
+
   return {
     [ROUTE.FULL]: STAGE.CHARACTER,
-    [ROUTE.CHARACTER]: STAGE.CHARACTER,
     [ROUTE.WEAPON]: STAGE.WEAPON_CLASS,
   }[route];
+}
+
+function isAllAscendanciesStageLabel(stage) {
+  return stage === STAGE.ASCENDANCY && !selectedBaseClass && isAllAscendanciesFlow();
 }
 
 function resolveEffectiveStage(route, stage, baseClass, weaponClass) {
@@ -136,7 +149,7 @@ function resolveEffectiveStage(route, stage, baseClass, weaponClass) {
     return inferredStage;
   }
 
-  return getDefaultStageForRoute(route);
+  return getStartStageForRoute(route);
 }
 
 function getUrlStageConfig() {
@@ -289,6 +302,8 @@ async function applyStageFromUrlConfig(route, stage, baseClass, weaponClass) {
       if (baseClass) {
         console.warn(`Unknown class URL parameter: "${baseClass}"`);
       }
+      selectedBaseClass = null;
+      selectedAscendancy = null;
       await setStage(STAGE.ASCENDANCY);
     }
 
@@ -337,13 +352,13 @@ async function applyInitialRouteFromUrl() {
 
     if (legacy && isStageValue(legacy)) {
       const routeForStage = {
-        [STAGE.CHARACTER]: ROUTE.CHARACTER,
-        [STAGE.ASCENDANCY]: ROUTE.FULL,
+        [STAGE.CHARACTER]: ROUTE.FULL,
+        [STAGE.ASCENDANCY]: ROUTE.CHARACTER,
         [STAGE.WEAPON_CLASS]: ROUTE.WEAPON,
         [STAGE.UNIQUE]: ROUTE.WEAPON,
       };
 
-      const resolvedRoute = routeForStage[legacy] || ROUTE.CHARACTER;
+      const resolvedRoute = routeForStage[legacy] || ROUTE.FULL;
       await hydrateRouteFromUrl(resolvedRoute);
       await applyStageFromUrlConfig(resolvedRoute, legacy, baseClass, weaponClass);
       syncAppUrl({ replace: true });
@@ -379,7 +394,7 @@ const skipSpinButton = document.getElementById("skipSpinButton");
 const wheelHeading = document.getElementById("wheelHeading");
 const appRoot = document.querySelector(".app");
 const routeFullButton = document.getElementById("routeFullButton");
-const routeCharacterOnlyButton = document.getElementById("routeCharacterOnlyButton");
+const routeAscensionsButton = document.getElementById("routeAscensionsButton");
 const routeWeaponButton = document.getElementById("routeWeaponButton");
 const ninjaLinkLabel = document.getElementById("ninjaLinkLabel");
 const modeControls = document.getElementById("modeControls");
@@ -399,6 +414,10 @@ const modalOk = document.getElementById("modalOk");
 const modalUniqueWheel = document.getElementById("modalUniqueWheel");
 const modalUniqueWheelLabel = document.getElementById("modalUniqueWheelLabel");
 const modalDownloadPng = document.getElementById("modalDownloadPng");
+const namePromptOverlay = document.getElementById("namePromptOverlay");
+const namePromptInput = document.getElementById("namePromptInput");
+const namePromptConfirm = document.getElementById("namePromptConfirm");
+const namePromptCancel = document.getElementById("namePromptCancel");
 const modalSacanagemActions = document.getElementById("modalSacanagemActions");
 const modalSacanagemSorry = document.getElementById("modalSacanagemSorry");
 const ninjaLink = document.getElementById("ninjaLink");
@@ -531,6 +550,7 @@ let isSoundMuted = localStorage.getItem(SOUND_MUTED_STORAGE_KEY) === "1";
 let isSacanagemModalActive = false;
 let isWeaponClassPickModalActive = false;
 let pendingWeaponClassEntry = null;
+let namePromptResolver = null;
 let preFinishSelectedSegmentKeys = null;
 
 function getSegmentKey(entry) {
@@ -984,7 +1004,7 @@ function shouldShowModeControls(stage = currentStage) {
     return true;
   }
 
-  if (stage === STAGE.ASCENDANCY && selectedBaseClass && (isFullFlow() || isCharacterFlow())) {
+  if (stage === STAGE.ASCENDANCY && (isFullFlow() || isCharacterFlow())) {
     return true;
   }
 
@@ -1035,6 +1055,10 @@ function getStageLabel(stage) {
       case STAGE.CHARACTER:
         return t("stage.baseClass");
       case STAGE.ASCENDANCY:
+        if (isAllAscendanciesStageLabel(stage)) {
+          return t("stage.ascendancyAllCharacter");
+        }
+
         return selectedBaseClass
           ? t("stage.ascendancyWithName", { name: selectedBaseClass.name })
           : t("stage.ascendancy");
@@ -1048,6 +1072,10 @@ function getStageLabel(stage) {
       case STAGE.CHARACTER:
         return t("stage.characterClass");
       case STAGE.ASCENDANCY:
+        if (isAllAscendanciesStageLabel(stage)) {
+          return t("stage.ascendancyAllPlain");
+        }
+
         return selectedBaseClass
           ? t("stage.ascendancyWithNamePlain", { name: selectedBaseClass.name })
           : t("stage.ascendancyPlain");
@@ -1066,6 +1094,10 @@ function getStageLabel(stage) {
     case STAGE.CHARACTER:
       return t("stage.baseClassFull");
     case STAGE.ASCENDANCY:
+      if (isAllAscendanciesStageLabel(stage)) {
+        return t("stage.ascendancyAll");
+      }
+
       return selectedBaseClass
         ? t("stage.ascendancyWithName", { name: selectedBaseClass.name })
         : t("stage.ascendancy");
@@ -1147,12 +1179,18 @@ function updateStageChrome(stage) {
     skipHint.textContent = t("selector.characterHint");
     skipHint.classList.remove("hidden");
   } else if (stage === STAGE.ASCENDANCY) {
-    selectorTitle.textContent = selectedBaseClass
-      ? t("selector.ascendancyTitle", { name: selectedBaseClass.name })
-      : t("selector.characterTitle");
-    skipHint.textContent = selectedBaseClass
-      ? t("selector.ascendancyHint")
-      : t("selector.ascendancyNoClassHint");
+    if (isAllAscendanciesStageLabel(stage)) {
+      selectorTitle.textContent = t("selector.ascendancyAllTitle");
+      skipHint.textContent = t("selector.ascendancyAllHint");
+    } else {
+      selectorTitle.textContent = selectedBaseClass
+        ? t("selector.ascendancyTitle", { name: selectedBaseClass.name })
+        : t("selector.characterTitle");
+      skipHint.textContent = selectedBaseClass
+        ? t("selector.ascendancyHint")
+        : t("selector.ascendancyNoClassHint");
+    }
+
     skipHint.classList.remove("hidden");
   } else if (stage === STAGE.WEAPON_CLASS) {
     selectorTitle.textContent = t("selector.weaponClassTitle");
@@ -1240,7 +1278,12 @@ function getSelectionHistoryItems() {
 
   const items = [];
 
-  if (includesCharacterHistory() && selectedBaseClass && currentStage !== STAGE.CHARACTER) {
+  if (
+    includesCharacterHistory() &&
+    selectedBaseClass &&
+    !isAllAscendanciesFlow() &&
+    currentStage !== STAGE.CHARACTER
+  ) {
     items.push({
       stage: STAGE.CHARACTER,
       label: selectedBaseClass.name,
@@ -1321,6 +1364,11 @@ function goBackToStage(targetStage) {
     selectedAscendancy = null;
     selectedWeaponClass = null;
     selectedUniqueWeapon = null;
+
+    if (isAllAscendanciesFlow()) {
+      selectedBaseClass = null;
+    }
+
     setStage(STAGE.ASCENDANCY);
     return;
   }
@@ -1432,11 +1480,7 @@ function applyRoute(route) {
   selectedWeaponClass = null;
   selectedUniqueWeapon = null;
 
-  const startStage = {
-    [ROUTE.FULL]: STAGE.CHARACTER,
-    [ROUTE.CHARACTER]: STAGE.CHARACTER,
-    [ROUTE.WEAPON]: STAGE.WEAPON_CLASS,
-  }[route];
+  const startStage = getStartStageForRoute(route);
 
   hideRoutePicker();
   setStage(startStage);
@@ -3111,10 +3155,11 @@ function waitForExportImages(root) {
   );
 }
 
-function buildResultExportClone() {
+function buildResultExportClone(userName) {
   const clone = modalContent.cloneNode(true);
   const isElimination = modalContent.classList.contains("is-elimination-popup");
   const isDualPortrait = modalContent.classList.contains("is-dual-portrait");
+  const exportDateTime = formatExportDateTime();
 
   clone.removeAttribute("id");
   clone.classList.remove(
@@ -3164,6 +3209,7 @@ function buildResultExportClone() {
   }
 
   clone.querySelector(".popup-actions")?.remove();
+  clone.querySelector(".popup-download-action")?.remove();
   clone.querySelector(".blood-splatter")?.remove();
   clone.querySelector(".popup-portrait-frame")?.remove();
 
@@ -3173,11 +3219,82 @@ function buildResultExportClone() {
     cloneReminder.textContent = modalReminder?.textContent || t("modal.reminder");
   }
 
+  const pactElement = document.createElement("p");
+  pactElement.className = "popup-export-pact";
+  pactElement.textContent = t("modal.exportPact", {
+    name: userName,
+    datetime: exportDateTime,
+  });
+
+  if (cloneReminder) {
+    cloneReminder.insertAdjacentElement("afterend", pactElement);
+  } else {
+    clone.appendChild(pactElement);
+  }
+
   return clone;
 }
 
-async function downloadResultPng() {
-  if (!modalContent || typeof htmlToImage === "undefined") {
+function formatExportDateTime(date = new Date()) {
+  return new Intl.DateTimeFormat(getLocale(), {
+    dateStyle: "long",
+    timeStyle: "short",
+  }).format(date);
+}
+
+function sanitizeExportFileName(userName) {
+  return userName
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .slice(0, 30);
+}
+
+function promptUserName() {
+  if (!namePromptOverlay || !namePromptInput) {
+    return Promise.resolve(null);
+  }
+
+  return new Promise((resolve) => {
+    namePromptResolver = resolve;
+    namePromptInput.value = "";
+    namePromptOverlay.classList.remove("hidden");
+    window.requestAnimationFrame(() => {
+      namePromptInput.focus();
+    });
+  });
+}
+
+function closeNamePrompt(userName = null) {
+  namePromptOverlay?.classList.add("hidden");
+
+  if (namePromptResolver) {
+    namePromptResolver(userName);
+    namePromptResolver = null;
+  }
+}
+
+function confirmNamePrompt() {
+  const userName = namePromptInput?.value.trim();
+
+  if (!userName) {
+    namePromptInput?.classList.add("is-invalid");
+    namePromptInput?.focus();
+    return;
+  }
+
+  namePromptInput?.classList.remove("is-invalid");
+  closeNamePrompt(userName);
+}
+
+function cancelNamePrompt() {
+  closeNamePrompt(null);
+}
+
+async function downloadResultPng(userName) {
+  if (!modalContent || typeof htmlToImage === "undefined" || !userName) {
     return;
   }
 
@@ -3187,7 +3304,7 @@ async function downloadResultPng() {
   exportRoot.className = "result-export-container";
   exportRoot.setAttribute("aria-hidden", "true");
 
-  const clone = buildResultExportClone();
+  const clone = buildResultExportClone(userName);
   exportRoot.appendChild(clone);
   document.body.appendChild(exportRoot);
 
@@ -3204,9 +3321,10 @@ async function downloadResultPng() {
       throw new Error("PNG export returned empty blob");
     }
 
+    const safeName = sanitizeExportFileName(userName) || "result";
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `wheelof-result-${Date.now()}.png`;
+    link.download = `wheelof-${safeName}-${Date.now()}.png`;
     link.click();
     URL.revokeObjectURL(link.href);
   } catch (error) {
@@ -3216,8 +3334,14 @@ async function downloadResultPng() {
   }
 }
 
-function handleModalDownloadPngClick() {
-  downloadResultPng();
+async function handleModalDownloadPngClick() {
+  const userName = await promptUserName();
+
+  if (!userName) {
+    return;
+  }
+
+  await downloadResultPng(userName);
 }
 
 function clearFinalModalPresentation() {
@@ -3573,6 +3697,22 @@ function bindEvents() {
   modalOk.addEventListener("click", handleModalOkClick);
   modalUniqueWheel?.addEventListener("click", handleModalUniqueWheelClick);
   modalDownloadPng?.addEventListener("click", handleModalDownloadPngClick);
+  namePromptConfirm?.addEventListener("click", confirmNamePrompt);
+  namePromptCancel?.addEventListener("click", cancelNamePrompt);
+  namePromptInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      confirmNamePrompt();
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      cancelNamePrompt();
+    }
+  });
+  namePromptInput?.addEventListener("input", () => {
+    namePromptInput.classList.remove("is-invalid");
+  });
   modalSacanagemSorry?.addEventListener("click", handleSacanagemSorry);
   modeToggleSwitch?.addEventListener("click", handleModeToggleClick);
   selectorToggle.addEventListener("click", toggleAllSegments);
@@ -3590,7 +3730,7 @@ function bindEvents() {
     playButtonSound("routeFull");
     applyRoute(ROUTE.FULL);
   });
-  routeCharacterOnlyButton?.addEventListener("click", () => {
+  routeAscensionsButton?.addEventListener("click", () => {
     playButtonSound("routeCharacter");
     applyRoute(ROUTE.CHARACTER);
   });
