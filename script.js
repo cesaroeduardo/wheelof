@@ -2,8 +2,8 @@ const SPIN_DURATION = 10000;
 const DRAG_CLICK_THRESHOLD = 0.05;
 const DRAG_MIN_VELOCITY = 0.0004;
 const DRAG_VELOCITY_BOOST = 1.35;
-const DRAG_FRICTION = 0.00018;
-const DRAG_STOP_VELOCITY = 0.00004;
+const DRAG_FRICTION = 0.00032;
+const DRAG_STOP_VELOCITY = 0.00006;
 const DRAG_VELOCITY_SAMPLE_WINDOW = 120;
 const DEFAULT_SEGMENT_COLOR = { r: 72, g: 58, b: 42 };
 const POINTER_ANGLE = 0;
@@ -335,7 +335,7 @@ const RESULT_SOUND_SRC = `${POE_ALERTS_DIR}/AlertSound6.mp3`;
 const PHASE_ADVANCE_SOUND_SRC = `${POE_ALERTS_DIR}/AlertSound3.mp3`;
 const HOWL_SOUND_SRC = "sounds/howl.mp3";
 const BUTTON_SOUND_POOL_SIZE = 2;
-const BUTTON_SOUND_VOLUME = 0.55;
+const BUTTON_SOUND_VOLUME = 0.275;
 
 const BUTTON_SOUNDS = {
   routeFull: `${POE_ALERTS_DIR}/AlertSound1.mp3`,
@@ -348,8 +348,8 @@ const BUTTON_SOUNDS = {
   langJa: `${POE_ALERTS_DIR}/AlertSound8.mp3`,
   restart: `${POE_ALERTS_DIR}/AlertSound9.mp3`,
   modeToggle: `${POE_ALERTS_DIR}/AlertSound1.mp3`,
+  selectorToggle: `${POE_ALERTS_DIR}/AlertSound2.mp3`,
   modalOk: `${POE_ALERTS_DIR}/AlertSound4.mp3`,
-  historyBack: `${POE_ALERTS_DIR}/AlertSound7.mp3`,
 };
 
 const LANG_SOUND_BY_LOCALE = {
@@ -1013,7 +1013,6 @@ function goBackToStage(targetStage) {
   hideModal();
   isFinished = false;
   pendingElimination = null;
-  playButtonSound("historyBack");
 
   if (targetStage === STAGE.CHARACTER) {
     selectedBaseClass = null;
@@ -1526,6 +1525,8 @@ function toggleAllSegments() {
   if (!shouldShowSelectionToggles() || isSelectorLocked || isSpinning) {
     return;
   }
+
+  playButtonSound("selectorToggle");
 
   const shouldSelectAll = selectedSegmentKeys.length !== segmentEntries.length;
   const toggles = [...selectorList.querySelectorAll(".class-selector-check")];
