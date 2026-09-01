@@ -18,9 +18,12 @@ function slugify(value) {
     .replace(/^-|-$/g, "");
 }
 
+function leagueSlug(league) {
+  return league.toLowerCase().replace(/\s+/g, "");
+}
+
 function buildNinjaUrl(league, detailsId) {
-  const encodedLeague = encodeURIComponent(league);
-  return `https://poe.ninja/poe2/economy/${encodedLeague}/item/${detailsId}`;
+  return `https://poe.ninja/poe2/economy/${leagueSlug(league)}/unique-weapons/${detailsId}`;
 }
 
 function cleanModText(text) {

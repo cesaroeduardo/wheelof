@@ -57,13 +57,6 @@
           "icon": "portraits/disciple-of-varashta.png",
           "wheelImage": "images/disciple-of-varashta.webp",
           "finalArtwork": "images/disciple-of-varashta.webp"
-        },
-        {
-          "id": "oracle",
-          "name": "Oracle",
-          "icon": "portraits/oracle.png",
-          "wheelImage": "images/oracle.webp",
-          "finalArtwork": "images/oracle.webp"
         }
       ]
     },
@@ -87,13 +80,36 @@
           "icon": "portraits/pathfinder.png",
           "wheelImage": "images/pathfinder.webp",
           "finalArtwork": "images/pathfinder.webp"
-        },
+        }
+      ]
+    },
+    {
+      "id": "huntress",
+      "name": "Huntress",
+      "icon": "portraits/huntress.webp",
+      "wheelImage": "images/huntress.webp",
+      "finalArtwork": "images/huntress.webp",
+      "ascendancies": [
         {
           "id": "amazon",
           "name": "Amazon",
           "icon": "portraits/amazon.png",
           "wheelImage": "images/amazon.webp",
           "finalArtwork": "images/amazon.webp"
+        },
+        {
+          "id": "ritualist",
+          "name": "Ritualist",
+          "icon": "portraits/ritualist.png",
+          "wheelImage": "images/ritualist.webp",
+          "finalArtwork": "images/ritualist.webp"
+        },
+        {
+          "id": "spirit-walker",
+          "name": "Spirit Walker",
+          "icon": "portraits/spirit-walker.png",
+          "wheelImage": "images/spirit-walker.webp",
+          "finalArtwork": "images/spirit-walker.webp"
         }
       ]
     },
@@ -158,6 +174,29 @@
       ]
     },
     {
+      "id": "druid",
+      "name": "Druid",
+      "icon": "portraits/druid.webp",
+      "wheelImage": "images/druid.webp",
+      "finalArtwork": "images/druid.webp",
+      "ascendancies": [
+        {
+          "id": "shaman",
+          "name": "Shaman",
+          "icon": "portraits/shaman.png",
+          "wheelImage": "images/shaman.webp",
+          "finalArtwork": "images/shaman.webp"
+        },
+        {
+          "id": "oracle",
+          "name": "Oracle",
+          "icon": "portraits/oracle.png",
+          "wheelImage": "images/oracle.webp",
+          "finalArtwork": "images/oracle.webp"
+        }
+      ]
+    },
+    {
       "id": "witch",
       "name": "Witch",
       "icon": "portraits/witch.webp",
@@ -186,32 +225,11 @@
           "finalArtwork": "images/lich.webp"
         },
         {
-          "id": "ritualist",
-          "name": "Ritualist",
-          "icon": "portraits/ritualist.png",
-          "wheelImage": "images/ritualist.webp",
-          "finalArtwork": "images/ritualist.webp"
-        },
-        {
-          "id": "spirit-walker",
-          "name": "Spirit Walker",
-          "icon": "portraits/spirit-walker.png",
-          "wheelImage": "images/spirit-walker.webp",
-          "finalArtwork": "images/spirit-walker.webp"
-        },
-        {
           "id": "abyssal-lich",
           "name": "Abyssal Lich",
           "icon": "portraits/abyssal-lich.png",
           "wheelImage": "images/abyssal-lich.webp",
           "finalArtwork": "images/abyssal-lich.webp"
-        },
-        {
-          "id": "shaman",
-          "name": "Shaman",
-          "icon": "portraits/shaman.png",
-          "wheelImage": "images/shaman.webp",
-          "finalArtwork": "images/shaman.webp"
         }
       ]
     }

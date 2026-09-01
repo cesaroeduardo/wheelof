@@ -91,9 +91,9 @@ const TRANSLATIONS = {
 
     mode: {
       classic: "Classic",
-      classicTooltip: "One spin. You get the unique you land on.",
+      classicTooltip: "One spin. You get the option you land on.",
       elimination: "Elimination",
-      eliminationTooltip: "Each spin removes a unique. Continue until only one remains.",
+      eliminationTooltip: "Each spin removes an option. Continue until only one remains.",
       switchAria: "Switch mode",
       unavailable: "Elimination mode unavailable",
     },
@@ -105,12 +105,15 @@ const TRANSLATIONS = {
       findBuilds: "Find Builds",
       ninjaTooltip: "Open details on poe.ninja",
       eliminated: "Eliminated",
+      eliminationRound: "Round {current} of {total}",
+      eliminationRemaining: "{count} remaining",
       sacanagem: "Are you kidding me?",
       sorry: "Sorry",
     },
 
     wheel: {
       selectAtLeastOne: "Select at least one item",
+      skipAnimation: "Skip Animation",
     },
 
     meta: {
@@ -228,9 +231,9 @@ const TRANSLATIONS = {
 
     mode: {
       classic: "Clássico",
-      classicTooltip: "Uma rodada. Você fica com o unique em que parar.",
+      classicTooltip: "Uma rodada. Você fica com a opção em que parar.",
       elimination: "Eliminação",
-      eliminationTooltip: "Cada rodada remove um unique. Continue até restar apenas um.",
+      eliminationTooltip: "Cada rodada remove uma opção. Continue até restar apenas uma.",
       switchAria: "Alternar modo",
       unavailable: "Modo eliminação indisponível",
     },
@@ -242,12 +245,15 @@ const TRANSLATIONS = {
       findBuilds: "Buscar Builds",
       ninjaTooltip: "Abrir detalhes no poe.ninja",
       eliminated: "Eliminado",
+      eliminationRound: "Rodada {current} de {total}",
+      eliminationRemaining: "Restam {count}",
       sacanagem: "Tá de sacanagem?",
       sorry: "Desculpa",
     },
 
     wheel: {
       selectAtLeastOne: "Selecione pelo menos um item",
+      skipAnimation: "Pular Animação",
     },
 
     meta: {
@@ -366,9 +372,9 @@ const TRANSLATIONS = {
 
     mode: {
       classic: "Classique",
-      classicTooltip: "Un tour. Vous obtenez l'unique sur lequel vous tombez.",
+      classicTooltip: "Un tour. Vous obtenez l'option sur laquelle vous tombez.",
       elimination: "Élimination",
-      eliminationTooltip: "Chaque tour élimine un unique. Continuez jusqu'à n'en rester qu'un.",
+      eliminationTooltip: "Chaque tour élimine une option. Continuez jusqu'à n'en rester qu'une.",
       switchAria: "Changer de mode",
       unavailable: "Mode élimination indisponible",
     },
@@ -380,12 +386,15 @@ const TRANSLATIONS = {
       findBuilds: "Trouver des builds",
       ninjaTooltip: "Ouvrir les détails sur poe.ninja",
       eliminated: "Éliminé",
+      eliminationRound: "Tour {current} sur {total}",
+      eliminationRemaining: "Il en reste {count}",
       sacanagem: "Tu te fous de moi ?",
       sorry: "Désolé",
     },
 
     wheel: {
       selectAtLeastOne: "Sélectionnez au moins un élément",
+      skipAnimation: "Passer l'animation",
     },
 
     meta: {
@@ -504,9 +513,9 @@ const TRANSLATIONS = {
 
     mode: {
       classic: "Clásico",
-      classicTooltip: "Un giro. Te quedas con el unique en el que caigas.",
+      classicTooltip: "Un giro. Te quedas con la opción en la que caigas.",
       elimination: "Eliminación",
-      eliminationTooltip: "Cada giro elimina un unique. Continúa hasta que quede solo uno.",
+      eliminationTooltip: "Cada giro elimina una opción. Continúa hasta que quede solo una.",
       switchAria: "Cambiar modo",
       unavailable: "Modo eliminación no disponible",
     },
@@ -518,12 +527,15 @@ const TRANSLATIONS = {
       findBuilds: "Buscar builds",
       ninjaTooltip: "Abrir detalles en poe.ninja",
       eliminated: "Eliminado",
+      eliminationRound: "Ronda {current} de {total}",
+      eliminationRemaining: "Quedan {count}",
       sacanagem: "¿Estás de broma?",
       sorry: "Perdón",
     },
 
     wheel: {
       selectAtLeastOne: "Selecciona al menos un elemento",
+      skipAnimation: "Saltar animación",
     },
 
     meta: {
@@ -642,7 +654,7 @@ const TRANSLATIONS = {
 
     mode: {
       classic: "クラシック",
-      classicTooltip: "1回だけ回す。止まったユニークが結果。",
+      classicTooltip: "1回だけ回す。止まった選択肢が結果。",
       elimination: "エリミネーション",
       eliminationTooltip: "回すたびに1つ削除。1つ残るまで続ける。",
       switchAria: "モード切替",
@@ -656,12 +668,15 @@ const TRANSLATIONS = {
       findBuilds: "ビルドを探す",
       ninjaTooltip: "poe.ninja で詳細を開く",
       eliminated: "除外",
+      eliminationRound: "ラウンド {current} / {total}",
+      eliminationRemaining: "残り {count}",
       sacanagem: "ふざけてるの？",
       sorry: "ごめん",
     },
 
     wheel: {
       selectAtLeastOne: "少なくとも1つ選択してください",
+      skipAnimation: "アニメーションをスキップ",
     },
 
     meta: {

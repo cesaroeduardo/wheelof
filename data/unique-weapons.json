@@ -1,6 +1,6 @@
 {
   "league": "Runes of Aldur",
-  "fetchedAt": "2026-09-01T15:29:16.175Z",
+  "fetchedAt": "2026-09-01T15:49:07.498Z",
   "weaponClasses": [
     {
       "id": "bow",
@@ -9,10 +9,10 @@
         {
           "name": "Death's Harp",
           "baseType": "Runeforged Dualstring Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRGVhdGhzSGFycCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2205f4c8b2/DeathsHarp.png",
+          "icon": "images/uniques/deaths-harp-runeforged-dualstring-bow.png",
           "detailsId": "deaths-harp-runeforged-dualstring-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/deaths-harp-runeforged-dualstring-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/deaths-harp-runeforged-dualstring-bow",
           "flavourText": "The mournful music of the strings,\nThe creaking arch, the arrow sings.\nA choking cry, a rattled breath,\nThe Reaper's Song, the Harp of Death.",
           "implicitMods": [
             "+50% Surpassing chance to fire an additional Arrow"
@@ -31,10 +31,10 @@
         {
           "name": "Doomfletch",
           "baseType": "Runeforged Composite Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRG9vbWZsZXRjaCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f284498c5/Doomfletch.png",
+          "icon": "images/uniques/doomfletch-runeforged-composite-bow.png",
           "detailsId": "doomfletch-runeforged-composite-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/doomfletch-runeforged-composite-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/doomfletch-runeforged-composite-bow",
           "flavourText": "\"Toasted or frozen\nOr twitching in the light\nI'm not fussy\nAnd neither is Death.\"\n- Koralus Doomfletch",
           "implicitMods": [],
           "explicitMods": [
@@ -51,10 +51,10 @@
         {
           "name": "Fairgraves' Curse",
           "baseType": "Artillery Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRGVhbGVyc0hhbmQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cfe4041e8c/DealersHand.png",
+          "icon": "images/uniques/fairgraves-curse-artillery-bow.png",
           "detailsId": "fairgraves-curse-artillery-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/fairgraves-curse-artillery-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/fairgraves-curse-artillery-bow",
           "flavourText": "The power of the Allflame rends\nsouls just as easily as flesh.",
           "implicitMods": [
             "50% reduced Projectile Range"
@@ -75,10 +75,10 @@
         {
           "name": "Ironbound",
           "baseType": "Runeforged Warden Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvSXJvbmJvdW5kIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/09f0e9dce9/Ironbound.png",
+          "icon": "images/uniques/ironbound-runeforged-warden-bow.png",
           "detailsId": "ironbound-runeforged-warden-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/ironbound-runeforged-warden-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/ironbound-runeforged-warden-bow",
           "flavourText": "Each crest was a Thane's word, bolted to Ivor's bow.\nThey would join the Count's side, or die by his hands.",
           "implicitMods": [
             "(25-35)% chance to Chain an additional time"
@@ -99,10 +99,10 @@
         {
           "name": "Lioneye's Glare",
           "baseType": "Heavy Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvTGlvbmV5ZXNHbGFyZSIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4c11ee6f9c/LioneyesGlare.png",
+          "icon": "images/uniques/lioneyes-glare-heavy-bow.png",
           "detailsId": "lioneyes-glare-heavy-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/lioneyes-glare-heavy-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/lioneyes-glare-heavy-bow",
           "flavourText": "\"Kinslayer, you dishonour your own traditions to turn the tide of battle! \nLet us see which is stronger... Karui savagery or the might of the Empire!\"\n- General Marceus Lioneye",
           "implicitMods": [],
           "explicitMods": [
@@ -122,10 +122,10 @@
         {
           "name": "Periphery",
           "baseType": "Heartwood Shortbow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRmx1dHRlcm1vdGgiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/65765c2e9d/Fluttermoth.png",
+          "icon": "images/uniques/periphery-heartwood-shortbow.png",
           "detailsId": "periphery-heartwood-shortbow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/periphery-heartwood-shortbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/periphery-heartwood-shortbow",
           "flavourText": "As the Maji approached the edge of Nothingness, she strung \nfragments of the Wildwood's carcass together. When she \nnocked her arrow, she pulled upon the elements of life itself.",
           "implicitMods": [],
           "explicitMods": [
@@ -143,10 +143,10 @@
         {
           "name": "Quill Rain",
           "baseType": "Runeforged Shortbow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvUXVpbGxSYWluIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a9660e5743/QuillRain.png",
+          "icon": "images/uniques/quill-rain-runeforged-shortbow.png",
           "detailsId": "quill-rain-runeforged-shortbow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/quill-rain-runeforged-shortbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/quill-rain-runeforged-shortbow",
           "flavourText": "\"The rain of a thousand quills that whittle\npresent into past, life into death.\"\n- Rigwald of the Ezomytes",
           "implicitMods": [],
           "explicitMods": [
@@ -163,10 +163,10 @@
         {
           "name": "Slivertongue",
           "baseType": "Runeforged Zealot Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvU2xpdmVydG9uZ3VlIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d3e0a63593/Slivertongue.png",
+          "icon": "images/uniques/slivertongue-runeforged-zealot-bow.png",
           "detailsId": "slivertongue-runeforged-zealot-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/slivertongue-runeforged-zealot-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/slivertongue-runeforged-zealot-bow",
           "flavourText": "A hundred blind heads, each seeking the taste of prey on the air.",
           "implicitMods": [],
           "explicitMods": [
@@ -185,10 +185,10 @@
         {
           "name": "Splinterheart",
           "baseType": "Runeforged Recurve Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvU3BsaW50ZXJoZWFydCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b52c3b7e08/Splinterheart.png",
+          "icon": "images/uniques/splinterheart-runeforged-recurve-bow.png",
           "detailsId": "splinterheart-runeforged-recurve-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/splinterheart-runeforged-recurve-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/splinterheart-runeforged-recurve-bow",
           "flavourText": "The forests of the Vastiri held many secrets\nmystical and dark. Men learned not to wander,\nlest they return with a strange new purpose.",
           "implicitMods": [],
           "explicitMods": [
@@ -205,10 +205,10 @@
         {
           "name": "Voltaxic Rift",
           "baseType": "Fanatic Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvVm9sdGF4aWNSaWZ0IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dc059ee11a/VoltaxicRift.png",
+          "icon": "images/uniques/voltaxic-rift-fanatic-bow.png",
           "detailsId": "voltaxic-rift-fanatic-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/voltaxic-rift-fanatic-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/voltaxic-rift-fanatic-bow",
           "flavourText": "The eldritch storm descended upon us, and bruised lightning\nrained down. Metal withered and flesh melted before its\narcane power. There was no escape, no shelter. Only despair.",
           "implicitMods": [],
           "explicitMods": [
@@ -225,10 +225,10 @@
         {
           "name": "Widowhail",
           "baseType": "Runeforged Crude Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvV2lkb3doYWlsIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2003f478c3/Widowhail.png",
+          "icon": "images/uniques/widowhail-runeforged-crude-bow.png",
           "detailsId": "widowhail-runeforged-crude-bow",
           "category": "Bow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/widowhail-runeforged-crude-bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/widowhail-runeforged-crude-bow",
           "flavourText": "\"I loosed a volley of arrows into the heart of the man\nwho slew my beloved. There was no satisfaction, no\nhealing, no revenge. There was only... emptiness.\"",
           "implicitMods": [],
           "explicitMods": [
@@ -250,10 +250,10 @@
         {
           "name": "Double Vision",
           "baseType": "Runeforged Dyad Crossbow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9Eb3VibGVWaXNpb24iLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7522fc1dfa/DoubleVision.png",
+          "icon": "images/uniques/double-vision-runeforged-dyad-crossbow.png",
           "detailsId": "double-vision-runeforged-dyad-crossbow",
           "category": "Crossbow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/double-vision-runeforged-dyad-crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/double-vision-runeforged-dyad-crossbow",
           "flavourText": "For those without a home in the Vastiri, the\nhot day is harsh, but the chill night is far worse.",
           "implicitMods": [
             "Loads an additional bolt"
@@ -273,10 +273,10 @@
         {
           "name": "Mist Whisper",
           "baseType": "Runeforged Makeshift Crossbow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9NaXN0V2hpc3BlciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/bc16946b14/MistWhisper.png",
+          "icon": "images/uniques/mist-whisper-runeforged-makeshift-crossbow.png",
           "detailsId": "mist-whisper-runeforged-makeshift-crossbow",
           "category": "Crossbow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/mist-whisper-runeforged-makeshift-crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/mist-whisper-runeforged-makeshift-crossbow",
           "flavourText": "Sibilant promises surrounded them in the night.\nAll the travelers had to give him was their devotion...",
           "implicitMods": [],
           "explicitMods": [
@@ -295,10 +295,10 @@
         {
           "name": "Rampart Raptor",
           "baseType": "Runemastered Tense Crossbow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9SYW1wYXJ0UmFwdG9yIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72f2d2f130/RampartRaptor.png",
+          "icon": "images/uniques/rampart-raptor-runemastered-tense-crossbow.png",
           "detailsId": "rampart-raptor-runemastered-tense-crossbow",
           "category": "Crossbow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/rampart-raptor-runemastered-tense-crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/rampart-raptor-runemastered-tense-crossbow",
           "flavourText": "\"His approach to the gate was met with sounding trumpets\nand an unfurling of banners. He never saw it coming.\"\n- anonymous Brotherhood of Silence report",
           "implicitMods": [
             "(20-30)% increased Bolt Speed"
@@ -318,10 +318,10 @@
         {
           "name": "Redemption",
           "baseType": "Trarthan Cannon",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9UaGVSZWRlbXB0aW9uIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7a8c017765/TheRedemption.png",
+          "icon": "images/uniques/redemption-trarthan-cannon.png",
           "detailsId": "redemption-trarthan-cannon",
           "category": "Crossbow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/redemption-trarthan-cannon",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/redemption-trarthan-cannon",
           "flavourText": "\"The time has passed for diplomacy!\nIf they will not respect House Azadi, \nthen let them die gloriously... and loudly.\nWe are the masters of the Death Trades!\"\n- Ratha Azadi",
           "implicitMods": [
             "Cannot load or fire Ammunition"
@@ -341,10 +341,10 @@
         {
           "name": "The Last Lament",
           "baseType": "Desolate Crossbow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9UaGVHcmFuZERlc2lnbiIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/816aa90c74/TheGrandDesign.png",
+          "icon": "images/uniques/the-last-lament-desolate-crossbow.png",
           "detailsId": "the-last-lament-desolate-crossbow",
           "category": "Crossbow",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-last-lament-desolate-crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-last-lament-desolate-crossbow",
           "flavourText": "\"And here we shall remain... \ntrapped in our symphony of eternal anguish.\nArtist and Composer, their fates entwined for all of time.\"\n- Adamantia Brektov, the Composer",
           "implicitMods": [],
           "explicitMods": [
@@ -372,10 +372,10 @@
         {
           "name": "Winter's Bite",
           "baseType": "Glass Shank",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvTmV2ZXJtZWx0IiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a5a4d70a8e/Nevermelt.png",
+          "icon": "images/uniques/winters-bite-glass-shank.png",
           "detailsId": "winters-bite-glass-shank",
           "category": "Dagger",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/winters-bite-glass-shank",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/winters-bite-glass-shank",
           "flavourText": "Nothing stabs colder than pure hatred.",
           "implicitMods": [],
           "explicitMods": [
@@ -396,10 +396,10 @@
         {
           "name": "Brutus' Lead Sprinkler",
           "baseType": "Runeforged Morning Star",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9CcnV0dXNMZWFkU3ByaW5rbGVyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ed0bbac0eb/BrutusLeadSprinkler.png",
+          "icon": "images/uniques/brutus-lead-sprinkler-runeforged-morning-star.png",
           "detailsId": "brutus-lead-sprinkler-runeforged-morning-star",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/brutus-lead-sprinkler-runeforged-morning-star",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/brutus-lead-sprinkler-runeforged-morning-star",
           "flavourText": "\"A sprinkle of liquid encouragement is often\nrequired to garnish the perfect confession.\"\n- Brutus, Warden of Axiom",
           "implicitMods": [],
           "explicitMods": [
@@ -417,10 +417,10 @@
         {
           "name": "Brynhand's Mark",
           "baseType": "Runeforged Wooden Club",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9CcnluaGFuZHNNYXJrIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d781b9c623/BrynhandsMark.png",
+          "icon": "images/uniques/brynhands-mark-runeforged-wooden-club.png",
           "detailsId": "brynhands-mark-runeforged-wooden-club",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/brynhands-mark-runeforged-wooden-club",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/brynhands-mark-runeforged-wooden-club",
           "flavourText": "The mark of the smith was widely known.",
           "implicitMods": [
             "(20-30)% increased Area of Effect for Attacks"
@@ -440,10 +440,10 @@
         {
           "name": "Frostbreath",
           "baseType": "Runeforged Slim Mace",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9Gcm9zdGJyZWF0aCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/876b9638d1/Frostbreath.png",
+          "icon": "images/uniques/frostbreath-runeforged-slim-mace.png",
           "detailsId": "frostbreath-runeforged-slim-mace",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/frostbreath-runeforged-slim-mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/frostbreath-runeforged-slim-mace",
           "flavourText": "A merciful murderer swept through the streets of Sarn\nRobbing breath from the weak and worthless.",
           "implicitMods": [],
           "explicitMods": [
@@ -461,10 +461,10 @@
         {
           "name": "Mjölner",
           "baseType": "Runemastered Torment Club",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9Nam9sbmVyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9216de28a2/Mjolner.png",
+          "icon": "images/uniques/mjolner-runemastered-torment-club.png",
           "detailsId": "mjolner-runemastered-torment-club",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/mjolner-runemastered-torment-club",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/mjolner-runemastered-torment-club",
           "flavourText": "Look the storm in the eye and you will have its respect.",
           "implicitMods": [],
           "explicitMods": [
@@ -483,10 +483,10 @@
         {
           "name": "Nebuloch",
           "baseType": "Execratus Hammer",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9OZWJ1bG9jaCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7ca484b375/Nebuloch.png",
+          "icon": "images/uniques/nebuloch-execratus-hammer.png",
           "detailsId": "nebuloch-execratus-hammer",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/nebuloch-execratus-hammer",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/nebuloch-execratus-hammer",
           "flavourText": "They hoped that, trapped in its prison,\nthe creature would age and perish.\nBut time would not touch the fiend.",
           "implicitMods": [],
           "explicitMods": [
@@ -504,10 +504,10 @@
         {
           "name": "Olrovasara",
           "baseType": "Runemastered Torment Club",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9PbHJvdmFzYXJhIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a8c1322bad/Olrovasara.png",
+          "icon": "images/uniques/olrovasara-runemastered-torment-club.png",
           "detailsId": "olrovasara-runemastered-torment-club",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/olrovasara-runemastered-torment-club",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/olrovasara-runemastered-torment-club",
           "flavourText": "\"True heroes grow stronger in the face of adversity.\"\n- Fourth Tenet of the Knights of the Sun",
           "implicitMods": [],
           "explicitMods": [
@@ -524,10 +524,10 @@
         {
           "name": "Sadist's Mercy",
           "baseType": "Flanged Mace",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9NdXJrbWF3IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fde9a13ba1/Murkmaw.png",
+          "icon": "images/uniques/sadists-mercy-flanged-mace.png",
           "detailsId": "sadists-mercy-flanged-mace",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sadists-mercy-flanged-mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/sadists-mercy-flanged-mace",
           "flavourText": "\"You mortals are insidious. You repress your\nevil, or deny it exists. Liars! When I open\nyour heads, that violence floods out.\"\n- The Raven Trickster",
           "implicitMods": [],
           "explicitMods": [
@@ -545,10 +545,10 @@
         {
           "name": "Sculpted Suffering",
           "baseType": "Runeforged Warpick",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9TY3VscHRlZFN1ZmZlcmluZyIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9b747a9951/SculptedSuffering.png",
+          "icon": "images/uniques/sculpted-suffering-runeforged-warpick.png",
           "detailsId": "sculpted-suffering-runeforged-warpick",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sculpted-suffering-runeforged-warpick",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/sculpted-suffering-runeforged-warpick",
           "flavourText": "The Abyssals were created, not born,\nand every moment in the light was agony.",
           "implicitMods": [
             "+(5-10)% to Critical Damage Bonus",
@@ -568,10 +568,10 @@
         {
           "name": "Seeing Stars",
           "baseType": "Runeforged Marching Mace",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9TZWVpbmdTdGFycyIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3871a2dc54/SeeingStars.png",
+          "icon": "images/uniques/seeing-stars-runeforged-marching-mace.png",
           "detailsId": "seeing-stars-runeforged-marching-mace",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/seeing-stars-runeforged-marching-mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/seeing-stars-runeforged-marching-mace",
           "flavourText": "Within lies a window.",
           "implicitMods": [],
           "explicitMods": [
@@ -588,10 +588,10 @@
         {
           "name": "Serle's Grit",
           "baseType": "Runeforged Kalguuran Forgehammer",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9TZXJsZXNNYXN0ZXJ3b3JrIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72703ece0a/SerlesMasterwork.png",
+          "icon": "images/uniques/serles-grit-runeforged-kalguuran-forgehammer.png",
           "detailsId": "serles-grit-runeforged-kalguuran-forgehammer",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/serles-grit-runeforged-kalguuran-forgehammer",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/serles-grit-runeforged-kalguuran-forgehammer",
           "flavourText": "A common soldier from a common family kept hammering into the night\nafter each grueling march, his eyes afire with starlight and determination.\nFew suspected that he would one day become the greatest among them.",
           "implicitMods": [
             "Has 3 Sockets"
@@ -611,10 +611,10 @@
         {
           "name": "Trenchtimbre",
           "baseType": "Runeforged Spiked Club",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9UcmVuY2h0aW1icmUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b07d6d6d58/Trenchtimbre.png",
+          "icon": "images/uniques/trenchtimbre-runeforged-spiked-club.png",
           "detailsId": "trenchtimbre-runeforged-spiked-club",
           "category": "Mace (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/trenchtimbre-runeforged-spiked-club",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/trenchtimbre-runeforged-spiked-club",
           "flavourText": "Ezomyte loyalty was not given to distant leaders.\nIt was earned by comrades in arms.",
           "implicitMods": [],
           "explicitMods": [
@@ -639,10 +639,10 @@
         {
           "name": "Brain Rattler",
           "baseType": "Runemastered Studded Greatclub",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9CcmFpbnJhdHRsZXIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/68b834f0c5/Brainrattler.png",
+          "icon": "images/uniques/brain-rattler-runemastered-studded-greatclub.png",
           "detailsId": "brain-rattler-runemastered-studded-greatclub",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/brain-rattler-runemastered-studded-greatclub",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/brain-rattler-runemastered-studded-greatclub",
           "flavourText": "The mind may have no limits, but the skull sure does.",
           "implicitMods": [],
           "explicitMods": [
@@ -658,10 +658,10 @@
         {
           "name": "Chober Chaber",
           "baseType": "Runeforged Leaden Greathammer",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9DaG9iZXJDaGFiZXIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3de5003fa3/ChoberChaber.png",
+          "icon": "images/uniques/chober-chaber-runeforged-leaden-greathammer.png",
           "detailsId": "chober-chaber-runeforged-leaden-greathammer",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/chober-chaber-runeforged-leaden-greathammer",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/chober-chaber-runeforged-leaden-greathammer",
           "flavourText": "The faithful may continue to serve, even after death.",
           "implicitMods": [],
           "explicitMods": [
@@ -681,10 +681,10 @@
         {
           "name": "Hoghunt",
           "baseType": "Runemastered Felled Greatclub",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9Ib2dodW50IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f2611ee9b4/Hoghunt.png",
+          "icon": "images/uniques/hoghunt-runemastered-felled-greatclub.png",
           "detailsId": "hoghunt-runemastered-felled-greatclub",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/hoghunt-runemastered-felled-greatclub",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/hoghunt-runemastered-felled-greatclub",
           "flavourText": "There was a very clear and delicious\nreason why the Ezomytes chose to\nstop their flight and settle in Phaaryl.",
           "implicitMods": [],
           "explicitMods": [
@@ -702,10 +702,10 @@
         {
           "name": "Hrimnor's Hymn",
           "baseType": "Runemastered Oak Greathammer",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9Icmltbm9yc0h5bW4iLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d37a6c8bd3/HrimnorsHymn.png",
+          "icon": "images/uniques/hrimnors-hymn-runemastered-oak-greathammer.png",
           "detailsId": "hrimnors-hymn-runemastered-oak-greathammer",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/hrimnors-hymn-runemastered-oak-greathammer",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/hrimnors-hymn-runemastered-oak-greathammer",
           "flavourText": "\"The crack of bone, the spray of blood.\nIs there sweeter music?\"\n- Hrimnor of the Ezomytes.",
           "implicitMods": [
             "Causes (20-40)% increased Stun Buildup"
@@ -724,10 +724,10 @@
         {
           "name": "Marohi Erqi",
           "baseType": "Totemic Greatclub",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9NYXJvaGlFcnFpIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1b899273b7/MarohiErqi.png",
+          "icon": "images/uniques/marohi-erqi-totemic-greatclub.png",
           "detailsId": "marohi-erqi-totemic-greatclub",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/marohi-erqi-totemic-greatclub",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/marohi-erqi-totemic-greatclub",
           "flavourText": "\"Drunken Erqi boasted to Tukohama; the God of War\nchallenged him to a clash of strength. Woe to the\nDivine - he should have made it a test of skill!\"",
           "implicitMods": [
             "Crushes Enemies on Hit"
@@ -748,10 +748,10 @@
         {
           "name": "Quecholli",
           "baseType": "Runeforged Crumbling Maul",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9RdWVjaG9sbGkiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c44eb52be2/Quecholli.png",
+          "icon": "images/uniques/quecholli-runeforged-crumbling-maul.png",
           "detailsId": "quecholli-runeforged-crumbling-maul",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/quecholli-runeforged-crumbling-maul",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/quecholli-runeforged-crumbling-maul",
           "flavourText": "\"The finest prosperity grows from the direst\ncarnage. Such is the nature of progress.\"\n- Doryani of the Vaal",
           "implicitMods": [
             "Causes Enemies to Explode on Critical kill, for 10% of their Life as Physical Damage"
@@ -771,10 +771,10 @@
         {
           "name": "Shyaba",
           "baseType": "Runeforged Temple Maul",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9TaHlhYmEiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1404d3a5d3/Shyaba.png",
+          "icon": "images/uniques/shyaba-runeforged-temple-maul.png",
           "detailsId": "shyaba-runeforged-temple-maul",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/shyaba-runeforged-temple-maul",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/shyaba-runeforged-temple-maul",
           "flavourText": "Be not deceived by the treachery of men.",
           "implicitMods": [],
           "explicitMods": [
@@ -794,10 +794,10 @@
         {
           "name": "The Empty Roar",
           "baseType": "Runeforged Cultist Greathammer",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9UaGVFbXB0eVJvYXIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9e06f9572b/TheEmptyRoar.png",
+          "icon": "images/uniques/the-empty-roar-runeforged-cultist-greathammer.png",
           "detailsId": "the-empty-roar-runeforged-cultist-greathammer",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-empty-roar-runeforged-cultist-greathammer",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-empty-roar-runeforged-cultist-greathammer",
           "flavourText": "Secrecy and silence are powers all their own.",
           "implicitMods": [
             "Strikes deal Splash Damage",
@@ -818,10 +818,10 @@
         {
           "name": "The Hammer of Faith",
           "baseType": "Giant Maul",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9IYW1tZXJPZlRoZUNodXJjaCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3c7594aa6a/HammerOfTheChurch.png",
+          "icon": "images/uniques/the-hammer-of-faith-giant-maul.png",
           "detailsId": "the-hammer-of-faith-giant-maul",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-hammer-of-faith-giant-maul",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-hammer-of-faith-giant-maul",
           "flavourText": "The secret Order endured by publicly\npraying however the Templars demanded.\nOne day, justice would fall upon them...",
           "implicitMods": [],
           "explicitMods": [
@@ -839,10 +839,10 @@
         {
           "name": "Tidebreaker",
           "baseType": "Runeforged Pointed Maul",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9UaWRlYnJlYWtlciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/d3f1c52b5b/Tidebreaker.png",
+          "icon": "images/uniques/tidebreaker-runeforged-pointed-maul.png",
           "detailsId": "tidebreaker-runeforged-pointed-maul",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/tidebreaker-runeforged-pointed-maul",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/tidebreaker-runeforged-pointed-maul",
           "flavourText": "The sea strikes the rock relentlessly.\nWhether in one day or in ten thousand years,\neventually the rock will crumble,\nand the Brine King's domain will grow.",
           "implicitMods": [
             "Strikes deal Splash Damage"
@@ -862,10 +862,10 @@
         {
           "name": "Trephina",
           "baseType": "Runeforged Forge Maul",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9UcmVwaGluYSIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9dacdb0705/Trephina.png",
+          "icon": "images/uniques/trephina-runeforged-forge-maul.png",
           "detailsId": "trephina-runeforged-forge-maul",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/trephina-runeforged-forge-maul",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/trephina-runeforged-forge-maul",
           "flavourText": "The art of surgery advances one mistake at a time.",
           "implicitMods": [
             "Crushes Enemies on Hit"
@@ -884,10 +884,10 @@
         {
           "name": "Twisted Empyrean",
           "baseType": "Runemastered Aberrant Sledge",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9TcGlkZXJWZXJpc2l1bU1hdWwiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3f1ea4708e/SpiderVerisiumMaul.png",
+          "icon": "images/uniques/twisted-empyrean-runemastered-aberrant-sledge.png",
           "detailsId": "twisted-empyrean-runemastered-aberrant-sledge",
           "category": "Mace (Two Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/twisted-empyrean-runemastered-aberrant-sledge",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/twisted-empyrean-runemastered-aberrant-sledge",
           "flavourText": "Infinite mutations over endless eons borne upon it in a singular moment.",
           "implicitMods": [],
           "explicitMods": [
@@ -915,10 +915,10 @@
         {
           "name": "Collapsing Horizon",
           "baseType": "Wyrm Quarterstaff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9Db2xsYXBzaW5nSG9yaXpvbiIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b3fba2e984/CollapsingHorizon.png",
+          "icon": "images/uniques/collapsing-horizon-wyrm-quarterstaff.png",
           "detailsId": "collapsing-horizon-wyrm-quarterstaff",
           "category": "Quarterstaff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/collapsing-horizon-wyrm-quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/collapsing-horizon-wyrm-quarterstaff",
           "flavourText": "The edges bend, the world flexes, the infinite spills into view.",
           "implicitMods": [],
           "explicitMods": [
@@ -936,10 +936,10 @@
         {
           "name": "Duality",
           "baseType": "Runemastered Warding Quarterstaff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9TdGpvcnZhciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7c25a683fd/Stjorvar.png",
+          "icon": "images/uniques/duality-runemastered-warding-quarterstaff.png",
           "detailsId": "duality-runemastered-warding-quarterstaff",
           "category": "Quarterstaff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/duality-runemastered-warding-quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/duality-runemastered-warding-quarterstaff",
           "flavourText": "Dannig saw Seren in his mind's eye, a public ornament of\nextravagance. Until she bore Cadigan a son and vanished.\nDecadence covering brutality, like all Kalguuran customs.",
           "implicitMods": [
             "+(30-50) to maximum Runic Ward"
@@ -960,10 +960,10 @@
         {
           "name": "Matsya",
           "baseType": "Runeforged Crescent Quarterstaff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9NYXRzeWEiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8bdeb43831/Matsya.png",
+          "icon": "images/uniques/matsya-runeforged-crescent-quarterstaff.png",
           "detailsId": "matsya-runeforged-crescent-quarterstaff",
           "category": "Quarterstaff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/matsya-runeforged-crescent-quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/matsya-runeforged-crescent-quarterstaff",
           "flavourText": "In our tales, and in our hearts, the rivers still flow.",
           "implicitMods": [],
           "explicitMods": [
@@ -983,10 +983,10 @@
         {
           "name": "Nazir's Judgement",
           "baseType": "Runeforged Steelpoint Quarterstaff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9OYXppcnNKdWRnZW1lbnQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d993287a1d/NazirsJudgement.png",
+          "icon": "images/uniques/nazirs-judgement-runeforged-steelpoint-quarterstaff.png",
           "detailsId": "nazirs-judgement-runeforged-steelpoint-quarterstaff",
           "category": "Quarterstaff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/nazirs-judgement-runeforged-steelpoint-quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/nazirs-judgement-runeforged-steelpoint-quarterstaff",
           "flavourText": "The first witch hunter knew one critical tactic:\nnever let your enemy have a clear moment.",
           "implicitMods": [],
           "explicitMods": [
@@ -1005,10 +1005,10 @@
         {
           "name": "Pillar of the Caged God",
           "baseType": "Runemastered Long Quarterstaff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9QaWxsYXJPZlRoZUNhZ2VkR29kIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b79c320a48/PillarOfTheCagedGod.png",
+          "icon": "images/uniques/pillar-of-the-caged-god-runemastered-long-quarterstaff.png",
           "detailsId": "pillar-of-the-caged-god-runemastered-long-quarterstaff",
           "category": "Quarterstaff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/pillar-of-the-caged-god-runemastered-long-quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/pillar-of-the-caged-god-runemastered-long-quarterstaff",
           "flavourText": "Forged to rule the waves and tide\nDestined to serve the monkey's paw\nStrong as a tower of iron\nDeft as the needle doubt",
           "implicitMods": [
             "16% increased Melee Strike Range with this weapon"
@@ -1027,10 +1027,10 @@
         {
           "name": "The Blood Thorn",
           "baseType": "Runeforged Wrapped Quarterstaff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9UaGVCbG9vZFRob3JuIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f36189922c/TheBloodThorn.png",
+          "icon": "images/uniques/the-blood-thorn-runeforged-wrapped-quarterstaff.png",
           "detailsId": "the-blood-thorn-runeforged-wrapped-quarterstaff",
           "category": "Quarterstaff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-blood-thorn-runeforged-wrapped-quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-blood-thorn-runeforged-wrapped-quarterstaff",
           "flavourText": "Touch not the thorn, for only blood and pain await.",
           "implicitMods": [
             "50% increased Magnitude of Bleeding you inflict"
@@ -1050,10 +1050,10 @@
         {
           "name": "The Sentry",
           "baseType": "Runemastered Gothic Quarterstaff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9UaGVTZW50cnkiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a21add4399/TheSentry.png",
+          "icon": "images/uniques/the-sentry-runemastered-gothic-quarterstaff.png",
           "detailsId": "the-sentry-runemastered-gothic-quarterstaff",
           "category": "Quarterstaff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-sentry-runemastered-gothic-quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-sentry-runemastered-gothic-quarterstaff",
           "flavourText": "The night Draven attacked,\nErian was asleep at his post.",
           "implicitMods": [
             "Ignites you inflict deal Damage (30-40)% faster"
@@ -1083,10 +1083,10 @@
         {
           "name": "Font of Power",
           "baseType": "Omen Sceptre",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0ZvbnRPZlBvd2VyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b2eb2bdf05/FontOfPower.png",
+          "icon": "images/uniques/font-of-power-omen-sceptre.png",
           "detailsId": "font-of-power-omen-sceptre",
           "category": "Sceptre",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/font-of-power-omen-sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/font-of-power-omen-sceptre",
           "flavourText": "Tale-women may not fight directly,\nfor they have a much higher purpose.",
           "implicitMods": [],
           "explicitMods": [
@@ -1104,10 +1104,10 @@
         {
           "name": "Guiding Palm of the Eye",
           "baseType": "Shrine Sceptre",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0d1aWRpbmdQYWxtQ29sZCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fa1d19d68/GuidingPalmCold.png",
+          "icon": "images/uniques/guiding-palm-of-the-eye-shrine-sceptre.png",
           "detailsId": "guiding-palm-of-the-eye-shrine-sceptre",
           "category": "Sceptre",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/guiding-palm-of-the-eye-shrine-sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/guiding-palm-of-the-eye-shrine-sceptre",
           "flavourText": "\"With piercing eyes, you saw through the Stillness.\nUndulating as one, you gloriously covered all in white. \nBut... I can bear you no longer.\"\nThe Dreamer whispered with fogging breath, ice creeping down his hand.",
           "implicitMods": [],
           "explicitMods": [
@@ -1127,10 +1127,10 @@
         {
           "name": "Guiding Palm of the Heart",
           "baseType": "Shrine Sceptre",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0d1aWRpbmdQYWxtRmlyZSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b0f8b93adf/GuidingPalmFire.png",
+          "icon": "images/uniques/guiding-palm-of-the-heart-shrine-sceptre.png",
           "detailsId": "guiding-palm-of-the-heart-shrine-sceptre",
           "category": "Sceptre",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/guiding-palm-of-the-heart-shrine-sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/guiding-palm-of-the-heart-shrine-sceptre",
           "flavourText": "\"Power of the Red Pyre! Flaming Heart of the Hive!\nI release your burning message to rest here, forevermore.\"\nThe Dreamer declared, casting out the lingering dark embers within him.",
           "implicitMods": [],
           "explicitMods": [
@@ -1150,10 +1150,10 @@
         {
           "name": "Guiding Palm of the Mind",
           "baseType": "Shrine Sceptre",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0d1aWRpbmdQYWxtTGlnaHRuaW5nIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4a37445a92/GuidingPalmLightning.png",
+          "icon": "images/uniques/guiding-palm-of-the-mind-shrine-sceptre.png",
           "detailsId": "guiding-palm-of-the-mind-shrine-sceptre",
           "category": "Sceptre",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/guiding-palm-of-the-mind-shrine-sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/guiding-palm-of-the-mind-shrine-sceptre",
           "flavourText": "\"Deep in thought, you would tremble the very air before you.\nWreathed in light, you nurtured them all. \nAnd yet... Your nature became you.\"\nThe Dreamer mused with aching heart, as remnants of forking tendrils burst forth.",
           "implicitMods": [],
           "explicitMods": [
@@ -1173,10 +1173,10 @@
         {
           "name": "Sacred Flame",
           "baseType": "Shrine Sceptre",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL1NhY3JlZEZsYW1lIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f6c6572ac6/SacredFlame.png",
+          "icon": "images/uniques/sacred-flame-shrine-sceptre.png",
           "detailsId": "sacred-flame-shrine-sceptre",
           "category": "Sceptre",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sacred-flame-shrine-sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/sacred-flame-shrine-sceptre",
           "flavourText": "Fire destroys, but fire also purifies.\nLife always springs anew.",
           "implicitMods": [],
           "explicitMods": [
@@ -1194,10 +1194,10 @@
         {
           "name": "Sylvan's Effigy",
           "baseType": "Stoic Sceptre",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL1BhY2tsZWFkZXIiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/28b19e0530/Packleader.png",
+          "icon": "images/uniques/sylvans-effigy-stoic-sceptre.png",
           "detailsId": "sylvans-effigy-stoic-sceptre",
           "category": "Sceptre",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sylvans-effigy-stoic-sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/sylvans-effigy-stoic-sceptre",
           "flavourText": "Darkness howls through ancient bones, a wistful cry\non hollow winds. The moon listens. The pack gathers.",
           "implicitMods": [],
           "explicitMods": [
@@ -1215,10 +1215,10 @@
         {
           "name": "The Dark Defiler",
           "baseType": "Rattling Sceptre",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0RhcmtEZWZpbGVyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8aa299f0eb/DarkDefiler.png",
+          "icon": "images/uniques/the-dark-defiler-rattling-sceptre.png",
           "detailsId": "the-dark-defiler-rattling-sceptre",
           "category": "Sceptre",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-dark-defiler-rattling-sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-dark-defiler-rattling-sceptre",
           "flavourText": "Rare is the Necromancer who leads\nhis undead armies from the front.",
           "implicitMods": [],
           "explicitMods": [
@@ -1240,10 +1240,10 @@
         {
           "name": "Atziri's Contempt",
           "baseType": "Pronged Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvQXR6aXJpU3RhZmZCbG9vZCIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/321aa14ba7/AtziriStaffBlood.png",
+          "icon": "images/uniques/atziris-contempt-pronged-spear.png",
           "detailsId": "atziris-contempt-pronged-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/atziris-contempt-pronged-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/atziris-contempt-pronged-spear",
           "flavourText": "\"My people? I'm not doing this for them.\nThey belong to me. They want this for me.\nTheir sacrifice is a gift they give out of love\nand adoration... I deserve it. I am their Queen.\"",
           "implicitMods": [],
           "explicitMods": [
@@ -1263,10 +1263,10 @@
         {
           "name": "Chainsting",
           "baseType": "Runeforged Hunting Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvQ2hhaW5zdGluZyIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b8126e6cd8/Chainsting.png",
+          "icon": "images/uniques/chainsting-runeforged-hunting-spear.png",
           "detailsId": "chainsting-runeforged-hunting-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/chainsting-runeforged-hunting-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/chainsting-runeforged-hunting-spear",
           "flavourText": "The Sacred Hunt ends with mercy.",
           "implicitMods": [
             "(15-25)% chance to Maim on Hit"
@@ -1287,10 +1287,10 @@
         {
           "name": "Daevata's Wind",
           "baseType": "Runeforged War Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvRGFldmF0YXNXaW5kIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a81d8d0cb9/DaevatasWind.png",
+          "icon": "images/uniques/daevatas-wind-runeforged-war-spear.png",
           "detailsId": "daevatas-wind-runeforged-war-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/daevatas-wind-runeforged-war-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/daevatas-wind-runeforged-war-spear",
           "flavourText": "\"You killed their Golden Sekhema. The Maraketh will think of nothing\nbut vengeance now.\" - Dimos, Advisor to General Titucius",
           "implicitMods": [
             "(25-35)% increased Projectile Speed with this Weapon"
@@ -1311,10 +1311,10 @@
         {
           "name": "Saitha's Spear",
           "baseType": "Runeforged Barbed Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU2FpdGhhc1NwZWFyIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6f2b36d0bc/SaithasSpear.png",
+          "icon": "images/uniques/saithas-spear-runeforged-barbed-spear.png",
           "detailsId": "saithas-spear-runeforged-barbed-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/saithas-spear-runeforged-barbed-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/saithas-spear-runeforged-barbed-spear",
           "flavourText": "Born in a star of man's own make,\nfused to her hand by her last mistake.",
           "implicitMods": [
             "Bleeding you inflict deals Damage (10-20)% faster"
@@ -1335,10 +1335,10 @@
         {
           "name": "Skysliver",
           "baseType": "Runeforged Winged Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU2t5c2xpdmVyIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b495502d39/Skysliver.png",
+          "icon": "images/uniques/skysliver-runeforged-winged-spear.png",
           "detailsId": "skysliver-runeforged-winged-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/skysliver-runeforged-winged-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/skysliver-runeforged-winged-spear",
           "flavourText": "Heads fall to the sand, just as the star fell from the sky",
           "implicitMods": [],
           "explicitMods": [
@@ -1357,10 +1357,10 @@
         {
           "name": "Spire of Ire",
           "baseType": "Helix Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU3BpcmVPZklyZSIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8ff5ca8a82/SpireOfIre.png",
+          "icon": "images/uniques/spire-of-ire-helix-spear.png",
           "detailsId": "spire-of-ire-helix-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/spire-of-ire-helix-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/spire-of-ire-helix-spear",
           "flavourText": "The spear was specially forged to assassinate Voll,\nbut Maligaro never got a chance to use it...",
           "implicitMods": [],
           "explicitMods": [
@@ -1379,10 +1379,10 @@
         {
           "name": "Splinter of Lorrata",
           "baseType": "Runeforged Hardwood Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU3BsaW50ZXJPZkxvcnJhdGEiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a7d5da386c/SplinterOfLorrata.png",
+          "icon": "images/uniques/splinter-of-lorrata-runeforged-hardwood-spear.png",
           "detailsId": "splinter-of-lorrata-runeforged-hardwood-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/splinter-of-lorrata-runeforged-hardwood-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/splinter-of-lorrata-runeforged-hardwood-spear",
           "flavourText": "The Baleful Gem's corruption lingers still...",
           "implicitMods": [],
           "explicitMods": [
@@ -1401,10 +1401,10 @@
         {
           "name": "Tangletongue",
           "baseType": "Runeforged Forked Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvVGFuZ2xldG9uZ3VlIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a55bc05abe/Tangletongue.png",
+          "icon": "images/uniques/tangletongue-runeforged-forked-spear.png",
           "detailsId": "tangletongue-runeforged-forked-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/tangletongue-runeforged-forked-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/tangletongue-runeforged-forked-spear",
           "flavourText": "\"In the hands of Orbala, it made a god bleed.\"\n- Wranga, tale-woman of the Wahida akhara",
           "implicitMods": [],
           "explicitMods": [
@@ -1423,10 +1423,10 @@
         {
           "name": "The Ordained",
           "baseType": "Grand Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvVGhlT3JkYWluZWQiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6c52dd93b7/TheOrdained.png",
+          "icon": "images/uniques/the-ordained-grand-spear.png",
           "detailsId": "the-ordained-grand-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-ordained-grand-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-ordained-grand-spear",
           "flavourText": "May the Lightless drown in the violence of His devotion.",
           "implicitMods": [
             "25% increased Melee Strike Range with this weapon"
@@ -1447,10 +1447,10 @@
         {
           "name": "Tyranny's Grip",
           "baseType": "Runemastered Ironhead Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvQXJtc0xlbmd0aCIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8e44f1d1ac/ArmsLength.png",
+          "icon": "images/uniques/tyrannys-grip-runemastered-ironhead-spear.png",
           "detailsId": "tyrannys-grip-runemastered-ironhead-spear",
           "category": "Spear",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/tyrannys-grip-runemastered-ironhead-spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/tyrannys-grip-runemastered-ironhead-spear",
           "flavourText": "The might of the Eternal Empire was formidable,\nbut rebels of every culture stood together as one.",
           "implicitMods": [],
           "explicitMods": [
@@ -1478,10 +1478,10 @@
         {
           "name": "Atziri's Rule",
           "baseType": "Reflecting Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9BdHppcmlTdGFmZiIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/33860266df/AtziriStaff.png",
+          "icon": "images/uniques/atziris-rule-reflecting-staff.png",
           "detailsId": "atziris-rule-reflecting-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/atziris-rule-reflecting-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/atziris-rule-reflecting-staff",
           "flavourText": "Bow before her... or suffer the most gruelling death imaginable.",
           "implicitMods": [],
           "explicitMods": [
@@ -1499,10 +1499,10 @@
         {
           "name": "Dusk Vigil",
           "baseType": "Ashen Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9EdXNrVmlnaWwiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b954b60c30/DuskVigil.png",
+          "icon": "images/uniques/dusk-vigil-ashen-staff.png",
           "detailsId": "dusk-vigil-ashen-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/dusk-vigil-ashen-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/dusk-vigil-ashen-staff",
           "flavourText": "The candlemass tradition was born in a time of darkness and fear.",
           "implicitMods": [],
           "explicitMods": [
@@ -1517,10 +1517,10 @@
         {
           "name": "Earthbound",
           "baseType": "Voltaic Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9FYXJ0aGJvdW5kIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6262196371/Earthbound.png",
+          "icon": "images/uniques/earthbound-voltaic-staff.png",
           "detailsId": "earthbound-voltaic-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/earthbound-voltaic-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/earthbound-voltaic-staff",
           "flavourText": "An ancient Azmeri staff, overgrown by roots...",
           "implicitMods": [],
           "explicitMods": [
@@ -1535,10 +1535,10 @@
         {
           "name": "Sire of Shards",
           "baseType": "Chiming Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9TaXJlT2ZTaGFyZHMiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4d78611003/SireOfShards.png",
+          "icon": "images/uniques/sire-of-shards-chiming-staff.png",
           "detailsId": "sire-of-shards-chiming-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sire-of-shards-chiming-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/sire-of-shards-chiming-staff",
           "flavourText": "That which was broken may yet break.",
           "implicitMods": [],
           "explicitMods": [
@@ -1556,10 +1556,10 @@
         {
           "name": "Taryn's Shiver",
           "baseType": "Gelid Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9UYXJ5bnNTaGl2ZXIiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/105c6f77ea/TarynsShiver.png",
+          "icon": "images/uniques/taryns-shiver-gelid-staff.png",
           "detailsId": "taryns-shiver-gelid-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/taryns-shiver-gelid-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/taryns-shiver-gelid-staff",
           "flavourText": "Shed by the winged beast of night,\nA scaly frost-encrusted thorn.\nAll who feel its wintry light\nShiver in pain at the frozen dawn.",
           "implicitMods": [],
           "explicitMods": [
@@ -1573,10 +1573,10 @@
         {
           "name": "The Burden of Shadows",
           "baseType": "Chiming Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9CdXJkZW5PZlNoYWRvd3MiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f12933ae7d/BurdenOfShadows.png",
+          "icon": "images/uniques/the-burden-of-shadows-chiming-staff.png",
           "detailsId": "the-burden-of-shadows-chiming-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-burden-of-shadows-chiming-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-burden-of-shadows-chiming-staff",
           "flavourText": "Nothingness is loathe to relinquish its grip.\nEvery moment is a struggle to exist.",
           "implicitMods": [],
           "explicitMods": [
@@ -1592,10 +1592,10 @@
         {
           "name": "The Raven's Flock",
           "baseType": "Perching Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9Sb29zdE9mVGhlUmF2ZW5LaW5nIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/323e03f2dd/RoostOfTheRavenKing.png",
+          "icon": "images/uniques/the-ravens-flock-perching-staff.png",
           "detailsId": "the-ravens-flock-perching-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-ravens-flock-perching-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-ravens-flock-perching-staff",
           "flavourText": "\"Where the boy went, ravens gathered,\nfeasting on misery. His vile influence\nspread, swift as the carnage they wrought.\"",
           "implicitMods": [],
           "explicitMods": [
@@ -1613,10 +1613,10 @@
         {
           "name": "The Searing Touch",
           "baseType": "Pyrophyte Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9TZWFyaW5nVG91Y2giLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5cbbb578a8/SearingTouch.png",
+          "icon": "images/uniques/the-searing-touch-pyrophyte-staff.png",
           "detailsId": "the-searing-touch-pyrophyte-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-searing-touch-pyrophyte-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-searing-touch-pyrophyte-staff",
           "flavourText": "Burn to cinders, scar and maim,\nRule a world, bathed in flame.",
           "implicitMods": [],
           "explicitMods": [
@@ -1634,10 +1634,10 @@
         {
           "name": "The Unborn Lich",
           "baseType": "Ravenous Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9LdWxlbWFrc0JpcnRoIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8460c512f8/KulemaksBirth.png",
+          "icon": "images/uniques/the-unborn-lich-ravenous-staff.png",
           "detailsId": "the-unborn-lich-ravenous-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-unborn-lich-ravenous-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-unborn-lich-ravenous-staff",
           "flavourText": "In ghastly pits beneath the world,\nKulemak grows countless new bodies,\neach more powerful than the last.\nNot all of his abominations survive.",
           "implicitMods": [],
           "explicitMods": [
@@ -1651,10 +1651,10 @@
         {
           "name": "The Whispering Ice",
           "baseType": "Permafrost Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9XaGlzcGVyaW5nSWNlIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e3d38c03c8/WhisperingIce.png",
+          "icon": "images/uniques/the-whispering-ice-permafrost-staff.png",
           "detailsId": "the-whispering-ice-permafrost-staff",
           "category": "Staff",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-whispering-ice-permafrost-staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-whispering-ice-permafrost-staff",
           "flavourText": "\"From what beast you derived, we can only fathom.\nAye, you of living ice, rotting gill, and untold nightmare!\nWe Brinerot return ye to the sea.\"\n- Weylam Roth",
           "implicitMods": [],
           "explicitMods": [
@@ -1680,10 +1680,10 @@
         {
           "name": "Bluetongue",
           "baseType": "Shortsword",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3dvcmRzL1VuaXF1ZXMvQmx1ZXRvbmd1ZSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fdac0787b/Bluetongue.png",
+          "icon": "images/uniques/bluetongue-shortsword.png",
           "detailsId": "bluetongue-shortsword",
           "category": "Sword (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/bluetongue-shortsword",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/bluetongue-shortsword",
           "flavourText": "War inevitably takes an untold toll on the soul.",
           "implicitMods": [],
           "explicitMods": [
@@ -1697,10 +1697,10 @@
         {
           "name": "Redbeak",
           "baseType": "Shortsword",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3dvcmRzL1VuaXF1ZXMvUmVkYmVhayIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/33c430b8b4/Redbeak.png",
+          "icon": "images/uniques/redbeak-shortsword.png",
           "detailsId": "redbeak-shortsword",
           "category": "Sword (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/redbeak-shortsword",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/redbeak-shortsword",
           "flavourText": "As battle calms, blood turns to rust.",
           "implicitMods": [],
           "explicitMods": [
@@ -1714,10 +1714,10 @@
         {
           "name": "The Dancing Dervish",
           "baseType": "Scimitar",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3dvcmRzL0Jhc2V0eXBlcy8xSFN3b3JkMDQiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b15a3c6a0f/1HSword04.png",
+          "icon": "images/uniques/the-dancing-dervish-scimitar.png",
           "detailsId": "the-dancing-dervish-scimitar",
           "category": "Sword (One Hand)",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-dancing-dervish-scimitar",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-dancing-dervish-scimitar",
           "flavourText": "Take your partners by the hand,\nKeep your steps in time.\nSwing together, spin apart,\nAnd dance with death sublime.",
           "implicitMods": [],
           "explicitMods": [
@@ -1743,10 +1743,10 @@
         {
           "name": "Amor Mandragora",
           "baseType": "Runeforged Changeling Talisman",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9BbW9yTWFuZHJhZ29yYSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/98113cdc0a/AmorMandragora.png",
+          "icon": "images/uniques/amor-mandragora-runeforged-changeling-talisman.png",
           "detailsId": "amor-mandragora-runeforged-changeling-talisman",
           "category": "Talisman",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/amor-mandragora-runeforged-changeling-talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/amor-mandragora-runeforged-changeling-talisman",
           "flavourText": "A sensitive few among the first settlers of Ezomyr\nfollowed the wisps by canoe. On a misty forested\nisland, Cirel of Tarth stood waiting to greet them.",
           "implicitMods": [],
           "explicitMods": [
@@ -1765,10 +1765,10 @@
         {
           "name": "Fury of the King",
           "baseType": "Ashbark Talisman",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9WZXNzZWxPZldyYXRoIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c7bab22377/VesselOfWrath.png",
+          "icon": "images/uniques/fury-of-the-king-ashbark-talisman.png",
           "detailsId": "fury-of-the-king-ashbark-talisman",
           "category": "Talisman",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/fury-of-the-king-ashbark-talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/fury-of-the-king-ashbark-talisman",
           "flavourText": "Gruthkul was the Mother of Despair...\nbut one day, the Father will return,\nand discover the fate of his children.",
           "implicitMods": [
             "(50-80)% increased Flammability Magnitude"
@@ -1790,10 +1790,10 @@
         {
           "name": "Hysseg's Claw",
           "baseType": "Runemastered Familial Talisman",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9IYW5kT2ZUaGVDbGFuIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5ff4ad8d36/HandOfTheClan.png",
+          "icon": "images/uniques/hyssegs-claw-runemastered-familial-talisman.png",
           "detailsId": "hyssegs-claw-runemastered-familial-talisman",
           "category": "Talisman",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/hyssegs-claw-runemastered-familial-talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/hyssegs-claw-runemastered-familial-talisman",
           "flavourText": "In a time of great need, surrounded by Abyssals,\nthe Wayward Druid came to the Sun Clan's aid.\nIt is a debt they have never forgotten.",
           "implicitMods": [
             "Minions deal (51-100)% increased Damage"
@@ -1814,10 +1814,10 @@
         {
           "name": "Spiteful Floret",
           "baseType": "Runemastered Nettle Talisman",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9Dcmltc29uQ2hyeXNhbGlzIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/afd2b9aad6/CrimsonChrysalis.png",
+          "icon": "images/uniques/spiteful-floret-runemastered-nettle-talisman.png",
           "detailsId": "spiteful-floret-runemastered-nettle-talisman",
           "category": "Talisman",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/spiteful-floret-runemastered-nettle-talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/spiteful-floret-runemastered-nettle-talisman",
           "flavourText": "If you see the blushing tree of the northern woods,\nremember: \"Blossoms of red, the tree's been fed.\nBlossoms of white, prepare for a fight.\"",
           "implicitMods": [],
           "explicitMods": [
@@ -1836,10 +1836,10 @@
         {
           "name": "Surge of the Tide",
           "baseType": "Lumbering Talisman",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9UYXdob2FzRG9taW5pb24iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/777eda7924/TawhoasDominion.png",
+          "icon": "images/uniques/surge-of-the-tide-lumbering-talisman.png",
           "detailsId": "surge-of-the-tide-lumbering-talisman",
           "category": "Talisman",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/surge-of-the-tide-lumbering-talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/surge-of-the-tide-lumbering-talisman",
           "flavourText": "\"A traditional hatungo does not carry an axe,\nit is true. But as Narumoa showed us, there\nare many ways to crush one's enemy...\"",
           "implicitMods": [],
           "explicitMods": [
@@ -1858,10 +1858,10 @@
         {
           "name": "The Flesh Poppet",
           "baseType": "Runeforged Vicious Talisman",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9UaGVTa2luVGhpZWYiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7209883e7c/TheSkinThief.png",
+          "icon": "images/uniques/the-flesh-poppet-runeforged-vicious-talisman.png",
           "detailsId": "the-flesh-poppet-runeforged-vicious-talisman",
           "category": "Talisman",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-flesh-poppet-runeforged-vicious-talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-flesh-poppet-runeforged-vicious-talisman",
           "flavourText": "Long ago, the witches of the Azak Tribe learned\nhow to tap into the flow of Vivid lifeforce to\n'cooperate' with their enemies... forcefully.",
           "implicitMods": [],
           "explicitMods": [
@@ -1888,10 +1888,10 @@
         {
           "name": "Adonia's Ego",
           "baseType": "Siphoning Wand",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0NvdXJ0bHlEaXNjb3JkIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/761ae3ed19/CourtlyDiscord.png",
+          "icon": "images/uniques/adonias-ego-siphoning-wand.png",
           "detailsId": "adonias-ego-siphoning-wand",
           "category": "Wand",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/adonias-ego-siphoning-wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/adonias-ego-siphoning-wand",
           "flavourText": "Adonia rose with eyes afire, emanating a ghastly aura, and\nbroke off a carving from the wall of the Throne Room.\n\"You think me powerless without my wand? Insult me again!\"",
           "implicitMods": [],
           "explicitMods": [
@@ -1908,10 +1908,10 @@
         {
           "name": "Cursecarver",
           "baseType": "Acrid Wand",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0NsYXdtYXJrIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/01ce3ef684/Clawmark.png",
+          "icon": "images/uniques/cursecarver-acrid-wand.png",
           "detailsId": "cursecarver-acrid-wand",
           "category": "Wand",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/cursecarver-acrid-wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/cursecarver-acrid-wand",
           "flavourText": "Lost in the Black Fen, Erian hoped that dawn would save him. He had no idea how far away the light truly was.",
           "implicitMods": [],
           "explicitMods": [
@@ -1928,10 +1928,10 @@
         {
           "name": "Enezun's Charge",
           "baseType": "Volatile Wand",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0VuZXp1bnNDaGFyZ2UiLCJ3IjoxLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0c8063f72c/EnezunsCharge.png",
+          "icon": "images/uniques/enezuns-charge-volatile-wand.png",
           "detailsId": "enezuns-charge-volatile-wand",
           "category": "Wand",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/enezuns-charge-volatile-wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/enezuns-charge-volatile-wand",
           "flavourText": "He alone was welcome in the sacred spaces of the Titans.",
           "implicitMods": [],
           "explicitMods": [
@@ -1948,10 +1948,10 @@
         {
           "name": "Lifesprig",
           "baseType": "Attuned Wand",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0xpZmVzcHJpZyIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/cbe8c8c6dd/Lifesprig.png",
+          "icon": "images/uniques/lifesprig-attuned-wand.png",
           "detailsId": "lifesprig-attuned-wand",
           "category": "Wand",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/lifesprig-attuned-wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/lifesprig-attuned-wand",
           "flavourText": "From the smallest seeds\nTo the tallest redwoods,\nLife endures in Wraeclast.",
           "implicitMods": [],
           "explicitMods": [
@@ -1965,10 +1965,10 @@
         {
           "name": "Liminal Coil",
           "baseType": "Twisted Wand",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0NvaWxPZlVuZG9pbmciLCJ3IjoxLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4e9942d0bc/CoilOfUndoing.png",
+          "icon": "images/uniques/liminal-coil-twisted-wand.png",
           "detailsId": "liminal-coil-twisted-wand",
           "category": "Wand",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/liminal-coil-twisted-wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/liminal-coil-twisted-wand",
           "flavourText": "In that moment, Viridi's bones became \nbranches, weaving over the Darkness. \nShe coiled around the nothing, \ntrapping it within her everything.",
           "implicitMods": [],
           "explicitMods": [
@@ -1987,10 +1987,10 @@
         {
           "name": "Runeseeker's Call",
           "baseType": "Runemastered Runic Fork",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL1J1bmljRGl2aW5lciIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/df89e6455f/RunicDiviner.png",
+          "icon": "images/uniques/runeseekers-call-runemastered-runic-fork.png",
           "detailsId": "runeseekers-call-runemastered-runic-fork",
           "category": "Wand",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/runeseekers-call-runemastered-runic-fork",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/runeseekers-call-runemastered-runic-fork",
           "flavourText": "Smithed from ancient metal \nwrought from the very stars.\nIt is a means to call upon them, \nfor one capable of wielding it.",
           "implicitMods": [],
           "explicitMods": [
@@ -2005,10 +2005,10 @@
         {
           "name": "Sanguine Diviner",
           "baseType": "Bone Wand",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL1Nhbmd1aW5lRGl2aW5lciIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f4a70f16ee/SanguineDiviner.png",
+          "icon": "images/uniques/sanguine-diviner-bone-wand.png",
           "detailsId": "sanguine-diviner-bone-wand",
           "category": "Wand",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sanguine-diviner-bone-wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/sanguine-diviner-bone-wand",
           "flavourText": "One way or another, it will find what it seeks.",
           "implicitMods": [],
           "explicitMods": [
@@ -2022,10 +2022,10 @@
         {
           "name": "The Wicked Quill",
           "baseType": "Withered Wand",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL1RoZVdpY2tlZFF1aWxsIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/199e988221/TheWickedQuill.png",
+          "icon": "images/uniques/the-wicked-quill-withered-wand.png",
           "detailsId": "the-wicked-quill-withered-wand",
           "category": "Wand",
-          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-wicked-quill-withered-wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/runesofaldur/unique-weapons/the-wicked-quill-withered-wand",
           "flavourText": "With a flick of the finger, their fates are written,\nthe pages torn to a million pieces.",
           "implicitMods": [],
           "explicitMods": [

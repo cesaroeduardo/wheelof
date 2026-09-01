@@ -37,6 +37,16 @@ const baseClasses = {
       "https://cdn.poe2db.tw/image/art/2dart/baseclassillustrations/witchbaseillustration.webp",
     icon: "https://cdn.poe2db.tw/image/art/textures/interface/2d/2dart/uiimages/ingame/charactercreation/classbuttons/4k/classbuttonwitchnormal.webp",
   },
+  huntress: {
+    illustration:
+      "https://cdn.poe2db.tw/image/art/2dart/baseclassillustrations/huntressbaseillustration.webp",
+    icon: "https://cdn.poe2db.tw/image/art/textures/interface/2d/2dart/uiimages/ingame/charactercreation/classbuttons/4k/classbuttonhuntressnormal.webp",
+  },
+  druid: {
+    illustration:
+      "https://cdn.poe2db.tw/image/art/2dart/baseclassillustrations/druidbaseillustration.webp",
+    icon: "https://cdn.poe2db.tw/image/art/textures/interface/2d/2dart/uiimages/ingame/charactercreation/classbuttons/4k/classbuttondruidnormal.webp",
+  },
 };
 
 const ascendancies = {

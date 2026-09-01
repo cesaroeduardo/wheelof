@@ -14,7 +14,7 @@ const BLOOD_VERTICAL_OFFSET = -20;
 const GUNSHOT_DELAY = 850;
 const SHAKE_DURATION = 200;
 const TICK_POOL_SIZE = 6;
-const ELIMINATION_MODE_ENABLED = false;
+const ELIMINATION_MODE_ENABLED = true;
 const PLACEHOLDER_ICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23161a22'/%3E%3Cpath d='M20 44 L32 18 L44 44 Z' fill='%23c69c4a'/%3E%3C/svg%3E";
 const SACANAGEM_IMAGE = "images/sacanagem-dog.png";
@@ -257,9 +257,12 @@ async function hydrateRouteFromUrl(route) {
   hideModal();
   stopBrSpinSound();
   isSpinning = false;
+  spinSkipContext = null;
+  hideSkipSpinButton();
   pendingElimination = null;
   isSelectorLocked = false;
   isFinished = false;
+  preFinishSelectedSegmentKeys = null;
   routeMode = route;
   selectedBaseClass = null;
   selectedAscendancy = null;
@@ -374,6 +377,7 @@ const stageIndicator = document.getElementById("stageIndicator");
 const leagueLabel = document.getElementById("leagueLabel");
 const routePicker = document.getElementById("routePicker");
 const wheelGame = document.getElementById("wheelGame");
+const skipSpinButton = document.getElementById("skipSpinButton");
 const wheelHeading = document.getElementById("wheelHeading");
 const appRoot = document.querySelector(".app");
 const routeFullButton = document.getElementById("routeFullButton");
@@ -404,7 +408,7 @@ const POE_ALERTS_DIR = "sounds/poe-alerts";
 const SOUND_MUTED_STORAGE_KEY = "wheelof-sound-muted";
 const RESULT_SOUND_SRC = `${POE_ALERTS_DIR}/AlertSound6.mp3`;
 const PHASE_ADVANCE_SOUND_SRC = `${POE_ALERTS_DIR}/AlertSound3.mp3`;
-const HOWL_SOUND_SRC = "sounds/howl.mp3";
+const SACANAGEM_SOUND_SRC = "sounds/luigi-hmm.mp3";
 const BUTTON_SOUND_POOL_SIZE = 2;
 const BUTTON_SOUND_VOLUME = 0.275;
 
@@ -433,7 +437,7 @@ const LANG_SOUND_BY_LOCALE = {
 
 const finalSound = new Audio(RESULT_SOUND_SRC);
 const phaseAdvanceSound = new Audio(PHASE_ADVANCE_SOUND_SRC);
-const howlSound = new Audio(HOWL_SOUND_SRC);
+const sacanagemSound = new Audio(SACANAGEM_SOUND_SRC);
 const cheersSound = new Audio("sounds/cheers.mp3");
 const reloadSound = new Audio("sounds/reload.mp3");
 const gunshotSound = new Audio("sounds/gunshot.mp3");
@@ -443,8 +447,8 @@ const buttonSoundCache = new Map();
 
 finalSound.loop = false;
 finalSound.volume = 0.75;
-howlSound.loop = false;
-howlSound.volume = 0.75;
+sacanagemSound.loop = false;
+sacanagemSound.volume = 0.75;
 phaseAdvanceSound.loop = false;
 phaseAdvanceSound.volume = 0.7;
 cheersSound.loop = false;
@@ -483,8 +487,11 @@ let isClassicMode = true;
 let isSelectorLocked = false;
 let isFinished = false;
 let pendingElimination = null;
+let eliminationRoundNumber = 0;
+let eliminationTotalCount = 0;
 let previousSegmentIndex = null;
 let spinAnimationFrame = null;
+let spinSkipContext = null;
 let wheelDragState = {
   isDragging: false,
   hasMoved: false,
@@ -499,6 +506,7 @@ let tickIndex = 0;
 let audioUnlocked = false;
 let isSoundMuted = localStorage.getItem(SOUND_MUTED_STORAGE_KEY) === "1";
 let isSacanagemModalActive = false;
+let preFinishSelectedSegmentKeys = null;
 
 function getSegmentKey(entry) {
   return entry.key;
@@ -525,6 +533,62 @@ function cancelSpinAnimation() {
     cancelAnimationFrame(spinAnimationFrame);
     spinAnimationFrame = null;
   }
+}
+
+function showSkipSpinButton() {
+  skipSpinButton?.classList.remove("hidden");
+}
+
+function hideSkipSpinButton() {
+  skipSpinButton?.classList.add("hidden");
+}
+
+function finishSpinAnimation(entry, finalRotation = null) {
+  cancelSpinAnimation();
+  stopBrSpinSound();
+
+  if (finalRotation !== null) {
+    wheelRotation = finalRotation;
+    drawWheel();
+  }
+
+  isSpinning = false;
+  previousSegmentIndex = null;
+  spinSkipContext = null;
+  hideSkipSpinButton();
+  handleSpinComplete(entry);
+}
+
+function skipSpinAnimation() {
+  if (!isSpinning || !spinSkipContext) {
+    return;
+  }
+
+  playButtonSound("modalOk");
+
+  if (spinSkipContext.type === "target") {
+    finishSpinAnimation(spinSkipContext.entry, spinSkipContext.endRotation);
+    return;
+  }
+
+  const entry = getEntryAtPointer();
+
+  if (!entry) {
+    cancelSpinAnimation();
+    stopBrSpinSound();
+    isSpinning = false;
+    previousSegmentIndex = null;
+    spinSkipContext = null;
+    hideSkipSpinButton();
+    unlockSelector();
+    return;
+  }
+
+  pendingElimination = {
+    index: getSegmentAtPointer(),
+    entry,
+  };
+  finishSpinAnimation(entry);
 }
 
 function getPointerAngleFromEvent(event) {
@@ -624,7 +688,7 @@ function stopAllSounds() {
   [
     finalSound,
     phaseAdvanceSound,
-    howlSound,
+    sacanagemSound,
     cheersSound,
     reloadSound,
     gunshotSound,
@@ -701,14 +765,14 @@ function playFinalSound() {
   finalSound.play().catch(() => {});
 }
 
-function playHowlSound() {
+function playSacanagemSound() {
   if (!canPlaySound()) {
     return;
   }
 
   unlockAudio();
-  howlSound.currentTime = 0;
-  howlSound.play().catch(() => {});
+  sacanagemSound.currentTime = 0;
+  sacanagemSound.play().catch(() => {});
 }
 
 function playPhaseAdvanceSound() {
@@ -883,7 +947,35 @@ function isRouteSelected() {
 }
 
 function shouldShowModeControls(stage = currentStage) {
-  return isRouteSelected() && stage === STAGE.UNIQUE && Boolean(selectedWeaponClass);
+  if (!isRouteSelected()) {
+    return false;
+  }
+
+  if (stage === STAGE.UNIQUE && selectedWeaponClass) {
+    return true;
+  }
+
+  if (stage === STAGE.CHARACTER && (isFullFlow() || isCharacterFlow())) {
+    return true;
+  }
+
+  if (stage === STAGE.ASCENDANCY && selectedBaseClass && (isFullFlow() || isCharacterFlow())) {
+    return true;
+  }
+
+  if (stage === STAGE.WEAPON_CLASS && (isFullFlow() || routeMode === ROUTE.WEAPON)) {
+    return true;
+  }
+
+  return false;
+}
+
+function supportsEliminationStage(stage = currentStage) {
+  return shouldShowModeControls(stage);
+}
+
+function isEliminationStage(stage = currentStage) {
+  return ELIMINATION_MODE_ENABLED && !isClassicMode && supportsEliminationStage(stage);
 }
 
 function showRoutePicker() {
@@ -1056,6 +1148,9 @@ async function setStage(stage) {
   currentStage = stage;
   isFinished = false;
   pendingElimination = null;
+  preFinishSelectedSegmentKeys = null;
+  eliminationRoundNumber = 0;
+  eliminationTotalCount = 0;
   wheelRotation = 0;
   previousSegmentIndex = null;
 
@@ -1813,6 +1908,15 @@ function unlockSelector() {
 
 function lockSelector() {
   hideSelectorPreviewFloat();
+
+  if (
+    isEliminationStage() &&
+    !preFinishSelectedSegmentKeys &&
+    selectedSegmentKeys.length > 1
+  ) {
+    preFinishSelectedSegmentKeys = [...selectedSegmentKeys];
+  }
+
   isSelectorLocked = true;
   selectorPanel.classList.add("is-locked");
   selectorToggle.disabled = true;
@@ -1820,6 +1924,18 @@ function lockSelector() {
     item.disabled = true;
   });
   renderSelectionHistory();
+}
+
+function restorePreFinishSelection() {
+  if (!preFinishSelectedSegmentKeys?.length) {
+    return false;
+  }
+
+  const validKeys = new Set(segmentEntries.map(getSegmentKey));
+  selectedSegmentKeys = preFinishSelectedSegmentKeys.filter((key) => validKeys.has(key));
+  preFinishSelectedSegmentKeys = null;
+  syncSelectedOrder();
+  return true;
 }
 
 function getActiveEntries() {
@@ -2518,6 +2634,12 @@ function spinWheelToEntry(selected) {
   isSpinning = true;
   previousSegmentIndex = getSegmentAtPointer();
   playBrSpinSound();
+  spinSkipContext = {
+    type: "target",
+    endRotation,
+    entry: selected.entry,
+  };
+  showSkipSpinButton();
 
   function animateSpin(currentTime) {
     const elapsed = currentTime - startTime;
@@ -2533,11 +2655,7 @@ function spinWheelToEntry(selected) {
       return;
     }
 
-    stopBrSpinSound();
-    isSpinning = false;
-    previousSegmentIndex = null;
-    spinAnimationFrame = null;
-    handleSpinComplete(selected.entry);
+    finishSpinAnimation(selected.entry, endRotation);
   }
 
   spinAnimationFrame = requestAnimationFrame(animateSpin);
@@ -2552,6 +2670,8 @@ function spinWheelWithMomentum(initialVelocity) {
   isSpinning = true;
   previousSegmentIndex = getSegmentAtPointer();
   playBrSpinSound();
+  spinSkipContext = { type: "momentum" };
+  showSkipSpinButton();
 
   function animateMomentum(currentTime) {
     const deltaTime = currentTime - lastTime;
@@ -2572,14 +2692,15 @@ function spinWheelWithMomentum(initialVelocity) {
       return;
     }
 
-    stopBrSpinSound();
-    isSpinning = false;
-    previousSegmentIndex = null;
-    spinAnimationFrame = null;
-
     const entry = getEntryAtPointer();
 
     if (!entry) {
+      cancelSpinAnimation();
+      stopBrSpinSound();
+      isSpinning = false;
+      previousSegmentIndex = null;
+      spinSkipContext = null;
+      hideSkipSpinButton();
       unlockSelector();
       return;
     }
@@ -2588,23 +2709,23 @@ function spinWheelWithMomentum(initialVelocity) {
       index: getSegmentAtPointer(),
       entry,
     };
-    handleSpinComplete(entry);
+    finishSpinAnimation(entry);
   }
 
   spinAnimationFrame = requestAnimationFrame(animateMomentum);
 }
 
 function handleSpinComplete(entry) {
-  if (currentStage === STAGE.UNIQUE) {
-    if (isClassicMode) {
-      selectedSegmentKeys = [getSegmentKey(entry)];
-      markWheelCacheDirty();
-      drawWheel();
-      showFinalResult(entry);
-      return;
-    }
-
+  if (isEliminationStage()) {
     showEliminatedResult(entry);
+    return;
+  }
+
+  if (currentStage === STAGE.UNIQUE) {
+    selectedSegmentKeys = [getSegmentKey(entry)];
+    markWheelCacheDirty();
+    drawWheel();
+    showFinalResult(entry);
     return;
   }
 
@@ -2713,6 +2834,33 @@ function showFinalResult(entry) {
   renderSelectionHistory();
 }
 
+function renderEliminationModalContent(entry, roundNumber, totalRounds, remainingCount) {
+  modalText.replaceChildren();
+
+  const roundEl = document.createElement("div");
+  roundEl.className = "elimination-round";
+  roundEl.textContent = t("modal.eliminationRound", {
+    current: roundNumber,
+    total: totalRounds,
+  });
+
+  const nameEl = document.createElement("div");
+  nameEl.className = "elimination-name";
+  nameEl.textContent = getSegmentLabel(entry);
+
+  const eliminatedEl = document.createElement("div");
+  eliminatedEl.className = "eliminated-text";
+  eliminatedEl.textContent = t("modal.eliminated");
+
+  const remainingEl = document.createElement("div");
+  remainingEl.className = "elimination-remaining";
+  remainingEl.textContent = t("modal.eliminationRemaining", {
+    count: remainingCount,
+  });
+
+  modalText.append(roundEl, nameEl, eliminatedEl, remainingEl);
+}
+
 function showModal(
   message,
   portraitSrc,
@@ -2721,13 +2869,21 @@ function showModal(
   linkLabel = t("modal.viewNinja"),
   classPortraitSrc = null,
   portraitFallbackSrc = null,
-  classPortraitFallbackSrc = null
+  classPortraitFallbackSrc = null,
+  portraitAlt = null
 ) {
   bloodSplatter.classList.remove("show");
-  const altText = typeof message === "string" ? message : getSegmentLabel(message);
+  const altText =
+    portraitAlt ||
+    (typeof message === "string" ? message.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : getSegmentLabel(message));
   const showDualPortrait = isFinal && classPortraitSrc;
+  const isEliminationPopup = message === null && !isFinal;
 
   modalPortrait.onerror = () => {
+    if (isSacanagemModalActive) {
+      return;
+    }
+
     modalPortrait.onerror = null;
     modalPortrait.src =
       portraitFallbackSrc || PLACEHOLDER_ICON;
@@ -2745,6 +2901,10 @@ function showModal(
     };
 
     const revealClassPortrait = () => {
+      if (isSacanagemModalActive || isEliminationPopup) {
+        return false;
+      }
+
       if (!modalClassPortrait.complete || modalClassPortrait.naturalWidth === 0) {
         return false;
       }
@@ -2757,29 +2917,44 @@ function showModal(
     };
 
     modalClassPortrait.alt = altText;
-    hideClassPortrait();
 
-    if (showDualPortrait) {
-      modalClassPortrait.onload = () => {
-        revealClassPortrait();
-      };
-      modalClassPortrait.onerror = () => {
-        if (classPortraitFallbackSrc && modalClassPortrait.src !== classPortraitFallbackSrc) {
-          modalClassPortrait.src = classPortraitFallbackSrc;
-          return;
-        }
-        hideClassPortrait();
-      };
+    if (isEliminationPopup) {
+      hideClassPortrait();
       modalClassPortrait.src = "";
-      modalClassPortrait.src = classPortraitSrc;
-      revealClassPortrait();
     } else {
-      modalClassPortrait.src = "";
+      hideClassPortrait();
+
+      if (showDualPortrait) {
+        modalClassPortrait.onload = () => {
+          if (isSacanagemModalActive || isEliminationPopup) {
+            return;
+          }
+
+          revealClassPortrait();
+        };
+        modalClassPortrait.onerror = () => {
+          if (isSacanagemModalActive || isEliminationPopup) {
+            return;
+          }
+
+          if (classPortraitFallbackSrc && modalClassPortrait.src !== classPortraitFallbackSrc) {
+            modalClassPortrait.src = classPortraitFallbackSrc;
+            return;
+          }
+          hideClassPortrait();
+        };
+        modalClassPortrait.src = "";
+        modalClassPortrait.src = classPortraitSrc;
+        revealClassPortrait();
+      } else {
+        modalClassPortrait.src = "";
+      }
     }
   }
 
   modalContent.classList.toggle("is-final-popup", isFinal);
   modalContent.classList.remove("is-sacanagem-popup");
+  modalContent.classList.toggle("is-elimination-popup", message === null && !isFinal);
   isSacanagemModalActive = false;
   modalOk.classList.remove("hidden");
   modalSacanagemActions?.classList.add("hidden");
@@ -2794,16 +2969,18 @@ function showModal(
     ninjaLinkLabel.textContent = linkLabel;
   }
 
-  if (!isFinal) {
-    modalText.innerHTML = message;
-  } else {
-    modalText.textContent = message;
+  if (message !== null) {
+    if (!isFinal) {
+      modalText.innerHTML = message;
+    } else {
+      modalText.textContent = message;
+    }
   }
 
   document.body.classList.add("popup-active");
   modalOverlay.classList.remove("hidden");
 
-  if (!isFinal) {
+  if (message === null && !isFinal) {
     playEliminationEffects();
   }
 }
@@ -2843,34 +3020,44 @@ function playEliminationEffects() {
 function hideModal() {
   modalOverlay.classList.add("hidden");
   document.body.classList.remove("popup-active");
-  modalContent.classList.remove("is-sacanagem-popup");
+  modalContent.classList.remove("is-sacanagem-popup", "is-elimination-popup");
   isSacanagemModalActive = false;
   modalOk.classList.remove("hidden");
   modalSacanagemActions?.classList.add("hidden");
   renderModalWeaponDetails(null);
 }
 
-function showSacanagemModal() {
-  bloodSplatter.classList.remove("show");
+function clearFinalModalPresentation() {
+  if (modalClassPortrait) {
+    modalClassPortrait.onload = null;
+    modalClassPortrait.onerror = null;
+    modalClassPortrait.src = "";
+    modalClassPortrait.classList.add("hidden");
+  }
+
+  modalPortrait.onload = null;
   modalPortrait.onerror = null;
+  modalReminder?.classList.add("hidden");
+  ninjaLink?.classList.add("hidden");
+  renderModalWeaponDetails(null);
+}
+
+function showSacanagemModal() {
+  isSacanagemModalActive = true;
+  bloodSplatter.classList.remove("show");
+  clearFinalModalPresentation();
+
   modalPortrait.src = SACANAGEM_IMAGE;
   modalPortrait.alt = t("modal.sacanagem");
   modalPortrait.className = "popup-portrait sacanagem-image";
 
-  if (modalClassPortrait) {
-    modalClassPortrait.classList.add("hidden");
-  }
-
   modalContent.classList.remove("is-final-popup", "is-dual-portrait");
   modalContent.classList.add("is-sacanagem-popup");
-  modalReminder.classList.add("hidden");
-  ninjaLink.classList.add("hidden");
   modalOk.classList.add("hidden");
   modalSacanagemActions?.classList.remove("hidden");
-  renderModalWeaponDetails(null);
+  modalText.replaceChildren();
   modalText.textContent = t("modal.sacanagem");
-  isSacanagemModalActive = true;
-  playHowlSound();
+  playSacanagemSound();
 
   document.body.classList.add("popup-active");
   modalOverlay.classList.remove("hidden");
@@ -2882,15 +3069,63 @@ function handleSacanagemSorry() {
 }
 
 function showEliminatedResult(entry) {
+  if (eliminationRoundNumber === 0) {
+    eliminationTotalCount = Math.max(selectedSegmentKeys.length - 1, 1);
+  }
+
+  eliminationRoundNumber += 1;
+  const remainingCount = Math.max(selectedSegmentKeys.length - 1, 0);
+
+  renderEliminationModalContent(
+    entry,
+    eliminationRoundNumber,
+    eliminationTotalCount,
+    remainingCount
+  );
+
   showModal(
-    `${getSegmentLabel(entry)}<div class="eliminated-text">${t("modal.eliminated")}</div>`,
-    getEntryImage(entry),
+    null,
+    entry.icon || getEntryImage(entry),
     false,
     null,
     t("modal.viewNinja"),
     null,
-    entry.icon || null
+    null,
+    null,
+    getSegmentLabel(entry)
   );
+}
+
+function handleEliminationWinner(entry) {
+  if (currentStage === STAGE.UNIQUE) {
+    selectedSegmentKeys = [getSegmentKey(entry)];
+    markWheelCacheDirty();
+    drawWheel();
+    showFinalResult(entry);
+    return;
+  }
+
+  if (currentStage === STAGE.CHARACTER) {
+    playPhaseAdvanceSound();
+    enterAscendancyStage(entry.baseClass);
+    return;
+  }
+
+  if (currentStage === STAGE.ASCENDANCY) {
+    if (isFullFlow()) {
+      playPhaseAdvanceSound();
+      enterWeaponClassStageFromAscendancy(entry);
+      return;
+    }
+
+    showStagePickResult(entry);
+    return;
+  }
+
+  if (currentStage === STAGE.WEAPON_CLASS) {
+    playPhaseAdvanceSound();
+    enterUniqueStage(entry.weaponClass);
+  }
 }
 
 function handleModalOkClick() {
@@ -2903,9 +3138,18 @@ function handleModalOkClick() {
   if (isFinished) {
     hideModal();
 
+    const restoredSelection = restorePreFinishSelection();
+    if (restoredSelection) {
+      markWheelCacheDirty();
+      drawWheel();
+      updateSelectorToggleText();
+    }
+
     if (!isFullFlow()) {
       isFinished = false;
       unlockSelector();
+      renderSelector();
+    } else if (restoredSelection) {
       renderSelector();
     }
 
@@ -2927,7 +3171,7 @@ function handleModalOkClick() {
     drawWheel();
 
     if (selectedSegmentKeys.length === 1) {
-      showFinalResult(getActiveEntries()[0]);
+      handleEliminationWinner(getActiveEntries()[0]);
     }
   }
 }
@@ -2953,7 +3197,7 @@ function handleWheelClick() {
   if (!canInteractWithWheel()) {
     const activeEntries = getActiveEntries();
 
-    if (isRouteSelected() && !isSpinning && !isFinished && activeEntries.length === 1) {
+    if (isRouteSelected() && !isSpinning && activeEntries.length === 1) {
       showSacanagemModal();
     }
 
@@ -3086,12 +3330,14 @@ function handleModeToggleClick() {
     return;
   }
 
-  if (currentStage !== STAGE.UNIQUE || isSpinning || isSelectorLocked) {
+  if (!supportsEliminationStage() || isSpinning || isSelectorLocked) {
     return;
   }
 
   playButtonSound("modeToggle");
   isClassicMode = !isClassicMode;
+  eliminationRoundNumber = 0;
+  eliminationTotalCount = 0;
   updateModeToggleVisuals();
 }
 
@@ -3141,6 +3387,7 @@ function bindEvents() {
     });
   });
   soundToggleButton?.addEventListener("click", toggleSoundMuted);
+  skipSpinButton?.addEventListener("click", skipSpinAnimation);
   window.addEventListener("popstate", () => {
     if (isSpinning) {
       return;

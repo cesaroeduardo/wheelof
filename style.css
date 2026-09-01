@@ -569,30 +569,77 @@ canvas.is-dragging {
   margin-top: var(--space-sm);
 }
 
-.popup-content:has(.eliminated-text) {
-  min-width: min(560px, 92vw);
-  max-width: min(720px, 92vw);
-  padding: clamp(26px, 3vw, 40px) clamp(38px, 4vw, 54px);
+.is-elimination-popup {
+  min-width: min(380px, 92vw);
+  max-width: min(460px, 92vw);
+  padding: clamp(24px, 3vw, 36px) clamp(28px, 4vw, 40px);
+  gap: clamp(10px, 1.8vh, 18px);
+  align-items: center;
+}
+
+.is-elimination-popup .popup-title {
+  order: 2;
+  width: 100%;
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.25;
+}
+
+.is-elimination-popup .popup-portrait-wrapper {
+  order: 1;
+  position: relative;
+  display: flex;
   justify-content: center;
+  align-items: center;
+  width: 280px;
+  height: 112px;
+  max-width: min(280px, 88vw);
+  margin-inline: auto;
+  flex-shrink: 0;
   overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(255, 236, 190, 0.25));
 }
 
-.popup-content:has(.eliminated-text) .popup-title {
-  margin: 0 0 clamp(16px, 2vh, 24px);
-  font-size: clamp(1.5rem, 3vw, 2.4rem);
+.is-elimination-popup #modalClassPortrait {
+  display: none !important;
 }
 
-.popup-content:has(.eliminated-text) .eliminated-text {
-  margin-top: 8px;
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
+.is-elimination-popup .popup-portrait-wrapper #modalPortrait {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 68%;
+  max-height: 78%;
+  margin: 0;
+  object-fit: contain;
+  object-position: center center;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.popup-content:has(.eliminated-text) .popup-portrait-wrapper {
-  margin: 0 0 clamp(16px, 2vh, 22px);
+.is-elimination-popup .popup-portrait-frame {
+  display: block;
+  position: absolute;
+  inset: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  pointer-events: none;
+  z-index: 1;
+  object-fit: fill;
 }
 
-.popup-content:has(.eliminated-text) .popup-actions {
-  margin-top: 0;
+.is-elimination-popup .blood-splatter {
+  width: clamp(56px, 12vw, 80px);
+  z-index: 2;
+}
+
+.is-elimination-popup .popup-actions {
+  order: 3;
+  width: 100%;
+  margin-top: clamp(10px, 1.8vh, 18px);
 }
 
 .popup-button:hover {
@@ -702,6 +749,19 @@ canvas.is-dragging {
   z-index: 1;
 }
 
+.popup-window:has(.is-sacanagem-popup) {
+  max-width: min(640px, 92vw);
+}
+
+.is-sacanagem-popup .popup-reminder,
+.is-sacanagem-popup .unique-weapon-details,
+.is-sacanagem-popup #modalClassPortrait,
+.is-sacanagem-popup #ninjaLink,
+.is-sacanagem-popup #modalOk,
+.is-sacanagem-popup .blood-splatter {
+  display: none !important;
+}
+
 .is-sacanagem-popup {
   align-items: center;
   justify-content: center;
@@ -755,9 +815,34 @@ canvas.is-dragging {
   display: none;
 }
 
+.elimination-round {
+  margin-bottom: 10px;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  color: rgba(255, 220, 180, 0.85);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.elimination-name {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  color: #f5e199;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.elimination-remaining {
+  margin-top: 14px;
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
 .eliminated-text {
-  margin-top: 12px;
-  font-size: 2.2rem;
+  margin-top: 8px;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
   color: #a11c1c;
   font-weight: bold;
   letter-spacing: 0.08em;
@@ -2049,6 +2134,36 @@ body.loading .selection-history-panel {
   position: relative;
   top: auto;
   z-index: 1;
+}
+
+.skip-spin-button {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(80%, 240px);
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  color: #f5e199;
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(25, 9, 0, 0.85);
+  background: url("images/goldbutton.png") center/100% 100% no-repeat;
+  border: 0;
+  cursor: pointer;
+  transition: filter 140ms ease, transform 140ms ease, opacity 140ms ease;
+  z-index: 2;
+}
+
+.skip-spin-button:hover {
+  filter: brightness(1.15);
+}
+
+.skip-spin-button:active {
+  transform: translateY(2px);
+}
+
+.skip-spin-button.hidden {
+  display: none;
 }
 
 .wheel-game.is-loading-segments .wheel-container {
