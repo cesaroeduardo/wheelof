@@ -1,0 +1,151 @@
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const rootDir = join(__dirname, "..");
+const outputPath = join(rootDir, "data", "unique-weapons.json");
+
+const POE2_API = "https://poe.ninja/poe2/api";
+const DEFAULT_LEAGUE = process.argv[2] || "Runes of Aldur";
+
+function slugify(value) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function buildNinjaUrl(league, detailsId) {
+  const encodedLeague = encodeURIComponent(league);
+  return `https://poe.ninja/poe2/economy/${encodedLeague}/item/${detailsId}`;
+}
+
+function cleanModText(text) {
+  if (!text) {
+    return "";
+  }
+
+  return text
+    .replace(/\[([^|\]]+)\|([^\]]+)\]/g, "$2")
+    .replace(/\[([^\]]+)\]/g, "$1")
+    .replace(/\r\n/g, "\n")
+    .trim();
+}
+
+function extractModifiers(modifiers = []) {
+  return modifiers
+    .filter((modifier) => modifier?.text && !modifier.optional)
+    .map((modifier) => cleanModText(modifier.text));
+}
+
+async function fetchJson(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+async function resolveLeague() {
+  const leagues = await fetchJson(`${POE2_API}/economy/leagues`);
+  const match = leagues.find((entry) => entry.id === DEFAULT_LEAGUE || entry.name === DEFAULT_LEAGUE);
+
+  if (!match) {
+    const fallback = leagues.find((entry) => !entry.id.startsWith("HC")) || leagues[0];
+    console.warn(`League "${DEFAULT_LEAGUE}" not found. Using "${fallback.name}".`);
+    return fallback.name;
+  }
+
+  return match.name;
+}
+
+function dedupeWeapons(lines, league) {
+  const seen = new Set();
+  const weapons = [];
+
+  for (const line of lines) {
+    const key = line.name.trim().toLowerCase();
+
+    if (seen.has(key)) {
+      continue;
+    }
+
+    seen.add(key);
+
+    weapons.push({
+      name: line.name,
+      baseType: line.baseType,
+      icon: line.icon,
+      detailsId: line.detailsId,
+      category: line.category,
+      ninjaUrl: buildNinjaUrl(league, line.detailsId),
+      flavourText: cleanModText(line.flavourText),
+      implicitMods: extractModifiers(line.implicitModifiers),
+      explicitMods: extractModifiers(line.explicitModifiers),
+      requirements: extractModifiers(line.requirementModifiers),
+    });
+  }
+
+  return weapons;
+}
+
+function cleanClassName(category) {
+  return (category || "Other").replace(/^\[|\]$/g, "").trim() || "Other";
+}
+
+function groupByWeaponClass(weapons) {
+  const groups = new Map();
+
+  for (const weapon of weapons) {
+    const className = cleanClassName(weapon.category);
+    weapon.category = className;
+
+    if (!groups.has(className)) {
+      groups.set(className, []);
+    }
+
+    groups.get(className).push(weapon);
+  }
+
+  return [...groups.entries()]
+    .map(([name, classWeapons]) => ({
+      id: slugify(name),
+      name,
+      weapons: classWeapons.sort((left, right) => left.name.localeCompare(right.name)),
+    }))
+    .sort((left, right) => left.name.localeCompare(right.name));
+}
+
+async function main() {
+  const league = await resolveLeague();
+  const encodedLeague = encodeURIComponent(league);
+  const overviewUrl = `${POE2_API}/economy/stash/current/item/overview?league=${encodedLeague}&type=UniqueWeapons`;
+  const overview = await fetchJson(overviewUrl);
+  const weapons = dedupeWeapons(overview.lines || [], league);
+  const weaponClasses = groupByWeaponClass(weapons);
+
+  if (weaponClasses.length === 0) {
+    throw new Error(`No unique weapons returned for league "${league}".`);
+  }
+
+  const payload = {
+    league,
+    fetchedAt: new Date().toISOString(),
+    weaponClasses,
+  };
+
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+
+  const totalWeapons = weaponClasses.reduce((sum, group) => sum + group.weapons.length, 0);
+
+  console.log(`Saved ${totalWeapons} unique weapons across ${weaponClasses.length} classes to ${outputPath}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

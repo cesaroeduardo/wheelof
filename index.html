@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Path of Exile 2 Build Wheel</title>
+    <base id="siteBase" href="./" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="images/poe2-logo.png" />
+  </head>
+  <body class="loading">
+    <div id="loader">
+      <div class="loader-wheel"></div>
+    </div>
+
+    <div class="app is-route-picker">
+      <header class="app-header">
+        <div class="header-brand">
+          <img
+            src="images/poe2-logo.png"
+            alt="Path of Exile 2"
+            class="poe2-logo game-logo-primary"
+            data-i18n-alt="logoAlt"
+          />
+        </div>
+
+        <div class="language-switcher" role="group" aria-label="Language">
+          <button
+            type="button"
+            class="lang-flag is-active"
+            data-locale="en-US"
+            aria-label="English"
+            aria-pressed="true"
+            title="English"
+          >
+            <img
+              src="images/flags/en-us.png"
+              alt=""
+              class="lang-flag-icon"
+              width="32"
+              height="32"
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            type="button"
+            class="lang-flag"
+            data-locale="pt-BR"
+            aria-label="Português (Brasil)"
+            aria-pressed="false"
+            title="Português (Brasil)"
+          >
+            <img
+              src="images/flags/pt-br.png"
+              alt=""
+              class="lang-flag-icon"
+              width="32"
+              height="32"
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            type="button"
+            class="lang-flag"
+            data-locale="fr-FR"
+            aria-label="Français"
+            aria-pressed="false"
+            title="Français"
+          >
+            <img
+              src="images/flags/fr-fr.png"
+              alt=""
+              class="lang-flag-icon"
+              width="32"
+              height="32"
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            type="button"
+            class="lang-flag"
+            data-locale="es-ES"
+            aria-label="Español"
+            aria-pressed="false"
+            title="Español"
+          >
+            <img
+              src="images/flags/es-es.png"
+              alt=""
+              class="lang-flag-icon"
+              width="32"
+              height="32"
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            type="button"
+            class="lang-flag"
+            data-locale="ja-JP"
+            aria-label="日本語"
+            aria-pressed="false"
+            title="日本語"
+          >
+            <img
+              src="images/flags/ja-jp.png"
+              alt=""
+              class="lang-flag-icon"
+              width="32"
+              height="32"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="wheel-area">
+          <div id="routePicker" class="route-picker">
+            <h2 class="route-picker-title" data-i18n="routePicker.title"></h2>
+            <p class="route-picker-subtitle" data-i18n="routePicker.subtitle"></p>
+
+            <div class="route-picker-options">
+              <button id="routeFullButton" class="route-picker-card route-picker-card--featured" type="button">
+                <span class="route-picker-card-title" data-i18n="route.full.title"></span>
+                <span class="route-picker-card-hint" data-i18n="route.full.hint"></span>
+              </button>
+
+              <button id="routeCharacterOnlyButton" class="route-picker-card" type="button">
+                <span class="route-picker-card-title" data-i18n="route.character.title"></span>
+                <span class="route-picker-card-hint" data-i18n="route.character.hint"></span>
+              </button>
+
+              <button id="routeWeaponButton" class="route-picker-card" type="button">
+                <span class="route-picker-card-title" data-i18n="route.weapon.title"></span>
+                <span class="route-picker-card-hint" data-i18n="route.weapon.hint"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="wheelHeading" class="wheel-heading is-hidden">
+            <h1 id="gameHeading" data-i18n="gameHeading"></h1>
+            <p id="stageIndicator" class="stage-indicator"></p>
+            <p id="leagueLabel" class="league-label"></p>
+          </div>
+
+          <div id="wheelGame" class="wheel-game is-hidden">
+            <div class="wheel-container">
+              <img src="images/ring.png" alt="" class="wheel-ring" aria-hidden="true" />
+              <canvas id="classWheel" width="1200" height="1200" data-i18n-aria="wheelAriaLabel"></canvas>
+              <img src="images/arrow.png" alt="" class="wheel-pointer" aria-hidden="true" />
+            </div>
+          </div>
+        </section>
+
+        <aside id="classSelectorPanel" class="class-selector-panel is-hidden" data-i18n-aria="selector.ariaLabel">
+          <div class="class-selector-content">
+            <h2 id="selectorTitle" class="selector-title"></h2>
+            <p id="skipHint" class="skip-hint"></p>
+            <div id="classSelectorList" class="class-selector-list"></div>
+            <button id="classSelectorToggle" class="class-selector-toggle hidden" type="button"></button>
+          </div>
+        </aside>
+
+        <aside
+          id="selectionHistoryPanel"
+          class="selection-history-panel class-selector-panel is-hidden"
+          data-i18n-aria="selectionHistory.ariaLabel"
+        >
+          <div class="class-selector-content">
+            <h2 id="selectionHistoryTitle" class="selector-title" data-i18n="selectionHistory.title"></h2>
+            <div id="selectionHistoryList" class="selection-history-list panel-scroll"></div>
+            <button
+              id="selectionHistoryBack"
+              class="class-selector-toggle selection-history-back-btn hidden"
+              type="button"
+              data-i18n="selectionHistory.back"
+            ></button>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-left footer-credits">
+          <p class="footer-credit">
+            <span data-i18n="footer.madeWithHeart">Feito com ♥ por</span>
+            <a
+              href="https://x.com/reidophotoshops"
+              target="_blank"
+              rel="noopener noreferrer"
+            >@reidophotoshops</a>
+          </p>
+          <p class="footer-credit footer-credit-fork">
+            <span data-i18n="footer.basedOnProject">Baseado 100% no projeto</span>
+            <a
+              href="https://jazzarus.github.io/game-wheel/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >game-wheel</a>
+          </p>
+        </div>
+
+        <div id="modeControls" class="mode-toggle hidden">
+          <span class="mode-label tooltip" data-mode="classic">
+            <span data-i18n="mode.classic"></span>
+            <span class="tooltip-box" data-i18n="mode.classicTooltip"></span>
+          </span>
+          <button
+            id="modeToggleSwitch"
+            class="mode-toggle-switch"
+            type="button"
+            data-i18n-aria="mode.switchAria"
+          >
+            <img id="modeToggleImage" src="images/classic.png" alt="" />
+          </button>
+          <span class="mode-label tooltip" data-mode="elimination">
+            <span data-i18n="mode.elimination"></span>
+            <span class="tooltip-box" data-i18n="mode.eliminationTooltip"></span>
+          </span>
+        </div>
+
+        <button id="restartButton" class="restart-button" type="button" data-i18n="footer.restart"></button>
+      </footer>
+    </div>
+
+    <div id="modalOverlay" class="popup hidden">
+      <div class="popup-window">
+        <div id="modalContent" class="popup-content">
+          <div id="modalText" class="popup-title"></div>
+          <div id="modalWeaponDetails" class="unique-weapon-details hidden"></div>
+          <div class="popup-portrait-wrapper">
+            <img id="modalClassPortrait" class="popup-portrait final-popup-image hidden" src="" alt="" />
+            <img id="modalPortrait" class="popup-portrait" src="" alt="" />
+            <img src="images/frame.png" alt="" class="popup-portrait-frame" aria-hidden="true" />
+            <img id="bloodSplatter" src="images/blood.png" class="blood-splatter" alt="" />
+          </div>
+          <p id="modalReminder" class="popup-reminder hidden" data-i18n="modal.reminder"></p>
+          <div class="popup-actions">
+            <button id="modalOk" class="popup-button" type="button">
+              <img src="images/ok.png" alt="" class="popup-button-bg" aria-hidden="true" />
+              <span data-i18n="modal.ok"></span>
+            </button>
+
+            <div id="modalSacanagemActions" class="popup-sacanagem-actions hidden">
+              <button id="modalSacanagemSorry" class="popup-button" type="button">
+                <img src="images/ok.png" alt="" class="popup-button-bg" aria-hidden="true" />
+                <span data-i18n="modal.sorry"></span>
+              </button>
+            </div>
+
+            <a
+              id="ninjaLink"
+              class="popup-button hidden tooltip"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="images/ok.png" alt="" class="popup-button-bg" aria-hidden="true" />
+              <span id="ninjaLinkLabel" data-i18n="modal.viewNinja"></span>
+              <span class="tooltip-box" data-i18n="modal.ninjaTooltip"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

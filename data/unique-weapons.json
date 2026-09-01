@@ -1,0 +1,2110 @@
+{
+  "league": "Runes of Aldur",
+  "fetchedAt": "2026-09-01T14:37:47.442Z",
+  "weaponClasses": [
+    {
+      "id": "bow",
+      "name": "Bow",
+      "weapons": [
+        {
+          "name": "Death's Harp",
+          "baseType": "Runeforged Dualstring Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRGVhdGhzSGFycCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2205f4c8b2/DeathsHarp.png",
+          "detailsId": "deaths-harp-runeforged-dualstring-bow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/deaths-harp-runeforged-dualstring-bow",
+          "flavourText": "The mournful music of the strings,\nThe creaking arch, the arrow sings.\nA choking cry, a rattled breath,\nThe Reaper's Song, the Harp of Death.",
+          "implicitMods": [
+            "+50% Surpassing chance to fire an additional Arrow"
+          ],
+          "explicitMods": [
+            "+(20-25)% to Critical Damage Bonus",
+            "Gain (20-30) Life per enemy killed",
+            "Gain (12-18) Mana per enemy killed",
+            "+(250-330)% Surpassing chance to fire an additional Arrow"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Dex: 97"
+          ]
+        },
+        {
+          "name": "Doomfletch",
+          "baseType": "Runeforged Composite Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRG9vbWZsZXRjaCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f284498c5/Doomfletch.png",
+          "detailsId": "doomfletch-runeforged-composite-bow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/doomfletch-runeforged-composite-bow",
+          "flavourText": "\"Toasted or frozen\nOr twitching in the light\nI'm not fussy\nAnd neither is Death.\"\n- Koralus Doomfletch",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (5-7) to (10-12) Physical Damage",
+            "+10 to Dexterity",
+            "(30-50)% increased Mana Regeneration Rate",
+            "Attacks with this Weapon gain 100% of Physical damage as Extra damage of each Element"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Dex: 97"
+          ]
+        },
+        {
+          "name": "Fairgraves' Curse",
+          "baseType": "Artillery Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRGVhbGVyc0hhbmQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cfe4041e8c/DealersHand.png",
+          "detailsId": "fairgraves-curse-artillery-bow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/fairgraves-curse-artillery-bow",
+          "flavourText": "The power of the Allflame rends\nsouls just as easily as flesh.",
+          "implicitMods": [
+            "50% reduced Projectile Range"
+          ],
+          "explicitMods": [
+            "Adds (76-98) to (126-193) Fire Damage",
+            "(30-50)% increased Flammability Magnitude",
+            "(10-20)% increased Ignite Magnitude",
+            "30% reduced Life Recovery rate",
+            "-30 Physical Damage taken from Hits",
+            "Attack Hits inflict Spectral Fire for 8 seconds"
+          ],
+          "requirements": [
+            "Level: (45-84)",
+            "Dex: 80"
+          ]
+        },
+        {
+          "name": "Lioneye's Glare",
+          "baseType": "Heavy Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvTGlvbmV5ZXNHbGFyZSIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4c11ee6f9c/LioneyesGlare.png",
+          "detailsId": "lioneyes-glare-heavy-bow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/lioneyes-glare-heavy-bow",
+          "flavourText": "\"Kinslayer, you dishonour your own traditions to turn the tide of battle! \nLet us see which is stronger... Karui savagery or the might of the Empire!\"\n- General Marceus Lioneye",
+          "implicitMods": [],
+          "explicitMods": [
+            "(150-239)% increased Physical Damage",
+            "+(300-500) to Accuracy Rating",
+            "10% increased Attack Speed",
+            "+(20-30) to Dexterity",
+            "+2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently",
+            "-1 metre to Dodge Roll distance if you've Dodge Rolled Recently",
+            "Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Dex: 114"
+          ]
+        },
+        {
+          "name": "Periphery",
+          "baseType": "Heartwood Shortbow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRmx1dHRlcm1vdGgiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/65765c2e9d/Fluttermoth.png",
+          "detailsId": "periphery-heartwood-shortbow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/periphery-heartwood-shortbow",
+          "flavourText": "As the Maji approached the edge of Nothingness, she strung \nfragments of the Wildwood's carcass together. When she \nnocked her arrow, she pulled upon the elements of life itself.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (48-59) to (75-97) Fire Damage",
+            "Adds (35-53) to (65-80) Cold Damage",
+            "Adds (1-8) to (123-152) Lightning Damage",
+            "(8-14)% increased Attack Speed",
+            "Elemental Damage from Hits Contributes to Flammability, Ignite, and Chill Magnitudes, Freeze Buildup, and Shock Chance"
+          ],
+          "requirements": [
+            "Level: (67-90)",
+            "Dex: 134"
+          ]
+        },
+        {
+          "name": "Slivertongue",
+          "baseType": "Runeforged Zealot Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvU2xpdmVydG9uZ3VlIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d3e0a63593/Slivertongue.png",
+          "detailsId": "slivertongue-runeforged-zealot-bow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/slivertongue-runeforged-zealot-bow",
+          "flavourText": "A hundred blind heads, each seeking the taste of prey on the air.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (40-48) to (65-72) Physical Damage",
+            "+(4-6)% to Critical Hit Chance",
+            "Leeches (5-8)% of Physical Damage as Life",
+            "Leeches (4-7)% of Physical Damage as Mana",
+            "Arrows Fork",
+            "Arrows Pierce all targets after Forking"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Dex: 97"
+          ]
+        },
+        {
+          "name": "Splinterheart",
+          "baseType": "Runeforged Recurve Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvU3BsaW50ZXJoZWFydCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b52c3b7e08/Splinterheart.png",
+          "detailsId": "splinterheart-runeforged-recurve-bow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/splinterheart-runeforged-recurve-bow",
+          "flavourText": "The forests of the Vastiri held many secrets\nmystical and dark. Men learned not to wander,\nlest they return with a strange new purpose.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(120-160)% increased Physical Damage",
+            "+(50-70) to Accuracy Rating",
+            "(20-30)% increased Projectile Speed",
+            "Projectiles Split towards +2 targets"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Dex: 72"
+          ]
+        },
+        {
+          "name": "Voltaxic Rift",
+          "baseType": "Fanatic Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvVm9sdGF4aWNSaWZ0IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dc059ee11a/VoltaxicRift.png",
+          "detailsId": "voltaxic-rift-fanatic-bow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/voltaxic-rift-fanatic-bow",
+          "flavourText": "The eldritch storm descended upon us, and bruised lightning\nrained down. Metal withered and flesh melted before its\narcane power. There was no escape, no shelter. Only despair.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds 1 to (300-500) Lightning Damage",
+            "(10-15)% increased Attack Speed",
+            "100% of Lightning Damage Converted to Chaos Damage",
+            "Chaos Damage from Hits also Contributes to Shock Chance"
+          ],
+          "requirements": [
+            "Level: 79",
+            "Dex: (130-163)"
+          ]
+        },
+        {
+          "name": "Widowhail",
+          "baseType": "Runeforged Crude Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvV2lkb3doYWlsIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2003f478c3/Widowhail.png",
+          "detailsId": "widowhail-runeforged-crude-bow",
+          "category": "Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/widowhail-runeforged-crude-bow",
+          "flavourText": "\"I loosed a volley of arrows into the heart of the man\nwho slew my beloved. There was no satisfaction, no\nhealing, no revenge. There was only... emptiness.\"",
+          "implicitMods": [],
+          "explicitMods": [
+            "(150-250)% increased bonuses gained from Equipped Quiver"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Dex: 97"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossbow",
+      "name": "Crossbow",
+      "weapons": [
+        {
+          "name": "Double Vision",
+          "baseType": "Runeforged Dyad Crossbow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9Eb3VibGVWaXNpb24iLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7522fc1dfa/DoubleVision.png",
+          "detailsId": "double-vision-runeforged-dyad-crossbow",
+          "category": "Crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/double-vision-runeforged-dyad-crossbow",
+          "flavourText": "For those without a home in the Vastiri, the\nhot day is harsh, but the chill night is far worse.",
+          "implicitMods": [
+            "Loads an additional bolt"
+          ],
+          "explicitMods": [
+            "Adds (14-21) to (25-37) Physical Damage",
+            "+5% to Critical Hit Chance",
+            "(15-25)% increased Reload Speed",
+            "When you reload, triggers Gemini Surge to alternately\ngain (2-6) Cold Surges or (2-6) Fire Surges"
+          ],
+          "requirements": [
+            "Level: (40-84)",
+            "Str: 40",
+            "Dex: 40"
+          ]
+        },
+        {
+          "name": "Mist Whisper",
+          "baseType": "Runeforged Makeshift Crossbow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9NaXN0V2hpc3BlciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/bc16946b14/MistWhisper.png",
+          "detailsId": "mist-whisper-runeforged-makeshift-crossbow",
+          "category": "Crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/mist-whisper-runeforged-makeshift-crossbow",
+          "flavourText": "Sibilant promises surrounded them in the night.\nAll the travelers had to give him was their devotion...",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (8-10) to (13-15) Cold Damage",
+            "Gain 5 Mana per enemy killed",
+            "(30-50)% increased Freeze Buildup",
+            "30% increased Chill Duration on Enemies",
+            "Attacks Chain 2 additional times"
+          ],
+          "requirements": [
+            "Level: 38",
+            "Str: 39",
+            "Dex: 39"
+          ]
+        },
+        {
+          "name": "Rampart Raptor",
+          "baseType": "Runemastered Tense Crossbow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9SYW1wYXJ0UmFwdG9yIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72f2d2f130/RampartRaptor.png",
+          "detailsId": "rampart-raptor-runemastered-tense-crossbow",
+          "category": "Crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/rampart-raptor-runemastered-tense-crossbow",
+          "flavourText": "\"His approach to the gate was met with sounding trumpets\nand an unfurling of banners. He never saw it coming.\"\n- anonymous Brotherhood of Silence report",
+          "implicitMods": [
+            "(20-30)% increased Bolt Speed"
+          ],
+          "explicitMods": [
+            "(40-60)% increased Physical Damage",
+            "(30-40)% increased Attack Speed",
+            "30% reduced Reload Speed",
+            "Bolts fired by Crossbow Attacks have 100% chance to not\nexpend Ammunition if you've Reloaded Recently"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: 54",
+            "Dex: 54"
+          ]
+        },
+        {
+          "name": "Redemption",
+          "baseType": "Trarthan Cannon",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9UaGVSZWRlbXB0aW9uIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7a8c017765/TheRedemption.png",
+          "detailsId": "redemption-trarthan-cannon",
+          "category": "Crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/redemption-trarthan-cannon",
+          "flavourText": "\"The time has passed for diplomacy!\nIf they will not respect House Azadi, \nthen let them die gloriously... and loudly.\nWe are the masters of the Death Trades!\"\n- Ratha Azadi",
+          "implicitMods": [
+            "Cannot load or fire Ammunition"
+          ],
+          "explicitMods": [
+            "(300-399)% increased Physical Damage",
+            "Hits with this Weapon have no Critical Damage Bonus",
+            "(20-40)% reduced Cooldown Recovery Rate",
+            "Gain 1 Explosive Rhythm every (2-3) times you use a Grenade Skill\n Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Str: 114",
+            "Dex: 63"
+          ]
+        },
+        {
+          "name": "The Last Lament",
+          "baseType": "Desolate Crossbow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9UaGVHcmFuZERlc2lnbiIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/816aa90c74/TheGrandDesign.png",
+          "detailsId": "the-last-lament-desolate-crossbow",
+          "category": "Crossbow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-last-lament-desolate-crossbow",
+          "flavourText": "\"And here we shall remain... \ntrapped in our symphony of eternal anguish.\nArtist and Composer, their fates entwined for all of time.\"\n- Adamantia Brektov, the Composer",
+          "implicitMods": [],
+          "explicitMods": [
+            "(250-300)% increased Physical Damage",
+            "(10-20)% increased Attack Speed",
+            "(40-60)% reduced Reload Speed",
+            "Leeches (5-10)% of Physical Damage as Life",
+            "(10-20)% chance to load a bolt into all Crossbow skills on Kill",
+            "Sacrifice 300 Life to not consume the last bolt when firing"
+          ],
+          "requirements": [
+            "Level: (77-84)",
+            "Str: 89",
+            "Dex: 89"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dagger",
+      "name": "Dagger",
+      "weapons": [
+        {
+          "name": "Winter's Bite",
+          "baseType": "Glass Shank",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvTmV2ZXJtZWx0IiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a5a4d70a8e/Nevermelt.png",
+          "detailsId": "winters-bite-glass-shank",
+          "category": "Dagger",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/winters-bite-glass-shank",
+          "flavourText": "Nothing stabs colder than pure hatred.",
+          "implicitMods": [],
+          "explicitMods": [
+            "No Physical Damage",
+            "Adds (8-10) to (15-18) Cold Damage",
+            "Freezes Enemies that are on Full Life"
+          ],
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-bow",
+      "name": "Ezomyte [Bow",
+      "weapons": [
+        {
+          "name": "Ironbound",
+          "baseType": "Runeforged Warden Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvSXJvbmJvdW5kIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/09f0e9dce9/Ironbound.png",
+          "detailsId": "ironbound-runeforged-warden-bow",
+          "category": "Ezomyte [Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/ironbound-runeforged-warden-bow",
+          "flavourText": "Each crest was a Thane's word, bolted to Ivor's bow.\nThey would join the Count's side, or die by his hands.",
+          "implicitMods": [
+            "(25-35)% chance to Chain an additional time"
+          ],
+          "explicitMods": [
+            "+(100-150) to Armour",
+            "(5-10)% increased Attack Speed",
+            "+12% to Block chance",
+            "(3-5)% increased Block chance per 100 total Item Armour on Equipped Armour Items",
+            "Hits with this weapon have (1-2) to (4-5) Added Physical Damage per 1% Block Chance",
+            "Arrows Return if they have Pierced a target which had Fully Broken Armour"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Dex: 72"
+          ]
+        },
+        {
+          "name": "Quill Rain",
+          "baseType": "Runeforged Shortbow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvUXVpbGxSYWluIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a9660e5743/QuillRain.png",
+          "detailsId": "quill-rain-runeforged-shortbow",
+          "category": "Ezomyte [Bow",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/quill-rain-runeforged-shortbow",
+          "flavourText": "\"The rain of a thousand quills that whittle\npresent into past, life into death.\"\n- Rigwald of the Ezomytes",
+          "implicitMods": [],
+          "explicitMods": [
+            "100% increased Attack Speed",
+            "+(10-20) to Dexterity",
+            "(50-100)% increased Arrow Speed",
+            "40% less Attack Damage"
+          ],
+          "requirements": [
+            "Level: (38-55)",
+            "Dex: (68-97)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-mace-one-hand-mace",
+      "name": "Ezomyte [Mace|One Hand Mace",
+      "weapons": [
+        {
+          "name": "Brynhand's Mark",
+          "baseType": "Runeforged Wooden Club",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9CcnluaGFuZHNNYXJrIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d781b9c623/BrynhandsMark.png",
+          "detailsId": "brynhands-mark-runeforged-wooden-club",
+          "category": "Ezomyte [Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/brynhands-mark-runeforged-wooden-club",
+          "flavourText": "The mark of the smith was widely known.",
+          "implicitMods": [
+            "(20-30)% increased Area of Effect for Attacks"
+          ],
+          "explicitMods": [
+            "Adds (10-14) to (16-20) Physical Damage",
+            "+(30-50) to Accuracy Rating",
+            "20% reduced Attack Speed",
+            "+(10-20) to Strength",
+            "Causes Double Stun Buildup"
+          ],
+          "requirements": [
+            "Level: 38",
+            "Str: 68"
+          ]
+        },
+        {
+          "name": "Trenchtimbre",
+          "baseType": "Runeforged Spiked Club",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9UcmVuY2h0aW1icmUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b07d6d6d58/Trenchtimbre.png",
+          "detailsId": "trenchtimbre-runeforged-spiked-club",
+          "category": "Ezomyte [Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/trenchtimbre-runeforged-spiked-club",
+          "flavourText": "Ezomyte loyalty was not given to distant leaders.\nIt was earned by comrades in arms.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (13-15) to (22-25) Physical Damage",
+            "(20-30)% increased Attack Speed",
+            "+(1-2) to Level of all Minion Skills",
+            "Increases and Reductions to Minion Attack Speed also affect you"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Str: 72"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-mace-two-hand-mace",
+      "name": "Ezomyte [Mace|Two Hand Mace",
+      "weapons": [
+        {
+          "name": "Brain Rattler",
+          "baseType": "Runemastered Studded Greatclub",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9CcmFpbnJhdHRsZXIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/68b834f0c5/Brainrattler.png",
+          "detailsId": "brain-rattler-runemastered-studded-greatclub",
+          "category": "Ezomyte [Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/brain-rattler-runemastered-studded-greatclub",
+          "flavourText": "The mind may have no limits, but the skull sure does.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds 1 to (110-115) Lightning Damage",
+            "(10-15)% increased Attack Speed",
+            "All damage with this Weapon causes Electrocution buildup"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: 97"
+          ]
+        },
+        {
+          "name": "Hoghunt",
+          "baseType": "Runemastered Felled Greatclub",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9Ib2dodW50IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f2611ee9b4/Hoghunt.png",
+          "detailsId": "hoghunt-runemastered-felled-greatclub",
+          "category": "Ezomyte [Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/hoghunt-runemastered-felled-greatclub",
+          "flavourText": "There was a very clear and delicious\nreason why the Ezomytes chose to\nstop their flight and settle in Phaaryl.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (16-20) to (23-27) Physical Damage",
+            "+15% to Critical Hit Chance",
+            "10% reduced Attack Speed",
+            "+10 to Strength",
+            "Maim on Critical Hit"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: 97"
+          ]
+        },
+        {
+          "name": "Hrimnor's Hymn",
+          "baseType": "Runemastered Oak Greathammer",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9Icmltbm9yc0h5bW4iLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d37a6c8bd3/HrimnorsHymn.png",
+          "detailsId": "hrimnors-hymn-runemastered-oak-greathammer",
+          "category": "Ezomyte [Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/hrimnors-hymn-runemastered-oak-greathammer",
+          "flavourText": "\"The crack of bone, the spray of blood.\nIs there sweeter music?\"\n- Hrimnor of the Ezomytes.",
+          "implicitMods": [
+            "Causes (20-40)% increased Stun Buildup"
+          ],
+          "explicitMods": [
+            "(80-120)% increased Physical Damage",
+            "+(10-15) to Strength",
+            "Gain (10-20) Life per enemy killed",
+            "Slam Skills you use yourself cause an additional Aftershock"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: (77-97)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-quarterstaff",
+      "name": "Ezomyte [Quarterstaff",
+      "weapons": [
+        {
+          "name": "The Blood Thorn",
+          "baseType": "Runeforged Wrapped Quarterstaff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9UaGVCbG9vZFRob3JuIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f36189922c/TheBloodThorn.png",
+          "detailsId": "the-blood-thorn-runeforged-wrapped-quarterstaff",
+          "category": "Ezomyte [Quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-blood-thorn-runeforged-wrapped-quarterstaff",
+          "flavourText": "Touch not the thorn, for only blood and pain await.",
+          "implicitMods": [
+            "50% increased Magnitude of Bleeding you inflict"
+          ],
+          "explicitMods": [
+            "Adds (8-12) to (16-18) Physical Damage",
+            "+(10-15) to Strength",
+            "Causes Bleeding on Hit",
+            "(4-5) to (8-10) Physical Thorns damage"
+          ],
+          "requirements": [
+            "Level: (38-50)",
+            "Dex: 54",
+            "Int: 23"
+          ]
+        },
+        {
+          "name": "The Sentry",
+          "baseType": "Runemastered Gothic Quarterstaff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9UaGVTZW50cnkiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a21add4399/TheSentry.png",
+          "detailsId": "the-sentry-runemastered-gothic-quarterstaff",
+          "category": "Ezomyte [Quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-sentry-runemastered-gothic-quarterstaff",
+          "flavourText": "The night Draven attacked,\nErian was asleep at his post.",
+          "implicitMods": [
+            "Ignites you inflict deal Damage (30-40)% faster"
+          ],
+          "explicitMods": [
+            "No Physical Damage",
+            "Adds (25-32) to (40-50) Fire Damage",
+            "+(30-50) to Accuracy Rating",
+            "+20% to Fire Resistance",
+            "100% increased Flammability Magnitude",
+            "30% increased Light Radius"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Dex: 76",
+            "Int: 31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-spear",
+      "name": "Ezomyte [Spear",
+      "weapons": [
+        {
+          "name": "Tyranny's Grip",
+          "baseType": "Runemastered Ironhead Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvQXJtc0xlbmd0aCIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8e44f1d1ac/ArmsLength.png",
+          "detailsId": "tyrannys-grip-runemastered-ironhead-spear",
+          "category": "Ezomyte [Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/tyrannys-grip-runemastered-ironhead-spear",
+          "flavourText": "The might of the Eternal Empire was formidable,\nbut rebels of every culture stood together as one.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(150-199)% increased Physical Damage",
+            "(10-15)% reduced Attack Speed",
+            "+(15-30) to Strength",
+            "Strikes deal Splash Damage",
+            "Knocks Back Enemies on Hit",
+            "Cannot use Projectile Attacks"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: 31",
+            "Dex: 76"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-staff",
+      "name": "Ezomyte [Staff",
+      "weapons": [
+        {
+          "name": "Dusk Vigil",
+          "baseType": "Ashen Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9EdXNrVmlnaWwiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b954b60c30/DuskVigil.png",
+          "detailsId": "dusk-vigil-ashen-staff",
+          "category": "Ezomyte [Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/dusk-vigil-ashen-staff",
+          "flavourText": "The candlemass tradition was born in a time of darkness and fear.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Gain (30-50)% of Damage as Extra Fire Damage",
+            "(80-120)% increased Spell Damage",
+            "Gain (5-10) Life per enemy killed",
+            "25% increased Mana Regeneration Rate",
+            "Trigger Ember Fusillade Skill on casting a Spell"
+          ],
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-sword-one-hand-sword",
+      "name": "Ezomyte [Sword|One Hand Sword",
+      "weapons": [
+        {
+          "name": "Bluetongue",
+          "baseType": "Shortsword",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3dvcmRzL1VuaXF1ZXMvQmx1ZXRvbmd1ZSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fdac0787b/Bluetongue.png",
+          "detailsId": "bluetongue-shortsword",
+          "category": "Ezomyte [Sword|One Hand Sword",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/bluetongue-shortsword",
+          "flavourText": "War inevitably takes an untold toll on the soul.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (4-6) to (7-10) Physical Damage",
+            "10% increased Attack Speed",
+            "Lose 3 Mana per enemy killed",
+            "100% increased Attack Damage while not on Low Mana"
+          ],
+          "requirements": []
+        },
+        {
+          "name": "Redbeak",
+          "baseType": "Shortsword",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3dvcmRzL1VuaXF1ZXMvUmVkYmVhayIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/33c430b8b4/Redbeak.png",
+          "detailsId": "redbeak-shortsword",
+          "category": "Ezomyte [Sword|One Hand Sword",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/redbeak-shortsword",
+          "flavourText": "As battle calms, blood turns to rust.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (4-6) to (7-10) Physical Damage",
+            "10% increased Attack Speed",
+            "Gain 3 Life per enemy killed",
+            "100% increased Attack Damage while on Low Life"
+          ],
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-talisman",
+      "name": "Ezomyte [Talisman",
+      "weapons": [
+        {
+          "name": "Amor Mandragora",
+          "baseType": "Runeforged Changeling Talisman",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9BbW9yTWFuZHJhZ29yYSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/98113cdc0a/AmorMandragora.png",
+          "detailsId": "amor-mandragora-runeforged-changeling-talisman",
+          "category": "Ezomyte [Talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/amor-mandragora-runeforged-changeling-talisman",
+          "flavourText": "A sensitive few among the first settlers of Ezomyr\nfollowed the wisps by canoe. On a misty forested\nisland, Cirel of Tarth stood waiting to greet them.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (16-20) to (23-27) Physical Damage",
+            "+(8-15) to Intelligence",
+            "(10-15)% increased Skill Effect Duration",
+            "Enemies in your Presence are Hindered",
+            "Gain 1 Druidic Prowess for every 20 total Rage spent"
+          ],
+          "requirements": [
+            "Level: (38-50)",
+            "Str: 45",
+            "Int: 32"
+          ]
+        },
+        {
+          "name": "Spiteful Floret",
+          "baseType": "Runemastered Nettle Talisman",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9Dcmltc29uQ2hyeXNhbGlzIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/afd2b9aad6/CrimsonChrysalis.png",
+          "detailsId": "spiteful-floret-runemastered-nettle-talisman",
+          "category": "Ezomyte [Talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/spiteful-floret-runemastered-nettle-talisman",
+          "flavourText": "If you see the blushing tree of the northern woods,\nremember: \"Blossoms of red, the tree's been fed.\nBlossoms of white, prepare for a fight.\"",
+          "implicitMods": [],
+          "explicitMods": [
+            "(60-90)% increased Physical Damage",
+            "(6-10)% increased Attack Speed",
+            "+(7-14) to Strength",
+            "(20-30)% chance to cause Bleeding on Hit",
+            "Every 5 Rage also grants 5% of Damage taken Recouped as Life"
+          ],
+          "requirements": [
+            "Level: (55-90)",
+            "Str: (37-63)",
+            "Int: (45-70)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezomyte-wand",
+      "name": "Ezomyte [Wand",
+      "weapons": [
+        {
+          "name": "Adonia's Ego",
+          "baseType": "Siphoning Wand",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0NvdXJ0bHlEaXNjb3JkIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/761ae3ed19/CourtlyDiscord.png",
+          "detailsId": "adonias-ego-siphoning-wand",
+          "category": "Ezomyte [Wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/adonias-ego-siphoning-wand",
+          "flavourText": "Adonia rose with eyes afire, emanating a ghastly aura, and\nbroke off a carving from the wall of the Throne Room.\n\"You think me powerless without my wand? Insult me again!\"",
+          "implicitMods": [],
+          "explicitMods": [
+            "+(100-150) to maximum Mana",
+            "+3 to Level of all Spell Skills",
+            "(15-30)% increased Cast Speed",
+            "-10% to all Elemental Resistances per Power Charge"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Int: (23-157)"
+          ]
+        },
+        {
+          "name": "Cursecarver",
+          "baseType": "Acrid Wand",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0NsYXdtYXJrIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/01ce3ef684/Clawmark.png",
+          "detailsId": "cursecarver-acrid-wand",
+          "category": "Ezomyte [Wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/cursecarver-acrid-wand",
+          "flavourText": "Lost in the Black Fen, Erian hoped that dawn would save him. He had no idea how far away the light truly was.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(80-100)% increased Spell Damage",
+            "(10-20)% increased Cast Speed",
+            "Lose 10 Life per enemy killed",
+            "(30-50)% increased Mana Regeneration Rate"
+          ],
+          "requirements": [
+            "Level: (33-84)",
+            "Int: (57-147)"
+          ]
+        },
+        {
+          "name": "Lifesprig",
+          "baseType": "Attuned Wand",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0xpZmVzcHJpZyIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/cbe8c8c6dd/Lifesprig.png",
+          "detailsId": "lifesprig-attuned-wand",
+          "category": "Ezomyte [Wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/lifesprig-attuned-wand",
+          "flavourText": "From the smallest seeds\nTo the tallest redwoods,\nLife endures in Wraeclast.",
+          "implicitMods": [],
+          "explicitMods": [
+            "+(10-20) to maximum Mana",
+            "+(1-3) to Level of all Spell Skills",
+            "(5-10)% increased Cast Speed",
+            "Leeches 1% of maximum Life when you Cast a Spell"
+          ],
+          "requirements": []
+        },
+        {
+          "name": "Runeseeker's Call",
+          "baseType": "Runemastered Runic Fork",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL1J1bmljRGl2aW5lciIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/df89e6455f/RunicDiviner.png",
+          "detailsId": "runeseekers-call-runemastered-runic-fork",
+          "category": "Ezomyte [Wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/runeseekers-call-runemastered-runic-fork",
+          "flavourText": "Smithed from ancient metal \nwrought from the very stars.\nIt is a means to call upon them, \nfor one capable of wielding it.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Only Runes can be Socketed in this item",
+            "200% increased effect of Socketed Runes"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Int: 114"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kalguuran-mace-one-hand-mace",
+      "name": "Kalguuran [Mace|One Hand Mace",
+      "weapons": [
+        {
+          "name": "Mjölner",
+          "baseType": "Runemastered Torment Club",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9Nam9sbmVyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9216de28a2/Mjolner.png",
+          "detailsId": "mjolner-runemastered-torment-club",
+          "category": "Kalguuran [Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/mjolner-runemastered-torment-club",
+          "flavourText": "Look the storm in the eye and you will have its respect.",
+          "implicitMods": [],
+          "explicitMods": [
+            "+200 Intelligence Requirement",
+            "+100 Strength Requirement",
+            "(250-350)% increased Physical Damage",
+            "(10-20)% increased Attack Speed",
+            "+(2-4) to Level of all Lightning Skills"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Str: (191-224)",
+            "Int: 200"
+          ]
+        },
+        {
+          "name": "Olrovasara",
+          "baseType": "Runemastered Torment Club",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9PbHJvdmFzYXJhIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a8c1322bad/Olrovasara.png",
+          "detailsId": "olrovasara-runemastered-torment-club",
+          "category": "Kalguuran [Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/olrovasara-runemastered-torment-club",
+          "flavourText": "\"True heroes grow stronger in the face of adversity.\"\n- Fourth Tenet of the Knights of the Sun",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds 1 to (60-80) Lightning Damage",
+            "+(300-400) to Accuracy Rating",
+            "(5-30)% increased Attack Speed",
+            "On Hitting an enemy, gains maximum added Lightning damage equal to\nthe enemy's Power for 20 seconds, up to a total of 500"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Str: 114"
+          ]
+        },
+        {
+          "name": "Serle's Grit",
+          "baseType": "Runeforged Kalguuran Forgehammer",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9TZXJsZXNNYXN0ZXJ3b3JrIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72703ece0a/SerlesMasterwork.png",
+          "detailsId": "serles-grit-runeforged-kalguuran-forgehammer",
+          "category": "Kalguuran [Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/serles-grit-runeforged-kalguuran-forgehammer",
+          "flavourText": "A common soldier from a common family kept hammering into the night\nafter each grueling march, his eyes afire with starlight and determination.\nFew suspected that he would one day become the greatest among them.",
+          "implicitMods": [
+            "Has 3 Sockets"
+          ],
+          "explicitMods": [
+            "Maximum Quality is 40%",
+            "Adds (23-30) to (35-55) Physical Damage",
+            "+(20-30) to Strength",
+            "Skills which Empower an Attack have (10-20)% chance to not count that Attack",
+            "(40-50) to (80-100) added Physical Thorns damage per Runic Plate"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Str: 100"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kalguuran-mace-two-hand-mace",
+      "name": "Kalguuran [Mace|Two Hand Mace",
+      "weapons": [
+        {
+          "name": "Twisted Empyrean",
+          "baseType": "Runemastered Aberrant Sledge",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9TcGlkZXJWZXJpc2l1bU1hdWwiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3f1ea4708e/SpiderVerisiumMaul.png",
+          "detailsId": "twisted-empyrean-runemastered-aberrant-sledge",
+          "category": "Kalguuran [Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/twisted-empyrean-runemastered-aberrant-sledge",
+          "flavourText": "Infinite mutations over endless eons borne upon it in a singular moment.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(80-100)% increased Physical Damage",
+            "Adds (150-200) to (350-400) Cold Damage",
+            "+(300-400) to maximum Mana",
+            "+(4-6)% to Critical Hit Chance",
+            "(10-20)% of Damage is taken from Mana before Life",
+            "Attacks with this Weapon have Added Cold Damage equal to (6-8)% to (10-12)% of maximum Mana",
+            "Convert 100% of Fire Damage with Mace Skills to Cold Damage"
+          ],
+          "requirements": [
+            "Level: (70-90)",
+            "Str: (97-163)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kalguuran-quarterstaff",
+      "name": "Kalguuran [Quarterstaff",
+      "weapons": [
+        {
+          "name": "Duality",
+          "baseType": "Runemastered Warding Quarterstaff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9TdGpvcnZhciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7c25a683fd/Stjorvar.png",
+          "detailsId": "duality-runemastered-warding-quarterstaff",
+          "category": "Kalguuran [Quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/duality-runemastered-warding-quarterstaff",
+          "flavourText": "Dannig saw Seren in his mind's eye, a public ornament of\nextravagance. Until she bore Cadigan a son and vanished.\nDecadence covering brutality, like all Kalguuran customs.",
+          "implicitMods": [
+            "+(30-50) to maximum Runic Ward"
+          ],
+          "explicitMods": [
+            "(200-300)% increased Physical Damage",
+            "+(20-30)% to Critical Damage Bonus",
+            "(12-22)% increased Attack Speed",
+            "Gain Finality for 0.5 seconds per Combo expended when using Skills",
+            "Gain (500-999) Guard for 0.5 seconds per Combo expended when using Skills"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Dex: (101-127)",
+            "Int: (50-75)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mace-one-hand-mace",
+      "name": "Mace|One Hand Mace",
+      "weapons": [
+        {
+          "name": "Brutus' Lead Sprinkler",
+          "baseType": "Runeforged Morning Star",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9CcnV0dXNMZWFkU3ByaW5rbGVyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ed0bbac0eb/BrutusLeadSprinkler.png",
+          "detailsId": "brutus-lead-sprinkler-runeforged-morning-star",
+          "category": "Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/brutus-lead-sprinkler-runeforged-morning-star",
+          "flavourText": "\"A sprinkle of liquid encouragement is often\nrequired to garnish the perfect confession.\"\n- Brutus, Warden of Axiom",
+          "implicitMods": [],
+          "explicitMods": [
+            "Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength",
+            "(80-120)% increased Physical Damage",
+            "(5-10)% increased Attack Speed",
+            "+(15-25) to Strength",
+            "5 to 10 Added Attack Fire Damage per 25 Strength"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Str: 114"
+          ]
+        },
+        {
+          "name": "Frostbreath",
+          "baseType": "Runeforged Slim Mace",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9Gcm9zdGJyZWF0aCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/876b9638d1/Frostbreath.png",
+          "detailsId": "frostbreath-runeforged-slim-mace",
+          "category": "Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/frostbreath-runeforged-slim-mace",
+          "flavourText": "A merciful murderer swept through the streets of Sarn\nRobbing breath from the weak and worthless.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (8-12) to (16-20) Physical Damage",
+            "Adds (8-12) to (16-20) Cold Damage",
+            "+5% to Critical Hit Chance",
+            "All Damage from Hits with this Weapon Contributes to Freeze Buildup",
+            "Culling Strike against Frozen Enemies"
+          ],
+          "requirements": [
+            "Level: (38-50)",
+            "Str: 68"
+          ]
+        },
+        {
+          "name": "Nebuloch",
+          "baseType": "Execratus Hammer",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9OZWJ1bG9jaCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7ca484b375/Nebuloch.png",
+          "detailsId": "nebuloch-execratus-hammer",
+          "category": "Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/nebuloch-execratus-hammer",
+          "flavourText": "They hoped that, trapped in its prison,\nthe creature would age and perish.\nBut time would not touch the fiend.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (39-48) to (69-79) Physical Damage",
+            "+(20-30)% to Critical Damage Bonus",
+            "Adds (25-36) to (44-55) Chaos damage",
+            "Attacks consume an Endurance Charge to Critically Hit",
+            "Take 100 Chaos damage per second per Endurance Charge"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: 97"
+          ]
+        },
+        {
+          "name": "Sadist's Mercy",
+          "baseType": "Flanged Mace",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9NdXJrbWF3IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fde9a13ba1/Murkmaw.png",
+          "detailsId": "sadists-mercy-flanged-mace",
+          "category": "Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sadists-mercy-flanged-mace",
+          "flavourText": "\"You mortals are insidious. You repress your\nevil, or deny it exists. Liars! When I open\nyour heads, that violence floods out.\"\n- The Raven Trickster",
+          "implicitMods": [],
+          "explicitMods": [
+            "(240-300)% increased Physical Damage",
+            "+(5-8)% to Critical Hit Chance",
+            "(14-22)% increased Attack Speed",
+            "Hits with this Weapon inflict (2-5) Gruelling Madness",
+            "Enemies in your Presence have additional Power equal to their Gruelling Madness"
+          ],
+          "requirements": [
+            "Level: (67-90)",
+            "Str: 134"
+          ]
+        },
+        {
+          "name": "Sculpted Suffering",
+          "baseType": "Runeforged Warpick",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9TY3VscHRlZFN1ZmZlcmluZyIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9b747a9951/SculptedSuffering.png",
+          "detailsId": "sculpted-suffering-runeforged-warpick",
+          "category": "Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sculpted-suffering-runeforged-warpick",
+          "flavourText": "The Abyssals were created, not born,\nand every moment in the light was agony.",
+          "implicitMods": [
+            "+(5-10)% to Critical Damage Bonus",
+            "(30-40)% increased effect of Fully Broken Armour"
+          ],
+          "explicitMods": [
+            "Adds (21-26) to (25-31) Physical Damage",
+            "(10-15)% increased Attack Speed",
+            "Breaks Armour equal to 40% of damage from Hits with this weapon",
+            "Fully Armour Broken enemies you kill with Hits Shatter"
+          ],
+          "requirements": [
+            "Level: (38-50)",
+            "Str: 68"
+          ]
+        },
+        {
+          "name": "Seeing Stars",
+          "baseType": "Runeforged Marching Mace",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9TZWVpbmdTdGFycyIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3871a2dc54/SeeingStars.png",
+          "detailsId": "seeing-stars-runeforged-marching-mace",
+          "category": "Mace|One Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/seeing-stars-runeforged-marching-mace",
+          "flavourText": "Within lies a window.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (24-31) to (36-46) Cold Damage",
+            "Adds (1-5) to (66-90) Lightning Damage",
+            "(10-20)% increased Attack Speed",
+            "Energy Generation is doubled"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Str: (91-114)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mace-two-hand-mace",
+      "name": "Mace|Two Hand Mace",
+      "weapons": [
+        {
+          "name": "Chober Chaber",
+          "baseType": "Runeforged Leaden Greathammer",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9DaG9iZXJDaGFiZXIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3de5003fa3/ChoberChaber.png",
+          "detailsId": "chober-chaber-runeforged-leaden-greathammer",
+          "category": "Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/chober-chaber-runeforged-leaden-greathammer",
+          "flavourText": "The faithful may continue to serve, even after death.",
+          "implicitMods": [],
+          "explicitMods": [
+            "+100 Intelligence Requirement",
+            "Adds (58-65) to (102-110) Physical Damage",
+            "+(80-100) to maximum Mana",
+            "+50 to Spirit",
+            "+(2-3) to Level of all Minion Skills",
+            "Increases and Reductions to Minion Damage also affect you"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: (36-60)",
+            "Int: (130-150)"
+          ]
+        },
+        {
+          "name": "Marohi Erqi",
+          "baseType": "Totemic Greatclub",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9NYXJvaGlFcnFpIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1b899273b7/MarohiErqi.png",
+          "detailsId": "marohi-erqi-totemic-greatclub",
+          "category": "Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/marohi-erqi-totemic-greatclub",
+          "flavourText": "\"Drunken Erqi boasted to Tukohama; the God of War\nchallenged him to a clash of strength. Woe to the\nDivine - he should have made it a test of skill!\"",
+          "implicitMods": [
+            "Crushes Enemies on Hit"
+          ],
+          "explicitMods": [
+            "+150 Strength Requirement",
+            "(600-700)% increased Physical Damage",
+            "-(300-200) to Accuracy Rating",
+            "35% reduced Attack Speed",
+            "Causes (40-60)% increased Stun Buildup",
+            "Heavy Stuns Enemies that are on Full Life"
+          ],
+          "requirements": [
+            "Level: 60",
+            "Str: 239"
+          ]
+        },
+        {
+          "name": "Shyaba",
+          "baseType": "Runeforged Temple Maul",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9TaHlhYmEiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1404d3a5d3/Shyaba.png",
+          "detailsId": "shyaba-runeforged-temple-maul",
+          "category": "Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/shyaba-runeforged-temple-maul",
+          "flavourText": "Be not deceived by the treachery of men.",
+          "implicitMods": [],
+          "explicitMods": [
+            "+50 Dexterity Requirement",
+            "-15 Strength Requirement",
+            "(80-120)% increased Physical Damage",
+            "50% increased Attack Speed",
+            "(15-25)% increased Light Radius",
+            "Always Hits"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: (61-77)",
+            "Dex: (74-90)"
+          ]
+        },
+        {
+          "name": "The Empty Roar",
+          "baseType": "Runeforged Cultist Greathammer",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9UaGVFbXB0eVJvYXIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9e06f9572b/TheEmptyRoar.png",
+          "detailsId": "the-empty-roar-runeforged-cultist-greathammer",
+          "category": "Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-empty-roar-runeforged-cultist-greathammer",
+          "flavourText": "Secrecy and silence are powers all their own.",
+          "implicitMods": [
+            "Strikes deal Splash Damage",
+            "(20-30)% increased Bleeding Duration"
+          ],
+          "explicitMods": [
+            "Adds (25-35) to (40-50) Physical Damage",
+            "Leeches 10% of Physical Damage as Life",
+            "(10-20)% chance to cause Bleeding on Hit",
+            "All Attacks count as Empowered Attacks",
+            "Cannot use Warcries"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Str: 72"
+          ]
+        },
+        {
+          "name": "The Hammer of Faith",
+          "baseType": "Giant Maul",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9IYW1tZXJPZlRoZUNodXJjaCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3c7594aa6a/HammerOfTheChurch.png",
+          "detailsId": "the-hammer-of-faith-giant-maul",
+          "category": "Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-hammer-of-faith-giant-maul",
+          "flavourText": "The secret Order endured by publicly\npraying however the Templars demanded.\nOne day, justice would fall upon them...",
+          "implicitMods": [],
+          "explicitMods": [
+            "(300-350)% increased Physical Damage",
+            "10% reduced Attack Speed",
+            "+10% to all Elemental Resistances",
+            "50% increased Mana Regeneration Rate",
+            "Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Str: (68-114)"
+          ]
+        },
+        {
+          "name": "Tidebreaker",
+          "baseType": "Runeforged Pointed Maul",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9UaWRlYnJlYWtlciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/d3f1c52b5b/Tidebreaker.png",
+          "detailsId": "tidebreaker-runeforged-pointed-maul",
+          "category": "Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/tidebreaker-runeforged-pointed-maul",
+          "flavourText": "The sea strikes the rock relentlessly.\nWhether in one day or in ten thousand years,\neventually the rock will crumble,\nand the Brine King's domain will grow.",
+          "implicitMods": [
+            "Strikes deal Splash Damage"
+          ],
+          "explicitMods": [
+            "(120-150)% increased Physical Damage",
+            "+(2-3) to Level of all Melee Skills",
+            "+(20-30) to Intelligence",
+            "Causes (150-200)% increased Stun Buildup",
+            "All Damage from Hits with this Weapon Contributes to Chill Magnitude"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Str: 114"
+          ]
+        },
+        {
+          "name": "Trephina",
+          "baseType": "Runeforged Forge Maul",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9UcmVwaGluYSIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9dacdb0705/Trephina.png",
+          "detailsId": "trephina-runeforged-forge-maul",
+          "category": "Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/trephina-runeforged-forge-maul",
+          "flavourText": "The art of surgery advances one mistake at a time.",
+          "implicitMods": [
+            "Crushes Enemies on Hit"
+          ],
+          "explicitMods": [
+            "Adds (12-15) to (22-25) Physical Damage",
+            "(10-15)% increased Attack Speed",
+            "Causes (30-50)% increased Stun Buildup",
+            "Always deals Critical Hits against Heavy Stunned Enemies"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Str: 72"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quarterstaff",
+      "name": "Quarterstaff",
+      "weapons": [
+        {
+          "name": "Collapsing Horizon",
+          "baseType": "Wyrm Quarterstaff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9Db2xsYXBzaW5nSG9yaXpvbiIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b3fba2e984/CollapsingHorizon.png",
+          "detailsId": "collapsing-horizon-wyrm-quarterstaff",
+          "category": "Quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/collapsing-horizon-wyrm-quarterstaff",
+          "flavourText": "The edges bend, the world flexes, the infinite spills into view.",
+          "implicitMods": [],
+          "explicitMods": [
+            "+(5-9.99)% to Critical Hit Chance",
+            "+(2-4) to Level of all Elemental Skills",
+            "100% increased Elemental Damage",
+            "Trigger skills refund half of Energy spent"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Dex: 89",
+            "Int: 36"
+          ]
+        },
+        {
+          "name": "Matsya",
+          "baseType": "Runeforged Crescent Quarterstaff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9NYXRzeWEiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8bdeb43831/Matsya.png",
+          "detailsId": "matsya-runeforged-crescent-quarterstaff",
+          "category": "Quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/matsya-runeforged-crescent-quarterstaff",
+          "flavourText": "In our tales, and in our hearts, the rivers still flow.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (6-9) to (10-15) Cold Damage",
+            "Adds 1 to (19-29) Lightning Damage",
+            "+(3-5)% to Critical Hit Chance",
+            "(15-20)% increased Attack Speed",
+            "(25-40)% increased Mana Regeneration Rate",
+            "Skills reserve 50% less Spirit"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Dex: 56",
+            "Int: 23"
+          ]
+        },
+        {
+          "name": "Nazir's Judgement",
+          "baseType": "Runeforged Steelpoint Quarterstaff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9OYXppcnNKdWRnZW1lbnQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d993287a1d/NazirsJudgement.png",
+          "detailsId": "nazirs-judgement-runeforged-steelpoint-quarterstaff",
+          "category": "Quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/nazirs-judgement-runeforged-steelpoint-quarterstaff",
+          "flavourText": "The first witch hunter knew one critical tactic:\nnever let your enemy have a clear moment.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (30-36) to (75-81) Physical Damage",
+            "+(50-100) to Accuracy Rating",
+            "(10-20)% increased Stun Duration",
+            "Dazes on Hit",
+            "(35-50)% increased Melee Damage against Heavy Stunned enemies"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Dex: 56",
+            "Int: 23"
+          ]
+        },
+        {
+          "name": "Pillar of the Caged God",
+          "baseType": "Runemastered Long Quarterstaff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9QaWxsYXJPZlRoZUNhZ2VkR29kIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b79c320a48/PillarOfTheCagedGod.png",
+          "detailsId": "pillar-of-the-caged-god-runemastered-long-quarterstaff",
+          "category": "Quarterstaff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/pillar-of-the-caged-god-runemastered-long-quarterstaff",
+          "flavourText": "Forged to rule the waves and tide\nDestined to serve the monkey's paw\nStrong as a tower of iron\nDeft as the needle doubt",
+          "implicitMods": [
+            "16% increased Melee Strike Range with this weapon"
+          ],
+          "explicitMods": [
+            "1% increased Area of Effect for Attacks per 10 Intelligence",
+            "1% increased Attack Speed per 10 Dexterity",
+            "10% increased Weapon Damage per 10 Strength"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Dex: 76",
+            "Int: 31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sceptre",
+      "name": "Sceptre",
+      "weapons": [
+        {
+          "name": "Font of Power",
+          "baseType": "Omen Sceptre",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0ZvbnRPZlBvd2VyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b2eb2bdf05/FontOfPower.png",
+          "detailsId": "font-of-power-omen-sceptre",
+          "category": "Sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/font-of-power-omen-sceptre",
+          "flavourText": "Tale-women may not fight directly,\nfor they have a much higher purpose.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(30-50)% increased Spirit",
+            "+(40-60) to maximum Mana",
+            "(20-30)% increased Mana Regeneration Rate",
+            "When a Party Member in your Presence Casts a Spell, you\nSacrifice 20% of Mana and they Leech that Mana"
+          ],
+          "requirements": [
+            "Level: (16-84)",
+            "Str: (11-45)",
+            "Int: (22-114)"
+          ]
+        },
+        {
+          "name": "Guiding Palm of the Eye",
+          "baseType": "Shrine Sceptre",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0d1aWRpbmdQYWxtQ29sZCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fa1d19d68/GuidingPalmCold.png",
+          "detailsId": "guiding-palm-of-the-eye-shrine-sceptre",
+          "category": "Sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/guiding-palm-of-the-eye-shrine-sceptre",
+          "flavourText": "\"With piercing eyes, you saw through the Stillness.\nUndulating as one, you gloriously covered all in white. \nBut... I can bear you no longer.\"\nThe Dreamer whispered with fogging breath, ice creeping down his hand.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Gain 25% of Damage as Extra Cold Damage",
+            "Allies in your Presence deal (15-23) to (28-35) added Attack Cold Damage",
+            "50% of your Base Life Regeneration is granted to Allies in your Presence",
+            "+(20-30) to Intelligence",
+            "25% increased Light Radius",
+            "Grants effect of Guided Freezing Shrine"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Str: (17-48)",
+            "Int: (38-122)"
+          ]
+        },
+        {
+          "name": "Guiding Palm of the Heart",
+          "baseType": "Shrine Sceptre",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0d1aWRpbmdQYWxtRmlyZSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b0f8b93adf/GuidingPalmFire.png",
+          "detailsId": "guiding-palm-of-the-heart-shrine-sceptre",
+          "category": "Sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/guiding-palm-of-the-heart-shrine-sceptre",
+          "flavourText": "\"Power of the Red Pyre! Flaming Heart of the Hive!\nI release your burning message to rest here, forevermore.\"\nThe Dreamer declared, casting out the lingering dark embers within him.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Gain 25% of Damage as Extra Fire Damage",
+            "Allies in your Presence deal (15-23) to (28-35) added Attack Fire Damage",
+            "50% of your Base Life Regeneration is granted to Allies in your Presence",
+            "+(20-30) to Strength",
+            "25% increased Light Radius",
+            "Grants effect of Guided Meteoric Shrine"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Str: (17-48)",
+            "Int: (38-122)"
+          ]
+        },
+        {
+          "name": "Guiding Palm of the Mind",
+          "baseType": "Shrine Sceptre",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0d1aWRpbmdQYWxtTGlnaHRuaW5nIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4a37445a92/GuidingPalmLightning.png",
+          "detailsId": "guiding-palm-of-the-mind-shrine-sceptre",
+          "category": "Sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/guiding-palm-of-the-mind-shrine-sceptre",
+          "flavourText": "\"Deep in thought, you would tremble the very air before you.\nWreathed in light, you nurtured them all. \nAnd yet... Your nature became you.\"\nThe Dreamer mused with aching heart, as remnants of forking tendrils burst forth.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Gain 25% of Damage as Extra Lightning Damage",
+            "Allies in your Presence deal 1 to (56-70) added Attack Lightning Damage",
+            "50% of your Base Life Regeneration is granted to Allies in your Presence",
+            "+(20-30) to Dexterity",
+            "25% increased Light Radius",
+            "Grants effect of Guided Tempest Shrine"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Str: (17-48)",
+            "Int: (38-122)"
+          ]
+        },
+        {
+          "name": "Sacred Flame",
+          "baseType": "Shrine Sceptre",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL1NhY3JlZEZsYW1lIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f6c6572ac6/SacredFlame.png",
+          "detailsId": "sacred-flame-shrine-sceptre",
+          "category": "Sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sacred-flame-shrine-sceptre",
+          "flavourText": "Fire destroys, but fire also purifies.\nLife always springs anew.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Gain (40-60)% of Damage as Extra Fire Damage",
+            "Allies in your Presence Regenerate (2-3)% of their Maximum Life per second",
+            "Allies in your Presence Gain (20-30)% of Damage as Extra Fire Damage",
+            "Enemies in your Presence Resist Elemental Damage based on their Lowest Resistance"
+          ],
+          "requirements": [
+            "Level: (55-90)",
+            "Str: (17-48)",
+            "Int: (38-122)"
+          ]
+        },
+        {
+          "name": "Sylvan's Effigy",
+          "baseType": "Stoic Sceptre",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL1BhY2tsZWFkZXIiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/28b19e0530/Packleader.png",
+          "detailsId": "sylvans-effigy-stoic-sceptre",
+          "category": "Sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sylvans-effigy-stoic-sceptre",
+          "flavourText": "Darkness howls through ancient bones, a wistful cry\non hollow winds. The moon listens. The pack gathers.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(50-75)% increased Spirit",
+            "Allies in your Presence Regenerate (50-100) Life per second",
+            "+(6-12) to all Attributes",
+            "Companions deal (50-100)% increased damage to your Marked targets",
+            "You can have any number of Companions of different types"
+          ],
+          "requirements": [
+            "Level: (62-90)",
+            "Int: (12-122)"
+          ]
+        },
+        {
+          "name": "The Dark Defiler",
+          "baseType": "Rattling Sceptre",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0RhcmtEZWZpbGVyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8aa299f0eb/DarkDefiler.png",
+          "detailsId": "the-dark-defiler-rattling-sceptre",
+          "category": "Sceptre",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-dark-defiler-rattling-sceptre",
+          "flavourText": "Rare is the Necromancer who leads\nhis undead armies from the front.",
+          "implicitMods": [],
+          "explicitMods": [
+            "+(20-30) to maximum Mana",
+            "+(5-10) to Intelligence",
+            "(10-30)% increased Mana Regeneration Rate",
+            "Gain 5% of Damage as Chaos Damage per Undead Minion"
+          ],
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "spear",
+      "name": "Spear",
+      "weapons": [
+        {
+          "name": "Chainsting",
+          "baseType": "Runeforged Hunting Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvQ2hhaW5zdGluZyIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b8126e6cd8/Chainsting.png",
+          "detailsId": "chainsting-runeforged-hunting-spear",
+          "category": "Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/chainsting-runeforged-hunting-spear",
+          "flavourText": "The Sacred Hunt ends with mercy.",
+          "implicitMods": [
+            "(15-25)% chance to Maim on Hit"
+          ],
+          "explicitMods": [
+            "Adds (13-17) to (22-28) Physical Damage",
+            "+(100-150) to Accuracy Rating",
+            "10% increased Attack Speed",
+            "All Damage from Hits with this Weapon Contributes to Pin Buildup",
+            "(20-30)% increased Projectile Speed with this Weapon"
+          ],
+          "requirements": [
+            "Level: (38-50)",
+            "Str: 23",
+            "Dex: 54"
+          ]
+        },
+        {
+          "name": "Daevata's Wind",
+          "baseType": "Runeforged War Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvRGFldmF0YXNXaW5kIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a81d8d0cb9/DaevatasWind.png",
+          "detailsId": "daevatas-wind-runeforged-war-spear",
+          "category": "Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/daevatas-wind-runeforged-war-spear",
+          "flavourText": "\"You killed their Golden Sekhema. The Maraketh will think of nothing\nbut vengeance now.\" - Dimos, Advisor to General Titucius",
+          "implicitMods": [
+            "(25-35)% increased Projectile Speed with this Weapon"
+          ],
+          "explicitMods": [
+            "Adds (10-15) to (21-26) Physical Damage",
+            "+100 to Evasion Rating",
+            "(10-20)% increased Attack Speed",
+            "(30-60)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds",
+            "(30-60)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Str: 23",
+            "Dex: 56"
+          ]
+        },
+        {
+          "name": "Skysliver",
+          "baseType": "Runeforged Winged Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU2t5c2xpdmVyIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b495502d39/Skysliver.png",
+          "detailsId": "skysliver-runeforged-winged-spear",
+          "category": "Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/skysliver-runeforged-winged-spear",
+          "flavourText": "Heads fall to the sand, just as the star fell from the sky",
+          "implicitMods": [],
+          "explicitMods": [
+            "No Physical Damage",
+            "Adds 1 to (80-120) Lightning Damage",
+            "(15-30)% increased Attack Speed",
+            "(50-100)% increased chance to Shock",
+            "Rolls only the minimum or maximum Damage value for each Damage Type"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Str: 23",
+            "Dex: 56"
+          ]
+        },
+        {
+          "name": "Spire of Ire",
+          "baseType": "Helix Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU3BpcmVPZklyZSIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8ff5ca8a82/SpireOfIre.png",
+          "detailsId": "spire-of-ire-helix-spear",
+          "category": "Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/spire-of-ire-helix-spear",
+          "flavourText": "The spear was specially forged to assassinate Voll,\nbut Maligaro never got a chance to use it...",
+          "implicitMods": [],
+          "explicitMods": [
+            "(15-20)% increased Attack Speed",
+            "Leeches (10-19.99)% of Physical Damage as Life",
+            "Adds (167-201) to (267-333) Chaos damage",
+            "When you Consume a Charge Trigger Chaotic Surge to gain 2 Chaos Surges",
+            "Life Leech recovers based on your Chaos damage instead of Physical damage"
+          ],
+          "requirements": [
+            "Level: (65-84)",
+            "Str: 36",
+            "Dex: 89"
+          ]
+        },
+        {
+          "name": "Splinter of Lorrata",
+          "baseType": "Runeforged Hardwood Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU3BsaW50ZXJPZkxvcnJhdGEiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a7d5da386c/SplinterOfLorrata.png",
+          "detailsId": "splinter-of-lorrata-runeforged-hardwood-spear",
+          "category": "Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/splinter-of-lorrata-runeforged-hardwood-spear",
+          "flavourText": "The Baleful Gem's corruption lingers still...",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (2-3) to (6-8) Physical Damage",
+            "Deal no Elemental Damage",
+            "20% increased Melee Strike Range with this weapon",
+            "Any number of Poisons from this Weapon can affect a target at the same time",
+            "Always Poison on Hit with this weapon"
+          ],
+          "requirements": [
+            "Level: (40-50)",
+            "Str: 23",
+            "Dex: 56"
+          ]
+        },
+        {
+          "name": "Tangletongue",
+          "baseType": "Runeforged Forked Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvVGFuZ2xldG9uZ3VlIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a55bc05abe/Tangletongue.png",
+          "detailsId": "tangletongue-runeforged-forked-spear",
+          "category": "Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/tangletongue-runeforged-forked-spear",
+          "flavourText": "\"In the hands of Orbala, it made a god bleed.\"\n- Wranga, tale-woman of the Wahida akhara",
+          "implicitMods": [],
+          "explicitMods": [
+            "Adds (14-18) to (30-36) Physical Damage",
+            "+(5-8)% to Critical Hit Chance",
+            "+(15-25) to Intelligence",
+            "Bifurcates Critical Hits",
+            "10% of Skill Mana Costs Converted to Life Costs"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: 31",
+            "Dex: 76"
+          ]
+        },
+        {
+          "name": "The Ordained",
+          "baseType": "Grand Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvVGhlT3JkYWluZWQiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6c52dd93b7/TheOrdained.png",
+          "detailsId": "the-ordained-grand-spear",
+          "category": "Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-ordained-grand-spear",
+          "flavourText": "May the Lightless drown in the violence of His devotion.",
+          "implicitMods": [
+            "25% increased Melee Strike Range with this weapon"
+          ],
+          "explicitMods": [
+            "(150-250)% increased Physical Damage",
+            "Adds 1 to (200-300) Lightning Damage",
+            "+(5-8)% to Critical Hit Chance",
+            "Life Leech recovers based on your Lightning damage as well as Physical damage",
+            "Create a Fragment of Divinity in your Presence every 4 seconds"
+          ],
+          "requirements": [
+            "Level: (79-90)",
+            "Str: (54-68)",
+            "Dex: (87-109)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staff",
+      "name": "Staff",
+      "weapons": [
+        {
+          "name": "Earthbound",
+          "baseType": "Voltaic Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9FYXJ0aGJvdW5kIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6262196371/Earthbound.png",
+          "detailsId": "earthbound-voltaic-staff",
+          "category": "Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/earthbound-voltaic-staff",
+          "flavourText": "An ancient Azmeri staff, overgrown by roots...",
+          "implicitMods": [],
+          "explicitMods": [
+            "(80-120)% increased Spell Damage",
+            "(10-20)% increased Cast Speed",
+            "(20-30)% increased Mana Regeneration Rate",
+            "(20-40)% increased chance to Shock",
+            "Trigger Spark Skill on killing a Shocked Enemy"
+          ],
+          "requirements": []
+        },
+        {
+          "name": "Sire of Shards",
+          "baseType": "Chiming Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9TaXJlT2ZTaGFyZHMiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4d78611003/SireOfShards.png",
+          "detailsId": "sire-of-shards-chiming-staff",
+          "category": "Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sire-of-shards-chiming-staff",
+          "flavourText": "That which was broken may yet break.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(80-120)% increased Spell Damage",
+            "(10-20)% increased Cast Speed",
+            "+(5-10)% to all Elemental Resistances",
+            "20% increased Light Radius",
+            "Spells fire 4 additional Projectiles\nSpells fire Projectiles in a circle"
+          ],
+          "requirements": [
+            "Level: (25-84)",
+            "Int: (46-147)"
+          ]
+        },
+        {
+          "name": "Taryn's Shiver",
+          "baseType": "Gelid Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9UYXJ5bnNTaGl2ZXIiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/105c6f77ea/TarynsShiver.png",
+          "detailsId": "taryns-shiver-gelid-staff",
+          "category": "Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/taryns-shiver-gelid-staff",
+          "flavourText": "Shed by the winged beast of night,\nA scaly frost-encrusted thorn.\nAll who feel its wintry light\nShiver in pain at the frozen dawn.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(80-120)% increased Spell Damage",
+            "(10-20)% increased Cast Speed",
+            "30% increased Freeze Buildup",
+            "Enemies Frozen by you take 100% increased Damage"
+          ],
+          "requirements": []
+        },
+        {
+          "name": "The Burden of Shadows",
+          "baseType": "Chiming Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9CdXJkZW5PZlNoYWRvd3MiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f12933ae7d/BurdenOfShadows.png",
+          "detailsId": "the-burden-of-shadows-chiming-staff",
+          "category": "Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-burden-of-shadows-chiming-staff",
+          "flavourText": "Nothingness is loathe to relinquish its grip.\nEvery moment is a struggle to exist.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(20-30)% increased Cast Speed",
+            "Skill Mana Costs Converted to Life Costs",
+            "Skills gain 1% of Damage as Chaos Damage per 3 Life Cost"
+          ],
+          "requirements": [
+            "Level: (56-90)",
+            "Int: (46-157)"
+          ]
+        },
+        {
+          "name": "The Raven's Flock",
+          "baseType": "Perching Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9Sb29zdE9mVGhlUmF2ZW5LaW5nIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/323e03f2dd/RoostOfTheRavenKing.png",
+          "detailsId": "the-ravens-flock-perching-staff",
+          "category": "Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-ravens-flock-perching-staff",
+          "flavourText": "\"Where the boy went, ravens gathered,\nfeasting on misery. His vile influence\nspread, swift as the carnage they wrought.\"",
+          "implicitMods": [],
+          "explicitMods": [
+            "(8-16)% increased Cast Speed",
+            "+(20-30) to Intelligence",
+            "Minions deal (80-120)% increased Damage",
+            "Minions have (10-20)% chance to inflict Gruelling Madness on Hit",
+            "(30-50)% increased Spirit Reservation Efficiency of Skills"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Int: (114-157)"
+          ]
+        },
+        {
+          "name": "The Searing Touch",
+          "baseType": "Pyrophyte Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9TZWFyaW5nVG91Y2giLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5cbbb578a8/SearingTouch.png",
+          "detailsId": "the-searing-touch-pyrophyte-staff",
+          "category": "Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-searing-touch-pyrophyte-staff",
+          "flavourText": "Burn to cinders, scar and maim,\nRule a world, bathed in flame.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(80-120)% increased Fire Damage",
+            "(10-20)% increased Cast Speed",
+            "100% increased Flammability Magnitude",
+            "100% increased Ignite Magnitude",
+            "Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second"
+          ],
+          "requirements": [
+            "Level: (16-90)",
+            "Int: (28-157)"
+          ]
+        },
+        {
+          "name": "The Unborn Lich",
+          "baseType": "Ravenous Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9LdWxlbWFrc0JpcnRoIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8460c512f8/KulemaksBirth.png",
+          "detailsId": "the-unborn-lich-ravenous-staff",
+          "category": "Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-unborn-lich-ravenous-staff",
+          "flavourText": "In ghastly pits beneath the world,\nKulemak grows countless new bodies,\neach more powerful than the last.\nNot all of his abominations survive.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(60-80)% increased Desecrated Modifier magnitudes"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Int: (114-157)"
+          ]
+        },
+        {
+          "name": "The Whispering Ice",
+          "baseType": "Permafrost Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9XaGlzcGVyaW5nSWNlIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e3d38c03c8/WhisperingIce.png",
+          "detailsId": "the-whispering-ice-permafrost-staff",
+          "category": "Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-whispering-ice-permafrost-staff",
+          "flavourText": "\"From what beast you derived, we can only fathom.\nAye, you of living ice, rotting gill, and untold nightmare!\nWe Brinerot return ye to the sea.\"\n- Weylam Roth",
+          "implicitMods": [],
+          "explicitMods": [
+            "+(5-7) to Level of all Cold Spell Skills",
+            "(10-20)% reduced Cast Speed",
+            "(5-10)% increased Intelligence",
+            "2% increased Spell Damage per 10 Intelligence",
+            "Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by (50-60)%"
+          ],
+          "requirements": [
+            "Level: (75-90)",
+            "Int: (114-157)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sword-one-hand-sword",
+      "name": "Sword|One Hand Sword",
+      "weapons": [
+        {
+          "name": "The Dancing Dervish",
+          "baseType": "Scimitar",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3dvcmRzL0Jhc2V0eXBlcy8xSFN3b3JkMDQiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b15a3c6a0f/1HSword04.png",
+          "detailsId": "the-dancing-dervish-scimitar",
+          "category": "Sword|One Hand Sword",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-dancing-dervish-scimitar",
+          "flavourText": "Take your partners by the hand,\nKeep your steps in time.\nSwing together, spin apart,\nAnd dance with death sublime.",
+          "implicitMods": [],
+          "explicitMods": [
+            "Triggers Level 15 Manifest Dancing Dervishes on Rampage",
+            "Cannot be used while Manifested",
+            "Manifested Dancing Dervishes die when Rampage ends",
+            "Melee Hits count as Rampage Kills\nRampage"
+          ],
+          "requirements": [
+            "Level: (16-50)",
+            "Str: 19",
+            "Dex: 19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talisman",
+      "name": "Talisman",
+      "weapons": [
+        {
+          "name": "Fury of the King",
+          "baseType": "Ashbark Talisman",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9WZXNzZWxPZldyYXRoIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c7bab22377/VesselOfWrath.png",
+          "detailsId": "fury-of-the-king-ashbark-talisman",
+          "category": "Talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/fury-of-the-king-ashbark-talisman",
+          "flavourText": "Gruthkul was the Mother of Despair...\nbut one day, the Father will return,\nand discover the fate of his children.",
+          "implicitMods": [
+            "(50-80)% increased Flammability Magnitude"
+          ],
+          "explicitMods": [
+            "Adds (503-589) to (647-713) Fire Damage",
+            "(15-20)% reduced Attack Speed",
+            "+(30-40) to Strength",
+            "Bear Skills Convert 80% of Physical Damage to Fire Damage",
+            "Skills which require Glory generate (2-5) Glory every 2 seconds",
+            "Enemies in your Presence have Exposure"
+          ],
+          "requirements": [
+            "Level: (72-84)",
+            "Str: 94",
+            "Int: 67"
+          ]
+        },
+        {
+          "name": "Hysseg's Claw",
+          "baseType": "Runemastered Familial Talisman",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9IYW5kT2ZUaGVDbGFuIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5ff4ad8d36/HandOfTheClan.png",
+          "detailsId": "hyssegs-claw-runemastered-familial-talisman",
+          "category": "Talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/hyssegs-claw-runemastered-familial-talisman",
+          "flavourText": "In a time of great need, surrounded by Abyssals,\nthe Wayward Druid came to the Sun Clan's aid.\nIt is a debt they have never forgotten.",
+          "implicitMods": [
+            "Minions deal (51-100)% increased Damage"
+          ],
+          "explicitMods": [
+            "(70-100)% increased Physical Damage",
+            "5% increased Movement Speed",
+            "+(8-15) to Strength",
+            "+(8-15) to Intelligence",
+            "(5-8)% increased Damage per Minion"
+          ],
+          "requirements": [
+            "Level: (55-90)",
+            "Str: 63",
+            "Int: 45"
+          ]
+        },
+        {
+          "name": "Surge of the Tide",
+          "baseType": "Lumbering Talisman",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9UYXdob2FzRG9taW5pb24iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/777eda7924/TawhoasDominion.png",
+          "detailsId": "surge-of-the-tide-lumbering-talisman",
+          "category": "Talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/surge-of-the-tide-lumbering-talisman",
+          "flavourText": "\"A traditional hatungo does not carry an axe,\nit is true. But as Narumoa showed us, there\nare many ways to crush one's enemy...\"",
+          "implicitMods": [],
+          "explicitMods": [
+            "(250-300)% increased Physical Damage",
+            "(30-50)% increased Armour",
+            "(10-15)% reduced Attack Speed",
+            "+(20-30) to Strength",
+            "Every second Slam Skill you use while Shapeshifted is Ancestrally Boosted\nEvery second Strike Skill you use while Shapeshifted is Ancestrally Boosted"
+          ],
+          "requirements": [
+            "Level: 52",
+            "Str: 60",
+            "Int: 43"
+          ]
+        },
+        {
+          "name": "The Flesh Poppet",
+          "baseType": "Runeforged Vicious Talisman",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9UaGVTa2luVGhpZWYiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7209883e7c/TheSkinThief.png",
+          "detailsId": "the-flesh-poppet-runeforged-vicious-talisman",
+          "category": "Talisman",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-flesh-poppet-runeforged-vicious-talisman",
+          "flavourText": "Long ago, the witches of the Azak Tribe learned\nhow to tap into the flow of Vivid lifeforce to\n'cooperate' with their enemies... forcefully.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(90-120)% increased Physical Damage",
+            "(7-13)% increased Attack Speed",
+            "+(7-13) to all Attributes",
+            "(30-40)% reduced Presence Area of Effect",
+            "Copy a random Modifier from each enemy in your Presence when\nyou Shapeshift to an Animal form\nModifiers gained this way are lost after 30 seconds or when you next Shapeshift"
+          ],
+          "requirements": [
+            "Level: 65",
+            "Str: (44-74)",
+            "Int: (52-81)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vaal-mace-two-hand-mace",
+      "name": "Vaal [Mace|Two Hand Mace",
+      "weapons": [
+        {
+          "name": "Quecholli",
+          "baseType": "Runeforged Crumbling Maul",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9RdWVjaG9sbGkiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c44eb52be2/Quecholli.png",
+          "detailsId": "quecholli-runeforged-crumbling-maul",
+          "category": "Vaal [Mace|Two Hand Mace",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/quecholli-runeforged-crumbling-maul",
+          "flavourText": "\"The finest prosperity grows from the direst\ncarnage. Such is the nature of progress.\"\n- Doryani of the Vaal",
+          "implicitMods": [
+            "Causes Enemies to Explode on Critical kill, for 10% of their Life as Physical Damage"
+          ],
+          "explicitMods": [
+            "(100-150)% increased Physical Damage",
+            "+(10-15) to all Attributes",
+            "Gain 30 Life per enemy killed",
+            "Hits with this Weapon have no Critical Damage Bonus",
+            "This Weapon's Critical Hit Chance is 100%"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: 97"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vaal-spear",
+      "name": "Vaal [Spear",
+      "weapons": [
+        {
+          "name": "Atziri's Contempt",
+          "baseType": "Pronged Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvQXR6aXJpU3RhZmZCbG9vZCIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/321aa14ba7/AtziriStaffBlood.png",
+          "detailsId": "atziris-contempt-pronged-spear",
+          "category": "Vaal [Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/atziris-contempt-pronged-spear",
+          "flavourText": "\"My people? I'm not doing this for them.\nThey belong to me. They want this for me.\nTheir sacrifice is a gift they give out of love\nand adoration... I deserve it. I am their Queen.\"",
+          "implicitMods": [],
+          "explicitMods": [
+            "(100-120)% increased Physical Damage",
+            "Adds (83-97) to (123-153) Fire Damage",
+            "Adds 1 to (193-207) Lightning Damage",
+            "(10-16)% increased Attack Speed",
+            "(60-80)% increased Presence Area of Effect",
+            "Spear Skills inflict a Bloodstone Lance on Hit, up to a maximum of 30 on each target"
+          ],
+          "requirements": [
+            "Level: (72-90)",
+            "Str: 46",
+            "Dex: 115"
+          ]
+        },
+        {
+          "name": "Saitha's Spear",
+          "baseType": "Runeforged Barbed Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU2FpdGhhc1NwZWFyIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6f2b36d0bc/SaithasSpear.png",
+          "detailsId": "saithas-spear-runeforged-barbed-spear",
+          "category": "Vaal [Spear",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/saithas-spear-runeforged-barbed-spear",
+          "flavourText": "Born in a star of man's own make,\nfused to her hand by her last mistake.",
+          "implicitMods": [
+            "Bleeding you inflict deals Damage (10-20)% faster"
+          ],
+          "explicitMods": [
+            "Adds (14-26) to (27-32) Physical Damage",
+            "Adds (33-41) to (47-53) Fire Damage",
+            "(15-25)% chance to cause Bleeding on Hit",
+            "Aggravating any Bleeding with this Weapon also Aggravates all Ignites on the target",
+            "(25-40)% chance to Aggravate Bleeding on Hit"
+          ],
+          "requirements": [
+            "Level: 55",
+            "Str: 31",
+            "Dex: 76"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vaal-staff",
+      "name": "Vaal [Staff",
+      "weapons": [
+        {
+          "name": "Atziri's Rule",
+          "baseType": "Reflecting Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9BdHppcmlTdGFmZiIsInciOjEsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/33860266df/AtziriStaff.png",
+          "detailsId": "atziris-rule-reflecting-staff",
+          "category": "Vaal [Staff",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/atziris-rule-reflecting-staff",
+          "flavourText": "Bow before her... or suffer the most gruelling death imaginable.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(10-20)% increased maximum Life",
+            "+(3-5) to Level of all Corrupted Spell Skill Gems",
+            "(10-20)% increased Cast Speed",
+            "+(20-30) to Intelligence",
+            "Spells which cost Life Gain (80-120)% of Damage as Extra Physical Damage"
+          ],
+          "requirements": [
+            "Level: (70-90)",
+            "Int: (114-157)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wand",
+      "name": "Wand",
+      "weapons": [
+        {
+          "name": "Enezun's Charge",
+          "baseType": "Volatile Wand",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0VuZXp1bnNDaGFyZ2UiLCJ3IjoxLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0c8063f72c/EnezunsCharge.png",
+          "detailsId": "enezuns-charge-volatile-wand",
+          "category": "Wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/enezuns-charge-volatile-wand",
+          "flavourText": "He alone was welcome in the sacred spaces of the Titans.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(80-100)% increased Spell Damage",
+            "(30-50)% increased Critical Hit Chance for Spells",
+            "Gain (10-15) Mana per enemy killed",
+            "25% chance to not destroy Corpses when Consuming Corpses"
+          ],
+          "requirements": [
+            "Level: (16-84)",
+            "Int: (28-147)"
+          ]
+        },
+        {
+          "name": "Liminal Coil",
+          "baseType": "Twisted Wand",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL0NvaWxPZlVuZG9pbmciLCJ3IjoxLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4e9942d0bc/CoilOfUndoing.png",
+          "detailsId": "liminal-coil-twisted-wand",
+          "category": "Wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/liminal-coil-twisted-wand",
+          "flavourText": "In that moment, Viridi's bones became \nbranches, weaving over the Darkness. \nShe coiled around the nothing, \ntrapping it within her everything.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(71-113)% increased Spell Damage",
+            "(7-13)% increased Cast Speed",
+            "Magnitudes of Curses you inflict are zero",
+            "Curses you inflict ignore Curse limit",
+            "Spell Hits Gain (23-31)% of Damage as Extra Chaos Damage per Curse on target",
+            "Spell Hits Gain (23-31)% of Damage as Extra Physical Damage per Curse on target"
+          ],
+          "requirements": [
+            "Level: (65-90)",
+            "Int: (114-157)"
+          ]
+        },
+        {
+          "name": "Sanguine Diviner",
+          "baseType": "Bone Wand",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL1Nhbmd1aW5lRGl2aW5lciIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f4a70f16ee/SanguineDiviner.png",
+          "detailsId": "sanguine-diviner-bone-wand",
+          "category": "Wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/sanguine-diviner-bone-wand",
+          "flavourText": "One way or another, it will find what it seeks.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(80-100)% increased Spell Damage",
+            "Gain (10-15) Life per enemy killed",
+            "25% chance to inflict Bleeding on Hit",
+            "25% of Spell Mana Cost Converted to Life Cost"
+          ],
+          "requirements": []
+        },
+        {
+          "name": "The Wicked Quill",
+          "baseType": "Withered Wand",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL1RoZVdpY2tlZFF1aWxsIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/199e988221/TheWickedQuill.png",
+          "detailsId": "the-wicked-quill-withered-wand",
+          "category": "Wand",
+          "ninjaUrl": "https://poe.ninja/poe2/economy/Runes%20of%20Aldur/item/the-wicked-quill-withered-wand",
+          "flavourText": "With a flick of the finger, their fates are written,\nthe pages torn to a million pieces.",
+          "implicitMods": [],
+          "explicitMods": [
+            "(60-100)% increased Spell Damage",
+            "+(60-100) to maximum Mana",
+            "+(7-13)% to Chaos Resistance",
+            "Spells have a 25% chance to inflict Withered for 4 seconds on Hit"
+          ],
+          "requirements": []
+        }
+      ]
+    }
+  ]
+}

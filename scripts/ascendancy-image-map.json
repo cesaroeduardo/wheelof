@@ -1,0 +1,92 @@
+{
+  "Titan": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/TitanAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/titan.webp);"
+  },
+  "Warbringer": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/WarbringerAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/warbringer.webp);"
+  },
+  "Smith_of_Kitava": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/SmithOfKitavaAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/smith-of-kitava.webp);"
+  },
+  "Stormweaver": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/StormcallerAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/stormweaver.webp);"
+  },
+  "Chronomancer": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/ChronomancerAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/chronomancer.webp);"
+  },
+  "Disciple_of_Varashta": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/DiscipleoftheDjinnAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/disciple-of-varashta.webp);"
+  },
+  "Oracle": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/OracleAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/oracle.webp);"
+  },
+  "Deadeye": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/DeadeyeAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/deadeye.webp);"
+  },
+  "Pathfinder": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/PathfinderAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/pathfinder.webp);"
+  },
+  "Amazon": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/AmazonAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/amazon.webp);"
+  },
+  "Invoker": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/InvokerAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/invoker.webp);"
+  },
+  "Acolyte_of_Chayula": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/AcolyteofChayulaAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/acolyte-of-chayula.webp);"
+  },
+  "Martial_Artist": {
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/martial-artist.webp);"
+  },
+  "Tactician": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/TacticianAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/tactician.webp);"
+  },
+  "Witchhunter": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/WitchhunterAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/witchhunter.webp);"
+  },
+  "Gemling_Legionnaire": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/GemlingAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/gemling-legionnaire.webp);"
+  },
+  "Infernalist": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/InfernalistAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/infernalist.webp);"
+  },
+  "Blood_Mage": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/BloodMageAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/blood-mage.webp);"
+  },
+  "Lich": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/LichAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/lich.webp);"
+  },
+  "Ritualist": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/PrimalistAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/ritualist.webp);"
+  },
+  "Spirit_Walker": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/WildspeakerAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/spirit-walker.webp);"
+  },
+  "Abyssal_Lich": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/LichAbyssalAscendancy.webp"
+  },
+  "Shaman": {
+    "illustration": "https://cdn.poe2db.tw/image/Art/2DArt/BaseClassIllustrations/ShamanAscendancy.webp",
+    "background": "https://cdn.poe2db.tw/image/character-classes/backgrounds/shaman.webp);"
+  }
+}

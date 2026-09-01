@@ -1,0 +1,219 @@
+{
+  "baseClasses": [
+    {
+      "id": "warrior",
+      "name": "Warrior",
+      "icon": "portraits/warrior.webp",
+      "wheelImage": "images/warrior.webp",
+      "finalArtwork": "images/warrior.webp",
+      "ascendancies": [
+        {
+          "id": "titan",
+          "name": "Titan",
+          "icon": "portraits/titan.png",
+          "wheelImage": "images/titan.webp",
+          "finalArtwork": "images/titan.webp"
+        },
+        {
+          "id": "warbringer",
+          "name": "Warbringer",
+          "icon": "portraits/warbringer.png",
+          "wheelImage": "images/warbringer.webp",
+          "finalArtwork": "images/warbringer.webp"
+        },
+        {
+          "id": "smith-of-kitava",
+          "name": "Smith of Kitava",
+          "icon": "portraits/smith-of-kitava.png",
+          "wheelImage": "images/smith-of-kitava.webp",
+          "finalArtwork": "images/smith-of-kitava.webp"
+        }
+      ]
+    },
+    {
+      "id": "sorceress",
+      "name": "Sorceress",
+      "icon": "portraits/sorceress.webp",
+      "wheelImage": "images/sorceress.webp",
+      "finalArtwork": "images/sorceress.webp",
+      "ascendancies": [
+        {
+          "id": "stormweaver",
+          "name": "Stormweaver",
+          "icon": "portraits/stormweaver.png",
+          "wheelImage": "images/stormweaver.webp",
+          "finalArtwork": "images/stormweaver.webp"
+        },
+        {
+          "id": "chronomancer",
+          "name": "Chronomancer",
+          "icon": "portraits/chronomancer.png",
+          "wheelImage": "images/chronomancer.webp",
+          "finalArtwork": "images/chronomancer.webp"
+        },
+        {
+          "id": "disciple-of-varashta",
+          "name": "Disciple of Varashta",
+          "icon": "portraits/disciple-of-varashta.png",
+          "wheelImage": "images/disciple-of-varashta.webp",
+          "finalArtwork": "images/disciple-of-varashta.webp"
+        },
+        {
+          "id": "oracle",
+          "name": "Oracle",
+          "icon": "portraits/oracle.png",
+          "wheelImage": "images/oracle.webp",
+          "finalArtwork": "images/oracle.webp"
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "icon": "portraits/ranger.webp",
+      "wheelImage": "images/ranger.webp",
+      "finalArtwork": "images/ranger.webp",
+      "ascendancies": [
+        {
+          "id": "deadeye",
+          "name": "Deadeye",
+          "icon": "portraits/deadeye.png",
+          "wheelImage": "images/deadeye.webp",
+          "finalArtwork": "images/deadeye.webp"
+        },
+        {
+          "id": "pathfinder",
+          "name": "Pathfinder",
+          "icon": "portraits/pathfinder.png",
+          "wheelImage": "images/pathfinder.webp",
+          "finalArtwork": "images/pathfinder.webp"
+        },
+        {
+          "id": "amazon",
+          "name": "Amazon",
+          "icon": "portraits/amazon.png",
+          "wheelImage": "images/amazon.webp",
+          "finalArtwork": "images/amazon.webp"
+        }
+      ]
+    },
+    {
+      "id": "monk",
+      "name": "Monk",
+      "icon": "portraits/monk.webp",
+      "wheelImage": "images/monk.webp",
+      "finalArtwork": "images/monk.webp",
+      "ascendancies": [
+        {
+          "id": "invoker",
+          "name": "Invoker",
+          "icon": "portraits/invoker.png",
+          "wheelImage": "images/invoker.webp",
+          "finalArtwork": "images/invoker.webp"
+        },
+        {
+          "id": "acolyte-of-chayula",
+          "name": "Acolyte of Chayula",
+          "icon": "portraits/acolyte-of-chayula.png",
+          "wheelImage": "images/acolyte-of-chayula.webp",
+          "finalArtwork": "images/acolyte-of-chayula.webp"
+        },
+        {
+          "id": "martial-artist",
+          "name": "Martial Artist",
+          "icon": "portraits/martial-artist.png",
+          "wheelImage": "images/martial-artist.png",
+          "finalArtwork": "images/martial-artist.png"
+        }
+      ]
+    },
+    {
+      "id": "mercenary",
+      "name": "Mercenary",
+      "icon": "portraits/mercenary.webp",
+      "wheelImage": "images/mercenary.webp",
+      "finalArtwork": "images/mercenary.webp",
+      "ascendancies": [
+        {
+          "id": "tactician",
+          "name": "Tactician",
+          "icon": "portraits/tactician.png",
+          "wheelImage": "images/tactician.webp",
+          "finalArtwork": "images/tactician.webp"
+        },
+        {
+          "id": "witchhunter",
+          "name": "Witchhunter",
+          "icon": "portraits/witchhunter.png",
+          "wheelImage": "images/witchhunter.webp",
+          "finalArtwork": "images/witchhunter.webp"
+        },
+        {
+          "id": "gemling-legionnaire",
+          "name": "Gemling Legionnaire",
+          "icon": "portraits/gemling-legionnaire.png",
+          "wheelImage": "images/gemling-legionnaire.webp",
+          "finalArtwork": "images/gemling-legionnaire.webp"
+        }
+      ]
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "icon": "portraits/witch.webp",
+      "wheelImage": "images/witch.webp",
+      "finalArtwork": "images/witch.webp",
+      "ascendancies": [
+        {
+          "id": "infernalist",
+          "name": "Infernalist",
+          "icon": "portraits/infernalist.png",
+          "wheelImage": "images/infernalist.webp",
+          "finalArtwork": "images/infernalist.webp"
+        },
+        {
+          "id": "blood-mage",
+          "name": "Blood Mage",
+          "icon": "portraits/blood-mage.png",
+          "wheelImage": "images/blood-mage.webp",
+          "finalArtwork": "images/blood-mage.webp"
+        },
+        {
+          "id": "lich",
+          "name": "Lich",
+          "icon": "portraits/lich.png",
+          "wheelImage": "images/lich.webp",
+          "finalArtwork": "images/lich.webp"
+        },
+        {
+          "id": "ritualist",
+          "name": "Ritualist",
+          "icon": "portraits/ritualist.png",
+          "wheelImage": "images/ritualist.webp",
+          "finalArtwork": "images/ritualist.webp"
+        },
+        {
+          "id": "spirit-walker",
+          "name": "Spirit Walker",
+          "icon": "portraits/spirit-walker.png",
+          "wheelImage": "images/spirit-walker.webp",
+          "finalArtwork": "images/spirit-walker.webp"
+        },
+        {
+          "id": "abyssal-lich",
+          "name": "Abyssal Lich",
+          "icon": "portraits/abyssal-lich.png",
+          "wheelImage": "images/abyssal-lich.webp",
+          "finalArtwork": "images/abyssal-lich.webp"
+        },
+        {
+          "id": "shaman",
+          "name": "Shaman",
+          "icon": "portraits/shaman.png",
+          "wheelImage": "images/shaman.webp",
+          "finalArtwork": "images/shaman.webp"
+        }
+      ]
+    }
+  ]
+}
