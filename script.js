@@ -1040,9 +1040,14 @@ function getFinalArtwork(entry) {
   return entry.finalArtwork || entry.wheelImage || entry.icon || PLACEHOLDER_ICON;
 }
 
-function getBuildUrl(ascendancyName) {
+function getBuildUrl(ascendancyName, uniqueItemName = null) {
   const encodedClass = encodeURIComponent(ascendancyName);
-  return `https://poe.ninja/poe2/builds/runesofaldur?class=${encodedClass}&items=!Headhunter%2C!Mageblood&min-level=90&min-ehp=15000&min-dps=75000`;
+  let items = "!Headhunter,!Mageblood";
+  if (uniqueItemName) {
+    items += `,${uniqueItemName}`;
+  }
+  const encodedItems = encodeURIComponent(items);
+  return `https://poe.ninja/poe2/builds/runesofaldur?class=${encodedClass}&items=${encodedItems}&min-level=90&min-ehp=15000&min-dps=75000`;
 }
 
 function getCharacterEntries() {
@@ -3222,7 +3227,7 @@ function showFinalResult(entry) {
       unique: getSegmentLabel(entry).toUpperCase(),
     });
     classPortrait = getFinalArtwork(selectedAscendancy);
-    link = getBuildUrl(selectedAscendancy.name);
+    link = getBuildUrl(selectedAscendancy.name, entry.weapon?.name || getSegmentLabel(entry));
     linkLabel = t("modal.findBuilds");
   }
 
