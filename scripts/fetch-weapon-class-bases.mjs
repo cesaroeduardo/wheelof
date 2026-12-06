@@ -9,6 +9,8 @@ const WEAPON_CLASS_BASES = {
   spear: "Hunting_Spear",
   staff: "Chiming_Staff",
   "sword-one-hand": "Shortsword",
+  "sword-two-hand": "Ultra_Greatsword",
+  trap: "Clay_Trap",
   talisman: "Lumbering_Talisman",
   wand: "Attuned_Wand",
 };

@@ -1390,7 +1390,18 @@ async function setStage(stage) {
   if (isMultiWheelMode) {
     renderMiniWheelGrid();
     resetMiniWheelStageState();
+    const everyParticipantStoppedAtWeaponClass = settleParticipantsWithoutUniques();
+    await ensureSegmentImages(
+      miniWheelParticipants.flatMap((participant) => getActiveEntriesForParticipant(participant))
+    );
+    miniWheelParticipants.forEach((participant) => {
+      participant.cacheDirty = true;
+    });
     drawAllMiniWheels();
+
+    if (everyParticipantStoppedAtWeaponClass) {
+      showMultiResultsModal({ isFinal: true, nextStage: null });
+    }
   }
 
   syncAppUrl();
@@ -1743,7 +1754,63 @@ function enterWeaponClassStageFromAscendancy(ascendancyEntry) {
   setStage(STAGE.WEAPON_CLASS);
 }
 
+function weaponClassHasUniques(weaponClass) {
+  return (weaponClass?.weapons?.length || 0) > 0;
+}
+
+function anyParticipantWeaponClassHasUniques() {
+  return miniWheelParticipants.some((participant) =>
+    weaponClassHasUniques(participant.picks.weaponClass)
+  );
+}
+
+function settleParticipantsWithoutUniques() {
+  if (!isMultiWheelMode || currentStage !== STAGE.UNIQUE) {
+    return false;
+  }
+
+  let settledWithoutUniques = 0;
+
+  miniWheelParticipants.forEach((participant) => {
+    const weaponClass = participant.picks.weaponClass || selectedWeaponClass;
+
+    if (weaponClassHasUniques(weaponClass)) {
+      return;
+    }
+
+    const entry = getWeaponClassEntries().find((item) => item.key === weaponClass?.id);
+    participant.isStageFinished = true;
+    participant.cardEl?.classList.add("is-finished");
+
+    if (entry) {
+      participant.lastSpinEntry = entry;
+    }
+
+    if (participant.resultEl) {
+      participant.resultEl.textContent = entry ? getSegmentLabel(entry) : weaponClass?.name || "";
+    }
+
+    settledWithoutUniques += 1;
+  });
+
+  return miniWheelParticipants.length > 0 && settledWithoutUniques === miniWheelParticipants.length;
+}
+
 async function enterUniqueStage(weaponClass) {
+  if (!weaponClassHasUniques(weaponClass)) {
+    const entry = getWeaponClassEntries().find((item) => item.key === weaponClass?.id);
+
+    if (entry) {
+      if (currentStage !== STAGE.WEAPON_CLASS) {
+        await setStage(STAGE.WEAPON_CLASS);
+      }
+
+      showWeaponClassPickResult(entry);
+    }
+
+    return;
+  }
+
   selectedWeaponClass = weaponClass;
   await setStage(STAGE.UNIQUE);
 
@@ -2435,6 +2502,32 @@ function preloadSegmentImages() {
   return Promise.all(promises).then(() => {
     scheduleSegmentColorExtraction();
   });
+}
+
+async function ensureSegmentImages(entries) {
+  const missing = entries.filter((entry) => entry && !segmentImages.has(getSegmentKey(entry)));
+
+  await Promise.all(
+    missing.map(async (entry) => {
+      const key = getSegmentKey(entry);
+      const preferred = getEntryImage(entry);
+      const iconFallback = entry.icon && entry.icon !== preferred ? entry.icon : null;
+      const loadedImage =
+        (await loadImage(preferred)) ||
+        (iconFallback ? await loadImage(iconFallback) : null) ||
+        (await loadImage(PLACEHOLDER_ICON, 1000));
+
+      if (!loadedImage) {
+        return;
+      }
+
+      segmentImages.set(key, loadedImage);
+      segmentColors.set(
+        key,
+        imageColorCache.get(loadedImage.src) || { ...DEFAULT_SEGMENT_COLOR }
+      );
+    })
+  );
 }
 
 function prefetchCommonWheelImages() {
@@ -3204,7 +3297,7 @@ function showWeaponClassPickResult(entry) {
     modalUniqueWheelLabel.textContent = t("modal.continueToUnique");
   }
 
-  modalUniqueWheel?.classList.remove("hidden");
+  modalUniqueWheel?.classList.toggle("hidden", !weaponClassHasUniques(entry.weaponClass));
   modalContent.classList.add("is-weapon-class-pick-popup");
   renderSelectionHistory();
 }
@@ -4286,7 +4379,19 @@ function buildSegmentEntriesForParticipant(participant, stage = currentStage) {
       return getWeaponClassEntries();
     case STAGE.UNIQUE: {
       const weaponClass = participant.picks.weaponClass || selectedWeaponClass;
-      return weaponClass ? getUniqueEntries(weaponClass) : [];
+
+      if (!weaponClass) {
+        return [];
+      }
+
+      const uniques = getUniqueEntries(weaponClass);
+
+      if (uniques.length > 0) {
+        return uniques;
+      }
+
+      const weaponClassEntry = getWeaponClassEntries().find((item) => item.key === weaponClass.id);
+      return weaponClassEntry ? [weaponClassEntry] : [];
     }
     default:
       return [];
@@ -4714,7 +4819,11 @@ function getNextStageAfterMultiStage() {
   }
 
   if (currentStage === STAGE.WEAPON_CLASS) {
-    return isFullFlow() || routeMode === ROUTE.WEAPON ? STAGE.UNIQUE : null;
+    if (!(isFullFlow() || routeMode === ROUTE.WEAPON)) {
+      return null;
+    }
+
+    return anyParticipantWeaponClassHasUniques() ? STAGE.UNIQUE : null;
   }
 
   return null;
@@ -4729,8 +4838,8 @@ function isMultiStageFinal() {
     return true;
   }
 
-  if (routeMode === ROUTE.WEAPON && currentStage === STAGE.WEAPON_CLASS && !isFullFlow()) {
-    return false;
+  if ((isFullFlow() || routeMode === ROUTE.WEAPON) && currentStage === STAGE.WEAPON_CLASS) {
+    return !anyParticipantWeaponClassHasUniques();
   }
 
   if (!isFullFlow() && currentStage === STAGE.WEAPON_CLASS && routeMode !== ROUTE.WEAPON) {
@@ -4878,14 +4987,14 @@ function advanceMultiStage(nextStage) {
   }
 
   if (nextStage === STAGE.UNIQUE) {
+    const firstWeaponClassWithUniques = miniWheelParticipants.find((participant) =>
+      weaponClassHasUniques(participant.picks.weaponClass)
+    )?.picks.weaponClass;
     const firstWeaponClass = miniWheelParticipants.find(
       (participant) => participant.picks.weaponClass
     )?.picks.weaponClass;
 
-    if (firstWeaponClass) {
-      selectedWeaponClass = firstWeaponClass;
-    }
-
+    selectedWeaponClass = firstWeaponClassWithUniques || firstWeaponClass || selectedWeaponClass;
     void setStage(STAGE.UNIQUE);
   }
 }
@@ -4930,8 +5039,8 @@ function handleMiniWheelSpinComplete(participant, entry) {
 
     if (routeMode === ROUTE.WEAPON && currentStage === STAGE.WEAPON_CLASS) {
       showMultiResultsModal({
-        isFinal: false,
-        nextStage: STAGE.UNIQUE,
+        isFinal: isMultiStageFinal(),
+        nextStage: getNextStageAfterMultiStage(),
       });
       return;
     }
