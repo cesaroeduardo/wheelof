@@ -49,6 +49,16 @@
     "wheelImage": "images/weapon-bases/sword-one-hand.webp",
     "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword01.webp"
   },
+  "sword-two-hand": {
+    "baseType": "Ultra Greatsword",
+    "wheelImage": "images/weapon-bases/sword-two-hand.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword13.webp"
+  },
+  "trap": {
+    "baseType": "Clay Trap",
+    "wheelImage": "images/weapon-bases/trap.webp",
+    "sourceUrl": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Traps/Trap01.webp"
+  },
   "talisman": {
     "baseType": "Lumbering Talisman",
     "wheelImage": "images/weapon-bases/talisman.webp",

@@ -1737,6 +1737,13 @@
       "representativeBaseType": "Shortsword"
     },
     {
+      "id": "sword-two-hand",
+      "name": "Sword (Two Hand)",
+      "weapons": [],
+      "wheelImage": "images/weapon-bases/sword-two-hand.webp",
+      "representativeBaseType": "Ultra Greatsword"
+    },
+    {
       "id": "talisman",
       "name": "Talisman",
       "weapons": [
@@ -1880,6 +1887,13 @@
       ],
       "wheelImage": "images/weapon-bases/talisman.webp",
       "representativeBaseType": "Lumbering Talisman"
+    },
+    {
+      "id": "trap",
+      "name": "Trap",
+      "weapons": [],
+      "wheelImage": "images/weapon-bases/trap.webp",
+      "representativeBaseType": "Clay Trap"
     },
     {
       "id": "wand",
