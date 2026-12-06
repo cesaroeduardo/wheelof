@@ -232,6 +232,45 @@
           "finalArtwork": "images/abyssal-lich.webp"
         }
       ]
+    },
+    {
+      "id": "duelist",
+      "name": "Duelist",
+      "icon": "portraits/duelist.webp",
+      "wheelImage": "images/duelist.webp",
+      "finalArtwork": "images/duelist.webp",
+      "ascendancies": [
+        {
+          "id": "knight",
+          "name": "Knight",
+          "icon": "portraits/knight.png",
+          "wheelImage": "images/knight.webp",
+          "finalArtwork": "images/knight.webp"
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow",
+      "icon": "portraits/shadow.webp",
+      "wheelImage": "images/shadow.webp",
+      "finalArtwork": "images/shadow.webp",
+      "ascendancies": [
+        {
+          "id": "assassin",
+          "name": "Assassin",
+          "icon": "portraits/assassin.png",
+          "wheelImage": "images/assassin.webp",
+          "finalArtwork": "images/assassin.webp"
+        },
+        {
+          "id": "infiltrator",
+          "name": "Infiltrator",
+          "icon": "portraits/infiltrator.png",
+          "wheelImage": "images/infiltrator.webp",
+          "finalArtwork": "images/infiltrator.webp"
+        }
+      ]
     }
   ]
 }

@@ -1455,7 +1455,25 @@ function enterWeaponClassStageFromAscendancy(ascendancyEntry) {
   setStage(STAGE.WEAPON_CLASS);
 }
 
+function weaponClassHasUniques(weaponClass) {
+  return (weaponClass?.weapons?.length || 0) > 0;
+}
+
 async function enterUniqueStage(weaponClass) {
+  if (!weaponClassHasUniques(weaponClass)) {
+    const entry = getWeaponClassEntries().find((item) => item.key === weaponClass?.id);
+
+    if (entry) {
+      if (currentStage !== STAGE.WEAPON_CLASS) {
+        await setStage(STAGE.WEAPON_CLASS);
+      }
+
+      showWeaponClassPickResult(entry);
+    }
+
+    return;
+  }
+
   selectedWeaponClass = weaponClass;
   await setStage(STAGE.UNIQUE);
 
@@ -2845,7 +2863,7 @@ function showWeaponClassPickResult(entry) {
     modalUniqueWheelLabel.textContent = t("modal.uniqueWheel", { label: entry.label });
   }
 
-  modalUniqueWheel?.classList.remove("hidden");
+  modalUniqueWheel?.classList.toggle("hidden", !weaponClassHasUniques(entry.weaponClass));
   modalDownloadPng?.classList.remove("hidden");
   modalContent.classList.add("is-weapon-class-pick-popup");
   renderSelectionHistory();
