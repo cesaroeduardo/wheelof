@@ -47,6 +47,16 @@ const baseClasses = {
       "https://cdn.poe2db.tw/image/art/2dart/baseclassillustrations/druidbaseillustration.webp",
     icon: "https://cdn.poe2db.tw/image/art/textures/interface/2d/2dart/uiimages/ingame/charactercreation/classbuttons/4k/classbuttondruidnormal.webp",
   },
+  duelist: {
+    illustration:
+      "https://cdn.poe2db.tw/image/art/2dart/baseclassillustrations/duelistbaseillustration.webp",
+    icon: "https://cdn.poe2db.tw/image/art/textures/interface/2d/2dart/uiimages/ingame/charactercreation/classbuttons/4k/classbuttonduelistnormal.webp",
+  },
+  shadow: {
+    illustration:
+      "https://cdn.poe2db.tw/image/art/2dart/baseclassillustrations/shadowbaseillustration.webp",
+    icon: "https://cdn.poe2db.tw/image/art/textures/interface/2d/2dart/uiimages/ingame/charactercreation/classbuttons/4k/classbuttonshadownormal.webp",
+  },
 };
 
 const ascendancies = {
